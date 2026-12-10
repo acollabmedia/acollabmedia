@@ -1,0 +1,460 @@
+.job-details-page {
+  background-color: #0a0a0a;
+  min-height: 100vh;
+  color: #f0e8d0;
+  font-family: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Background Grid Overlay */
+.jd-grid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.job-root {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px 100px;
+  position: relative;
+  z-index: 10;
+}
+
+/* Header Reusable */
+.marketplace-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  padding: 1rem 0;
+}
+
+.header-actions .back-btn {
+  background: none;
+  border: none;
+  color: #a3a093;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+}
+
+.header-actions .back-btn:hover {
+  color: #f0e8d0;
+  transform: translateX(-3px);
+}
+
+/* â”€â”€ Hero Banner â”€â”€ */
+.jd-hero {
+  border-radius: 20px;
+  padding: 3.5rem;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: rgba(15, 15, 15, 0.7);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 280px;
+}
+
+/* Ghost Text (Matches PremiumCards B E A R D O) */
+.jd-hero-ghost {
+  position: absolute;
+  top: -15%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Bebas Neue', 'Space Grotesk', inherit;
+  font-size: 12rem;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  background: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.02);
+  color: transparent;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.jd-hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+}
+
+.jd-hero-logo {
+  width: 90px;
+  height: 90px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 1px solid; /* color set inline */
+  background: #000;
+  padding: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.jd-hero-titles h1 {
+  font-family: inherit;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.01em;
+  color: #f0e8d0;
+  line-height: 1.15;
+}
+
+.jd-hero-brand {
+  font-size: 1rem;
+  color: #a3a093;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.jd-hero-top {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  position: absolute;
+  top: 1.5rem;
+  left: 0;
+  padding: 0 1.5rem;
+  z-index: 3;
+}
+
+.jd-badge-budget {
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f0900;
+  letter-spacing: 0.02em;
+}
+
+.jd-badge-hiring {
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  border: 1px solid;
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0,0,0,0.4);
+}
+
+.jd-hiring-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+}
+
+/* â”€â”€ Body â”€â”€ */
+.job-body {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+}
+
+.job-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.jd-card {
+  background: rgba(15, 15, 15, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 20px;
+  padding: 2.2rem;
+}
+
+.jd-card h2 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 1.4rem;
+  color: #f0e8d0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.jd-card p, .jd-card li {
+  color: #c9c7be;
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.jd-fit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.2rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.jd-fit-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid;
+}
+
+.jd-fit-text {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: #dfddd4;
+}
+
+/* â”€â”€ Deliverables Grid (Matches PremiumCard) â”€â”€ */
+.jd-deliverables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+}
+
+.jd-del {
+  border: 1px solid;
+  border-radius: 16px;
+  padding: 1.5rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(255,255,255,0.015);
+}
+
+.jd-del-count {
+  font-family: inherit;
+  font-size: 2.4rem;
+  font-weight: 400;
+  line-height: 1;
+  margin: 14px 0 6px;
+}
+
+.jd-del-type {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: #dfddd4;
+  letter-spacing: 0.1em;
+}
+
+/* â”€â”€ Tags (Pills) â”€â”€ */
+.jd-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 2rem;
+}
+
+.jd-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #dfddd4;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.jd-tag i {
+  opacity: 0.6;
+  font-size: 0.9rem;
+}
+
+/* â”€â”€ Sidebar & Apply Card â”€â”€ */
+.jd-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.req-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.req-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.req-list svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.btn-pitch-massive {
+  width: 100%;
+  padding: 1.1rem;
+  border: none;
+  border-radius: 12px;
+  color: #0f0900;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  font-family: inherit;
+}
+
+.btn-pitch-massive:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.jd-safety {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+.jd-safety-text h4 {
+  font-size: 0.95rem;
+  color: #f0e8d0;
+  margin: 0 0 6px 0;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.jd-safety-text p {
+  color: #c9c7be;
+  font-size: 0.9rem;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Modal form overriding */
+.detail-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(10px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detail-modal {
+  background: #0f0f0f;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 2.5rem;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+}
+
+.close-modal {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: transparent;
+  border: none;
+  color: #a3a093;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.close-modal:hover {
+  color: #fff;
+  transform: rotate(90deg);
+}
+
+.detail-modal h2 {
+  font-size: 1.8rem;
+  color: #f0e8d0;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.detail-modal p {
+  color: #8c8a7f;
+  margin-bottom: 1.5rem;
+  line-height: 1.5;
+}
+
+.pitch-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 1rem;
+  color: #f0e8d0;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+  margin-bottom: 1.5rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+.pitch-input:focus {
+  border-color: var(--pc-accent);
+}
+
+@media (max-width: 900px) {
+  .job-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .jd-hero-ghost { font-size: 6rem; }
+  .jd-hero-top { top: 1rem; padding: 0 1rem; }
+  .jd-hero { padding: 1.5rem; margin-top: 1rem; }
+  .jd-hero-content { flex-direction: column; align-items: flex-start; gap: 1rem; margin-top: 2rem; }
+  .jd-hero-titles h1 { font-size: 2rem; }
+}

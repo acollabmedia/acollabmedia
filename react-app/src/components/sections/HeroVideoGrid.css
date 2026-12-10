@@ -1,0 +1,358 @@
+/* ─────────────────────────────────────────────
+   HeroVideoGrid.css
+   6 masonry columns, every card locked to 9:16
+   ───────────────────────────────────────────── */
+
+/* ── SECTION ─────────────────────────────────── */
+.hvg-section {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(120, 138, 129, 0.14), transparent 20%),
+    radial-gradient(circle at 50% 12%, rgba(255, 255, 255, 0.05), transparent 22%),
+    linear-gradient(180deg, #0d0f10 0%, #090a0b 100%);
+}
+
+/* ── MASONRY WRAPPER ─────────────────────────── */
+.hvg-masonry {
+  position: absolute;
+  top: -60px;
+  /* pull the whole grid up so cards bleed past the top edge */
+  left: 50%;
+  transform: translateX(-50%);
+  width: max(100vw, 1000px);
+  display: flex;
+  flex-direction: row;
+  gap: clamp(8px, 0.8vw, 14px);
+  align-items: flex-start;
+  padding: 0 clamp(6px, 0.6vw, 10px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── COLUMN ──────────────────────────────────── */
+.hvg-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(8px, 0.8vw, 14px);
+  min-width: 0;
+  /* prevent flex blowout */
+}
+
+/* Odd columns offset downward — creates the brick stagger */
+.hvg-col:nth-child(even) {
+  margin-top: clamp(32px, 5vh, 80px);
+}
+
+/* ── CARD — always 9:16 ──────────────────────── */
+.hvg-card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  /* ← locked 9:16, no exceptions */
+  border-radius: 18px;
+  overflow: hidden;
+  background: #17191b;
+  pointer-events: auto;
+  flex-shrink: 0;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 16px 36px rgba(0, 0, 0, 0.40);
+  /* transition:
+    transform  0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1); */
+}
+
+/* Glass sheen overlay */
+.hvg-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), transparent 22%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.44));
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── VIDEO FILL ──────────────────────────────── */
+.hvg-card video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+  /* filter: saturate(0.82) brightness(0.72) contrast(0.95); */
+  /* transition:
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    filter    0.35s ease; */
+}
+
+/* Dim — edge columns */
+.hvg-card--dim video {
+  filter: saturate(0.50) brightness(0.30) contrast(0.88);
+}
+
+/* Hover */
+/* .hvg-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.11),
+    0 24px 56px rgba(0,0,0,0.46);
+  z-index: 3;
+} */
+/* .hvg-card:hover video {
+  transform: scale(1.06);
+  filter: saturate(0.96) brightness(0.82) contrast(1);
+} */
+
+/* ── SCRIM ───────────────────────────────────── */
+.hvg-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg,
+      rgba(8, 9, 9, 0.88) 0%,
+      rgba(8, 9, 9, 0.20) 18%,
+      rgba(8, 9, 9, 0.10) 44%,
+      rgba(8, 9, 9, 0.20) 64%,
+      rgba(8, 9, 9, 0.90) 100%),
+    radial-gradient(ellipse at 50% 50%,
+      rgba(8, 9, 9, 0.04),
+      rgba(8, 9, 9, 0.76) 72%);
+}
+
+/* ═══════════════════════════════════════════════
+   CENTER STAGE — staggered entrance animation
+   ═══════════════════════════════════════════════ */
+.hvg-center-stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 24px;
+  max-width: 960px;
+}
+
+.hvg-title-mask {
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.hvg-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(5rem, 1vw, 10rem);
+  line-height: 0.88;
+  letter-spacing: -0.1em;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 10px 32px rgba(0, 0, 0, 0.36);
+  margin: 0;
+  transform: translateY(110%);
+  opacity: 0;
+  transition:
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.6s ease;
+}
+
+.hvg-tagline {
+  margin: clamp(16px, 2.4vw, 26px) 0 0;
+  max-width: 860px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.1rem, 2.4vw, 1.9rem);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  transform: translateY(28px);
+  opacity: 0;
+  transition:
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.32s,
+    opacity 0.7s ease 0.32s;
+}
+
+.hvg-btn-primary {
+  margin-top: clamp(26px, 3.4vw, 40px);
+  min-width: min(430px, calc(100vw - 40px));
+  padding: 22px 34px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: rgba(52, 66, 64, 0.88);
+  color: #fff;
+  font-family: 'Outfit', sans-serif;
+  font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 20px 52px rgba(0, 0, 0, 0.32);
+  transform: translateY(24px);
+  opacity: 0;
+  transition:
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.52s,
+    opacity 0.7s ease 0.52s,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.hvg-btn-primary:hover {
+  transform: translateY(-2px) !important;
+  background: rgba(64, 80, 78, 0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 26px 60px rgba(0, 0, 0, 0.38);
+}
+
+.hvg-footer-area {
+  margin-top: clamp(20px, 2.6vw, 30px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translateY(20px);
+  opacity: 0;
+  transition:
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.70s,
+    opacity 0.7s ease 0.70s;
+}
+
+.hvg-subtext {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.hvg-subtext a {
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hvg-scroll-btn {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+}
+
+.hvg-scroll-line {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.9), transparent);
+  animation: hvgScrollPulse 2s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  animation-delay: 1.4s;
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+@keyframes hvgScrollPulse {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 1;
+  }
+
+  50% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+
+  50.01% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+/* ── Visible state ───────────────────────────── */
+.hvg-center-stage--visible .hvg-title {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hvg-center-stage--visible .hvg-tagline {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hvg-center-stage--visible .hvg-btn-primary {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.hvg-center-stage--visible .hvg-footer-area {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media (max-width: 1024px) {
+  .hvg-masonry {
+    top: -40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hvg-masonry {
+    gap: 8px;
+    top: -24px;
+  }
+
+  .hvg-card {
+    border-radius: 14px;
+  }
+
+  .hvg-col:nth-child(even) {
+    margin-top: clamp(20px, 4vh, 50px);
+  }
+
+  .hvg-title {
+    font-size: clamp(2.8rem, 15vw, 5.8rem);
+  }
+
+  .hvg-tagline {
+    max-width: 90%;
+    font-size: clamp(0.95rem, 4vw, 1.1rem);
+  }
+
+  .hvg-btn-primary {
+    min-width: auto;
+    width: min(340px, calc(100vw - 40px));
+    padding: 16px 20px;
+    font-size: 1rem;
+  }
+
+  .hvg-scroll-line {
+    height: 64px;
+  }
+}

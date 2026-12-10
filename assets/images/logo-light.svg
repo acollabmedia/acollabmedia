@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title desc">
+  <title id="title">A Collab Media logo</title>
+  <desc id="desc">Rounded square logo with ACM initials.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="28" fill="url(#bg)" />
+  <circle cx="60" cy="60" r="38" fill="rgba(255,255,255,0.12)" />
+  <path d="M36 80 53 40h14l17 40H72l-3-8H51l-3 8H36Zm19-18h10l-5-13-5 13Z" fill="#fff" />
+  <path d="M84 79V41h11c14 0 23 7 23 19 0 12-9 19-23 19H84Zm12-10h3c8 0 13-3 13-9s-5-9-13-9h-3v18Z" fill="#fff" transform="translate(-12 0) scale(.74 1)" />
+</svg>
