@@ -1,49 +1,37 @@
 import { useEffect, useRef } from 'react';
 import './HeroVideoGrid.css';
 
-const videos = [
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video%20(2).mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video3.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video4.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video5.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video6.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video%20(2).mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video3.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video4.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video5.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video6.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video%20(2).mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video3.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video4.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video5.mp4',
-  'https://ijgfcgnweytchxmynrtb.supabase.co/storage/v1/object/public/acollabmedia/video6.mp4',
+const REEL_EMBEDS = [
+  'https://www.instagram.com/reel/DgqBXI8zWnq/embed/',
+  'https://www.instagram.com/reel/Df9xCL2BM90/embed/',
+  'https://www.instagram.com/reel/DeMMKDBy23F/embed/',
+  'https://www.instagram.com/reel/DamRNbHKM6I/embed/',
 ];
 
 // 6 columns — each has 3 cards, all 9:16
 // Masonry feel comes from even columns being offset down
 const COLUMNS = [
-  [0, 4, 8],
-  [1, 5, 9],
-  [2, 6, 10],
-  [3, 7, 11],
-  [4, 0, 6],
-  [5, 11, 2],
+  [0, 1, 2],
+  [1, 2, 3],
+  [2, 3, 0],
+  [3, 0, 1],
+  [0, 2, 3],
+  [1, 3, 2],
 ];
 
 // Center columns stay bright, edge columns dim
 const BRIGHT_COLS = new Set([1, 2, 3, 4]);
 
-function VideoCard({ src, dim }) {
+function VideoCard({ src, dim, index }) {
   return (
     <div className={`hvg-card${dim ? ' hvg-card--dim' : ''}`}>
-      <video
+      <iframe
         src={src}
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        crossOrigin="anonymous"
+        title={`Instagram Reel ${index + 1}`}
+        loading="lazy"
+        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+        allowFullScreen
+        scrolling="no"
       />
     </div>
   );
@@ -70,11 +58,12 @@ export default function HeroVideoGrid() {
       <div className="hvg-masonry" aria-hidden="true">
         {COLUMNS.map((col, colIndex) => (
           <div className="hvg-col" key={colIndex}>
-            {col.map((videoIndex, cardIndex) => (
+            {col.map((reelIndex, cardIndex) => (
               <VideoCard
                 key={`${colIndex}-${cardIndex}`}
-                src={videos[videoIndex]}
+                src={REEL_EMBEDS[reelIndex]}
                 dim={!BRIGHT_COLS.has(colIndex)}
+                index={reelIndex}
               />
             ))}
           </div>
