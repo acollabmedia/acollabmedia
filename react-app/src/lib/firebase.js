@@ -13,16 +13,26 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID
 };
 
-const app = initializeApp(firebaseConfig);
+let app = null;
+let auth = null;
+let db = null;
+let storage = null;
+let googleProvider = null;
 
-// Initialize Firebase Auth and set robust local persistence
-const auth = getAuth(app);
-setPersistence(auth, browserLocalPersistence).catch(error => {
-  console.error("Failed to set auth persistence:", error);
-});
+if (firebaseConfig.apiKey) {
+  app = initializeApp(firebaseConfig);
 
-const db = getFirestore(app);
-const storage = getStorage(app);
-const googleProvider = new GoogleAuthProvider();
+  // Initialize Firebase Auth and set robust local persistence
+  auth = getAuth(app);
+  setPersistence(auth, browserLocalPersistence).catch(error => {
+    console.error("Failed to set auth persistence:", error);
+  });
+
+  db = getFirestore(app);
+  storage = getStorage(app);
+  googleProvider = new GoogleAuthProvider();
+} else {
+  console.warn("Firebase env vars (VITE_FIREBASE_*) are missing; auth and Firestore are disabled.");
+}
 
 export { app, auth, db, storage, googleProvider };

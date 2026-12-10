@@ -37,6 +37,7 @@ export function AuthProvider({ children }) {
 
   // Sign up with email and password
   async function signup(email, password, role) {
+    if (!auth) throw new Error('Firebase is not configured.');
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
     
@@ -59,6 +60,7 @@ export function AuthProvider({ children }) {
 
   // Login with email and password
   async function login(email, password) {
+    if (!auth) throw new Error('Firebase is not configured.');
     const userCredential = await signInWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
     
@@ -76,6 +78,7 @@ export function AuthProvider({ children }) {
 
   // Login with Google
   async function loginWithGoogle(role = 'creator') {
+    if (!auth) throw new Error('Firebase is not configured.');
     const result = await signInWithPopup(auth, googleProvider);
     const user = result.user;
     
@@ -112,11 +115,17 @@ export function AuthProvider({ children }) {
   // Logout
   function logout() {
     setUserRole(null);
+    if (!auth) return Promise.resolve();
     return signOut(auth);
   }
 
   // Listen to auth state changes
   useEffect(() => {
+    if (!auth) {
+      setLoading(false);
+      return;
+    }
+
     let unsubDoc = null;
 
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
