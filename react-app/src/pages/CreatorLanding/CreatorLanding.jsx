@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../../contexts/AuthContext';
-import { creators, trustLogos } from '../../data.js';
+import { creators } from '../../data.js';
 import HeroVideoGrid from '../../components/sections/HeroVideoGrid.jsx';
 import Footer from '../../components/layout/Footer.jsx';
 import acollalogo from '../../assets/acollalogo.png';
@@ -152,28 +152,40 @@ export default function CreatorLanding() {
           <HeroVideoGrid />
         </section>
 
-        {/* ── BRAND MOSAIC (full-bleed dark 3-row grid) ── */}
-        <div className="lp-brand-mosaic" ref={mosaicRef}>
-          <div className="lp-mosaic-blur-strip" aria-hidden="true">
-            <span className="lp-mosaic-blur-badge">Brand Collaborations Coming Soon</span>
-          </div>
-          {[0, 1, 2].map(rowIndex => {
-            // Take all logos, shuffle or stagger them slightly by index
-            const safeLogos = trustLogos || [];
-            const baseLogos = [...safeLogos, ...safeLogos].slice(rowIndex * 3, rowIndex * 3 + safeLogos.length);
-            // Multiply heavily to ensure perfectly seamless loop on ultrawides
-            const rowLogos = Array(6).fill(baseLogos).flat();
-
+        {/* ── BRAND PARTNERSHIPS COMING SOON STRIP ── */}
+        <div className="lp-brand-mosaic lp-strip-clean" ref={mosaicRef}>
+          {[
+            [
+              { icon: 'fa-sparkles', label: 'Beauty & Skincare' },
+              { icon: 'fa-mobile-screen-button', label: 'Tech & Gadgets' },
+              { icon: 'fa-shirt', label: 'Fashion & Apparel' },
+              { icon: 'fa-utensils', label: 'Food & Beverage' },
+              { icon: 'fa-dumbbell', label: 'Fitness & Wellness' },
+              { icon: 'fa-bag-shopping', label: 'D2C & Lifestyle' },
+              { icon: 'fa-plane-departure', label: 'Travel & Stay' },
+              { icon: 'fa-wallet', label: 'Fintech & Apps' },
+            ],
+            [
+              { icon: 'fa-rocket', label: 'Brand Collaborations Coming Soon', highlight: true },
+              { icon: 'fa-shield-halved', label: '100% Escrow Protected' },
+              { icon: 'fa-bolt', label: 'Direct Brand Briefs' },
+              { icon: 'fa-circle-check', label: 'Verified Campaigns' },
+              { icon: 'fa-indian-rupee-sign', label: 'Fast Creator Payouts' },
+              { icon: 'fa-wand-magic-sparkles', label: 'Zero Agency Fees' },
+            ],
+          ].map((items, rowIndex) => {
+            const repeated = Array(4).fill(items).flat();
             return (
-              <div
-                className={`lp-mosaic-row ${rowIndex % 2 === 1 ? 'row-reverse' : ''}`}
-                key={rowIndex}
-              >
-                <div className={`lp-mosaic-track ${rowIndex % 2 === 1 ? 'track-rtl' : ''}`}>
-                  {rowLogos.map((logo, i) => (
-                    <div className="lp-mosaic-cell" key={`r${rowIndex}-${i}`} title={logo?.alt}>
-                      <img src={logo?.src} alt={logo?.alt} />
-                    </div>
+              <div className="lp-strip-row" key={rowIndex}>
+                <div className={`lp-strip-track ${rowIndex === 1 ? 'lp-strip-track--reverse' : ''}`}>
+                  {repeated.map((item, i) => (
+                    <span
+                      key={`${rowIndex}-${i}`}
+                      className={`lp-strip-pill${item.highlight ? ' lp-strip-pill--accent' : ''}`}
+                    >
+                      <i className={`fas ${item.icon}`} aria-hidden="true" />
+                      {item.label}
+                    </span>
                   ))}
                 </div>
               </div>
