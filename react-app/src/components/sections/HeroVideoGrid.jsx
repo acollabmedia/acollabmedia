@@ -4,15 +4,15 @@ import './HeroVideoGrid.css';
 const HERO_IMAGES = [
   'https://lh3.googleusercontent.com/d/1JDHdrqrOy3-Ns3zfbx6QKtBRtl94_DRl',
   'https://lh3.googleusercontent.com/d/19PRlRWl2IsLLDR6nVWlA1G8YzgD59ioM',
+  'https://lh3.googleusercontent.com/d/17bBRTFXXheYzcVlPGddSw34gYsOrPqHZ',
+  'https://lh3.googleusercontent.com/d/1gv5Hh4qZ8siKScVI-hrHEkGWZ8SioBK5',
+  'https://lh3.googleusercontent.com/d/1xVMbmEk-jfItxxYfg90b7NsfTZzBmOde',
   'https://lh3.googleusercontent.com/d/1f-wsT3Ymn0mqdRPIgssNsT3ODB8uPnVX',
   'https://lh3.googleusercontent.com/d/19WR-2x0qrE3qQF68-cLTYs2NgoU-qYKd',
-  'https://lh3.googleusercontent.com/d/17bBRTFXXheYzcVlPGddSw34gYsOrPqHZ',
   'https://lh3.googleusercontent.com/d/1dT8Z5ZslVd1tvJypHlnMpfJnN5LiwfBo',
   'https://lh3.googleusercontent.com/d/1vJ11sLfHUoGuNJKlQegOncvhua55S9lo',
   'https://lh3.googleusercontent.com/d/1l365VcdOmCvidLjlubBQbv0GmsOmWNT9',
-  'https://lh3.googleusercontent.com/d/1xVMbmEk-jfItxxYfg90b7NsfTZzBmOde',
   'https://lh3.googleusercontent.com/d/1aCY3gEeaFBMLjspiJfn7NGBAoB9iIuAg',
-  'https://lh3.googleusercontent.com/d/1gv5Hh4qZ8siKScVI-hrHEkGWZ8SioBK5',
   'https://lh3.googleusercontent.com/d/1L-4CrvU8eysGbhwgzZU_O1_hsZGqrYe_',
 ];
 
@@ -78,11 +78,11 @@ export default function HeroVideoGrid() {
 
       <div className="hvg-center-stage" ref={stageRef}>
         <div className="hvg-title-mask">
-          <h1 className="hvg-title" style={{color: "#0e0e69ff"}}>A <span style={{color: "#10b92fff"}}>Collab</span> Media</h1>
+          <h1 className="hvg-title" style={{ color: "#0e0e69ff" }}>A <span style={{ color: "#10b92fff" }}>Collab</span> Media</h1>
         </div>
         <p className="hvg-tagline">ACollab connects creators with top brand deals in a simple, transparent platform.</p>
         <button className="hvg-btn-primary" onClick={handleScroll}>
-          Get Started 
+          Get Started
         </button>
         {/* <div className="hvg-footer-area">
           <p className="hvg-subtext">
