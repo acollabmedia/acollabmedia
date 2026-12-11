@@ -154,6 +154,9 @@ export default function CreatorLanding() {
 
         {/* ── BRAND MOSAIC (full-bleed dark 3-row grid) ── */}
         <div className="lp-brand-mosaic" ref={mosaicRef}>
+          <div className="lp-mosaic-blur-strip" aria-hidden="true">
+            <span className="lp-mosaic-blur-badge">Brand Collaborations Coming Soon</span>
+          </div>
           {[0, 1, 2].map(rowIndex => {
             // Take all logos, shuffle or stagger them slightly by index
             const safeLogos = trustLogos || [];
