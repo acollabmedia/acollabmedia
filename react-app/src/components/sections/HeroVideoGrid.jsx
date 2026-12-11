@@ -1,37 +1,43 @@
 import { useEffect, useRef } from 'react';
 import './HeroVideoGrid.css';
 
-const REEL_EMBEDS = [
-  'https://www.instagram.com/reel/DgqBXI8zWnq/embed/',
-  'https://www.instagram.com/reel/Df9xCL2BM90/embed/',
-  'https://www.instagram.com/reel/DeMMKDBy23F/embed/',
-  'https://www.instagram.com/reel/DamRNbHKM6I/embed/',
+const HERO_IMAGES = [
+  'https://lh3.googleusercontent.com/d/1JDHdrqrOy3-Ns3zfbx6QKtBRtl94_DRl',
+  'https://lh3.googleusercontent.com/d/19PRlRWl2IsLLDR6nVWlA1G8YzgD59ioM',
+  'https://lh3.googleusercontent.com/d/1f-wsT3Ymn0mqdRPIgssNsT3ODB8uPnVX',
+  'https://lh3.googleusercontent.com/d/19WR-2x0qrE3qQF68-cLTYs2NgoU-qYKd',
+  'https://lh3.googleusercontent.com/d/17bBRTFXXheYzcVlPGddSw34gYsOrPqHZ',
+  'https://lh3.googleusercontent.com/d/1dT8Z5ZslVd1tvJypHlnMpfJnN5LiwfBo',
+  'https://lh3.googleusercontent.com/d/1vJ11sLfHUoGuNJKlQegOncvhua55S9lo',
+  'https://lh3.googleusercontent.com/d/1l365VcdOmCvidLjlubBQbv0GmsOmWNT9',
+  'https://lh3.googleusercontent.com/d/1xVMbmEk-jfItxxYfg90b7NsfTZzBmOde',
+  'https://lh3.googleusercontent.com/d/1aCY3gEeaFBMLjspiJfn7NGBAoB9iIuAg',
+  'https://lh3.googleusercontent.com/d/1gv5Hh4qZ8siKScVI-hrHEkGWZ8SioBK5',
+  'https://lh3.googleusercontent.com/d/1L-4CrvU8eysGbhwgzZU_O1_hsZGqrYe_',
 ];
 
 // 6 columns — each has 3 cards, all 9:16
 // Masonry feel comes from even columns being offset down
 const COLUMNS = [
-  [0, 1, 2],
-  [1, 2, 3],
-  [2, 3, 0],
-  [3, 0, 1],
-  [0, 2, 3],
-  [1, 3, 2],
+  [0, 6, 11],
+  [1, 7, 0],
+  [2, 8, 5],
+  [3, 9, 4],
+  [4, 10, 2],
+  [5, 11, 7],
 ];
 
 // Center columns stay bright, edge columns dim
 const BRIGHT_COLS = new Set([1, 2, 3, 4]);
 
-function VideoCard({ src, dim, index }) {
+function ImageCard({ src, dim, index }) {
   return (
     <div className={`hvg-card${dim ? ' hvg-card--dim' : ''}`}>
-      <iframe
+      <img
         src={src}
-        title={`Instagram Reel ${index + 1}`}
+        alt={`Creator showcase ${index + 1}`}
         loading="lazy"
-        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-        allowFullScreen
-        scrolling="no"
+        referrerPolicy="no-referrer"
       />
     </div>
   );
@@ -58,12 +64,12 @@ export default function HeroVideoGrid() {
       <div className="hvg-masonry" aria-hidden="true">
         {COLUMNS.map((col, colIndex) => (
           <div className="hvg-col" key={colIndex}>
-            {col.map((reelIndex, cardIndex) => (
-              <VideoCard
+            {col.map((imageIndex, cardIndex) => (
+              <ImageCard
                 key={`${colIndex}-${cardIndex}`}
-                src={REEL_EMBEDS[reelIndex]}
+                src={HERO_IMAGES[imageIndex]}
                 dim={!BRIGHT_COLS.has(colIndex)}
-                index={reelIndex}
+                index={imageIndex}
               />
             ))}
           </div>

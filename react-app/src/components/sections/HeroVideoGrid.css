@@ -82,8 +82,9 @@
   pointer-events: none;
 }
 
-/* ── VIDEO / EMBED FILL ──────────────────────── */
-.hvg-card video {
+/* ── VIDEO / IMAGE FILL ──────────────────────── */
+.hvg-card video,
+.hvg-card img {
   width: 100%;
   height: 100%;
   border: 0;
@@ -92,21 +93,9 @@
   display: block;
 }
 
-.hvg-card iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-  pointer-events: none;
-  transform: scale(2.1);
-  transform-origin: 50% 25%;
-}
-
 /* Dim — edge columns */
 .hvg-card--dim video,
-.hvg-card--dim iframe {
+.hvg-card--dim img {
   filter: saturate(0.50) brightness(0.30) contrast(0.88);
 }
 
