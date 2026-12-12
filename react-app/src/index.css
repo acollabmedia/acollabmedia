@@ -261,8 +261,6 @@ button {
   position: relative;
   flex: 1;
   min-width: 200px;
-  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
 }
 
 .trust-logos-track {
@@ -274,6 +272,19 @@ button {
 
 .trust-logos-track:hover {
   animation-play-state: paused;
+}
+
+@supports (animation-timeline: view()) {
+  .trust-logos-track {
+    animation-duration: auto;
+    animation-timing-function: cubic-bezier(.22, .61, .36, 1);
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  .trust-logos-track:hover {
+    animation-play-state: running;
+  }
 }
 
 @keyframes scroll-trust {
