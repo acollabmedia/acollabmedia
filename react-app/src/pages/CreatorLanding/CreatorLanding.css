@@ -196,6 +196,12 @@
   color: var(--ink);
 }
 
+.lp-section[id],
+.lp-final-cta[id],
+.lp-hero[id] {
+  scroll-margin-top: 120px;
+}
+
 .lp-nav-cta {
   display: flex;
   gap: 10px;

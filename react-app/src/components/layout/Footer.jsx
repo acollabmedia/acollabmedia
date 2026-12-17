@@ -20,10 +20,10 @@ export default function Footer() {
           <div>
             <h3 className="footer-title">Navigate</h3>
             <div className="footer-links">
-              <span>Creator Showcase</span>
-              <span>Campaign Board</span>
-              <span>How it Works</span>
-              <span>For Brands</span>
+              <a href="#top">Creator Showcase</a>
+              <a href="#why">Why Join</a>
+              <a href="#how">How it Works</a>
+              <a href="#results">Ready to Join?</a>
             </div>
           </div>
 

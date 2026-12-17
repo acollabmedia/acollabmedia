@@ -117,10 +117,14 @@ export default function CreatorLanding() {
 
         <nav className="lp-nav">
           <div className="lp-nav-inner">
-            <div className="lp-logo">
+            <a href="#top" className="lp-logo" aria-label="Back to top">
               <img src={acollalogo} alt="ACollab Logo" style={{ width: '120px' }} />
+            </a>
+            <div className="lp-nav-links" aria-label="Landing page sections">
+              <a href="#why">Why Join</a>
+              <a href="#how">How It Works</a>
+              <a href="#results">Ready to Join?</a>
             </div>
-            {/* Navigation and account actions are hidden while the landing page is in single-page mode. */}
           </div>
         </nav>
 
