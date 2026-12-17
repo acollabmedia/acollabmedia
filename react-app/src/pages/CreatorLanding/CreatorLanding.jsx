@@ -1,7 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../../contexts/AuthContext';
-import { creators } from '../../data.js';
 import HeroVideoGrid from '../../components/sections/HeroVideoGrid.jsx';
 import Footer from '../../components/layout/Footer.jsx';
 import acollalogo from '../../assets/acollalogo.png';
@@ -18,25 +15,18 @@ const earningsSeries = [
   { label: 'Sun', value: 61, amount: '₹9.2K' },
 ];
 
+const creatorStories = [
+  { name: 'Jiya Kapoor', image: '/images/jiya.jpg', niche: 'Travel Creator' },
+  { name: 'Sample Creator 01', initials: '01', niche: 'Lifestyle & Beauty' },
+  { name: 'Sample Creator 02', initials: '02', niche: 'Fitness & Wellness' },
+];
+
 export default function CreatorLanding() {
-  const { openAuthModal = () => { }, currentUser = null, userRole = null } = useAuth() || {};
-  const navigate = useNavigate();
   const observerRef = useRef(null);
   const earningsCardRef = useRef(null);
   const chartRef = useRef(null);
   const mosaicRef = useRef(null);
   const [activePoint, setActivePoint] = useState(earningsSeries.length - 1);
-
-  // Auto-redirect if already logged in and role is resolved
-  useEffect(() => {
-    if (currentUser && userRole) {
-      if (userRole === 'brand') {
-        navigate('/brand/dashboard', { replace: true });
-      } else {
-        navigate('/creator/marketplace', { replace: true });
-      }
-    }
-  }, [currentUser, userRole, navigate]);
 
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
@@ -127,23 +117,10 @@ export default function CreatorLanding() {
 
         <nav className="lp-nav">
           <div className="lp-nav-inner">
-            <a href="#top" className="lp-logo">
+            <div className="lp-logo">
               <img src={acollalogo} alt="ACollab Logo" style={{ width: '120px' }} />
-
-            </a>
-
-            <div className="lp-nav-links">
-              <a href="#why">Why Join</a>
-              <a href="#how">How It Works</a>
-              <a href="#results">Ready to join?</a>
             </div>
-
-            <div className="lp-nav-cta">
-              <button className="lp-btn ghost" onClick={() => openAuthModal('brand')}>For Brands</button>
-              <button className="lp-btn solid" onClick={() => openAuthModal('creator')}>
-                Get Started <i className="fas fa-arrow-right"></i>
-              </button>
-            </div>
+            {/* Navigation and account actions are hidden while the landing page is in single-page mode. */}
           </div>
         </nav>
 
@@ -302,17 +279,23 @@ export default function CreatorLanding() {
         <section className="lp-section">
           <div className="lp-section-head reveal">
             <div className="lp-pill">Creator stories</div>
-            <h2>Premium creators. Real campaigns. <em>Real results.</em></h2>
+            <h2>Creator highlights. <em>Made for collaboration.</em></h2>
           </div>
 
           <div className="lp-creators reveal">
-            {(creators || []).slice(0, 3).map((creator, index) => (
-              <div className={`lp-creator-card lp-creator-card-${index + 1}`} key={creator?.name || Math.random()} style={{ '--di': index }}>
+            {creatorStories.map((creator, index) => (
+              <div className={`lp-creator-card lp-creator-card-${index + 1}`} key={creator.name} style={{ '--di': index }}>
                 <div className="lp-creator-img">
-                  <img src={creator?.image} alt={creator?.name} />
+                  {creator.image ? (
+                    <img src={creator.image} alt={creator.name} />
+                  ) : (
+                    <div className="lp-creator-placeholder" aria-hidden="true">
+                      <span>{creator.initials}</span>
+                    </div>
+                  )}
                   <div className="lp-creator-overlay">
-                    <strong>{creator?.name}</strong>
-                    <span>{creator?.niche || 'Lifestyle & Beauty'}</span>
+                    <strong>{creator.name}</strong>
+                    <span>{creator.niche}</span>
                   </div>
                 </div>
               </div>
@@ -321,7 +304,7 @@ export default function CreatorLanding() {
               <div className="lp-join-inner">
                 <i className="fas fa-plus-circle"></i>
                 <p>Your profile could be here.</p>
-                <button onClick={() => openAuthModal('creator')}>Apply Now</button>
+                {/* <button onClick={() => openAuthModal('creator')}>Apply Now</button> */}
               </div>
             </div>
           </div>
@@ -331,30 +314,30 @@ export default function CreatorLanding() {
           <div className="lp-cta-inner reveal">
             <div className="lp-cta-bg-orb"></div>
             <div className="lp-pill light">Ready to join?</div>
-            <h2>Set up your profile. Start getting<br /> discovered by the right brands.</h2>
-            <p>Select your path below. Takes less than 2 minutes to create your account.</p>
+            <h2>Explore the creator and brand experience.</h2>
+            <p>See how creators can showcase their work and brands can find the right collaborators.</p>
 
             <div className="lp-cta-cards">
-              <button className="lp-path-card creator-path" onClick={() => openAuthModal('creator')}>
+              <div className="lp-path-card creator-path">
                 <div className="lp-path-top">
                   <div className="lp-path-icon creator-icon"><i className="fas fa-camera"></i></div>
                   <i className="fas fa-chevron-right lp-path-arrow"></i>
                 </div>
-                <strong>I am a Creator</strong>
-                <span>Build your profile and get shortlisted for brand campaigns</span>
-              </button>
+                <strong>For Creators</strong>
+                <span>Profiles designed to help brands discover your work</span>
+              </div>
 
-              <button className="lp-path-card brand-path" onClick={() => openAuthModal('brand')}>
+              <div className="lp-path-card brand-path">
                 <div className="lp-path-top">
                   <div className="lp-path-icon brand-icon"><i className="fas fa-building"></i></div>
                   <i className="fas fa-chevron-right lp-path-arrow"></i>
                 </div>
-                <strong>I am a Brand</strong>
-                <span>Post campaigns and hire vetted creators that fit your brief</span>
-              </button>
+                <strong>For Brands</strong>
+                <span>Campaign tools to find creators who fit your brief</span>
+              </div>
             </div>
 
-            <p className="lp-legal">Secure Firebase authentication - End-to-end escrow - Transparent payouts</p>
+            <p className="lp-legal">More creator and brand features coming soon.</p>
           </div>
         </section>
 
