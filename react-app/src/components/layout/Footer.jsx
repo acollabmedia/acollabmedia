@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import acollalogo from '../../assets/acollalogo.png';
 
 export default function Footer() {
@@ -8,9 +9,9 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-copy">
-            <div className="brand">
+            <Link to="/" className="brand">
               <img src={acollalogo} alt="A Collab Media logo" style={{ height: 'auto', width: '120px' }} />
-            </div>
+            </Link>
             <p style={{ marginTop: '18px' }}>
               Helping creators get hired and helping brands find, shortlist, and manage the right creators for every campaign.
             </p>
@@ -20,10 +21,10 @@ export default function Footer() {
           <div>
             <h3 className="footer-title">Navigate</h3>
             <div className="footer-links">
-              <a href="#top">Creator Showcase</a>
-              <a href="#why">Why Join</a>
-              <a href="#how">How it Works</a>
-              <a href="#results">Ready to Join?</a>
+              <a href="/#top">Creator Showcase</a>
+              <a href="/#why">Why Join</a>
+              <a href="/#how">How it Works</a>
+              <a href="/#results">Ready to Join?</a>
             </div>
           </div>
 

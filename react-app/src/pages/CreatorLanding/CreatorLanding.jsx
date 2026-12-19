@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import HeroVideoGrid from '../../components/sections/HeroVideoGrid.jsx';
 import Footer from '../../components/layout/Footer.jsx';
+import { creators } from '../../data/creatorsData.js';
 import acollalogo from '../../assets/acollalogo.png';
 
 import './CreatorLanding.css';
@@ -13,12 +15,6 @@ const earningsSeries = [
   { label: 'Fri', value: 58, amount: '₹8.7K' },
   { label: 'Sat', value: 77, amount: '₹11.6K' },
   { label: 'Sun', value: 61, amount: '₹9.2K' },
-];
-
-const creatorStories = [
-  { name: 'Jiya Kapoor', image: '/images/jiya.jpg', niche: 'Travel Creator' },
-  { name: 'Sample Creator 01', initials: '01', niche: 'Lifestyle & Beauty' },
-  { name: 'Sample Creator 02', initials: '02', niche: 'Fitness & Wellness' },
 ];
 
 export default function CreatorLanding() {
@@ -280,35 +276,36 @@ export default function CreatorLanding() {
           </div>
         </section>
 
-        <section className="lp-section">
+        <section id="creators" className="lp-section">
           <div className="lp-section-head reveal">
             <div className="lp-pill">Creator stories</div>
             <h2>Creator highlights. <em>Made for collaboration.</em></h2>
           </div>
 
           <div className="lp-creators reveal">
-            {creatorStories.map((creator, index) => (
-              <div className={`lp-creator-card lp-creator-card-${index + 1}`} key={creator.name} style={{ '--di': index }}>
+            {creators.map((creator, index) => (
+              <Link
+                to={`/creators/${creator.slug}`}
+                className={`lp-creator-card lp-creator-card-${index + 1}`}
+                key={creator.slug}
+                style={{ '--di': index }}
+                aria-label={`View ${creator.name}'s profile`}
+              >
                 <div className="lp-creator-img">
-                  {creator.image ? (
-                    <img src={creator.image} alt={creator.name} />
-                  ) : (
-                    <div className="lp-creator-placeholder" aria-hidden="true">
-                      <span>{creator.initials}</span>
-                    </div>
-                  )}
+                  <img src={creator.cover} alt={`${creator.name}, ${creator.niche}`} />
                   <div className="lp-creator-overlay">
                     <strong>{creator.name}</strong>
                     <span>{creator.niche}</span>
+                    <span className="lp-creator-view">View profile <i className="fas fa-arrow-right" aria-hidden="true"></i></span>
                   </div>
                 </div>
-              </div>
+              </Link>
             ))}
             <div className="lp-creator-join">
               <div className="lp-join-inner">
-                <i className="fas fa-plus-circle"></i>
+                <i className="fas fa-plus-circle" aria-hidden="true"></i>
                 <p>Your profile could be here.</p>
-                {/* <button onClick={() => openAuthModal('creator')}>Apply Now</button> */}
+                <a href="#results" className="lp-join-btn">Apply as Creator</a>
               </div>
             </div>
           </div>
