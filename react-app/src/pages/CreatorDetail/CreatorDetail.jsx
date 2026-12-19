@@ -312,7 +312,7 @@ function CreatorDetailView({ creator }) {
           {statItems.map((stat) => (
             <div className="cd-stat-card" key={stat.label}>
               <div className="cd-stat-icon"><i className={`fas ${stat.icon}`} aria-hidden="true"></i></div>
-              <strong><CountUp value={stat.value} /></strong>
+              <strong className={/^[\d.,]/.test(String(stat.value)) ? undefined : 'cd-stat-text'}><CountUp value={stat.value} /></strong>
               <span>{stat.label}</span>
             </div>
           ))}

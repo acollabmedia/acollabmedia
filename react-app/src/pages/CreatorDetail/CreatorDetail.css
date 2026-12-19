@@ -419,6 +419,15 @@
   color: var(--ink);
 }
 
+.cd-stat-card strong.cd-stat-text {
+  margin-top: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
 .cd-stat-card span {
   display: block;
   margin-top: 8px;
