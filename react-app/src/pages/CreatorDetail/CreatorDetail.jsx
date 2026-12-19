@@ -1,9 +1,51 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { getCreatorBySlug } from '../../data/creatorsData.js';
+import { creators, getCreatorBySlug } from '../../data/creatorsData.js';
 import Footer from '../../components/layout/Footer.jsx';
 import acollalogo from '../../assets/acollalogo.png';
 import './CreatorDetail.css';
+
+function CountUp({ value }) {
+  const text = String(value);
+  const match = text.match(/^([\d.]+)(.*)$/);
+  const hasNumber = Boolean(match);
+  const target = match ? Number.parseFloat(match[1]) : 0;
+  const suffix = match ? match[2] : text;
+  const decimals = match && match[1].includes('.') ? match[1].split('.')[1].length : 0;
+  const [display, setDisplay] = useState(0);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !hasNumber) return undefined;
+    let frameId = null;
+    let started = false;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting || started) return;
+        started = true;
+        const startTime = performance.now();
+        const duration = 1400;
+        const tick = (now) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          setDisplay(target * eased);
+          if (progress < 1) frameId = requestAnimationFrame(tick);
+        };
+        frameId = requestAnimationFrame(tick);
+        observer.disconnect();
+      });
+    }, { threshold: 0.4 });
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      if (frameId !== null) cancelAnimationFrame(frameId);
+    };
+  }, [target, hasNumber]);
+
+  if (!hasNumber) return value;
+  return <span ref={ref}>{display.toFixed(decimals)}{suffix}</span>;
+}
 
 function DetailNav() {
   return (
@@ -25,8 +67,84 @@ function DetailNav() {
 
 function CreatorDetailView({ creator }) {
   const [lightbox, setLightbox] = useState(null);
+  const [copied, setCopied] = useState(false);
+  const [barsVisible, setBarsVisible] = useState(false);
+  const [showFloating, setShowFloating] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const rootRef = useRef(null);
+  const insightsRef = useRef(null);
+  const frameRef = useRef(null);
+  const railRef = useRef(null);
+  const swipeStartRef = useRef(null);
+  const copiedTimerRef = useRef(null);
   const gallery = creator.gallery;
   const canBrowseGallery = gallery.length > 1;
+  const otherCreators = creators.filter((item) => item.slug !== creator.slug);
+
+  useEffect(() => {
+    const previousTitle = document.title;
+    const canonical = document.querySelector('link[rel="canonical"]');
+    const previousCanonical = canonical?.getAttribute('href');
+
+    document.title = `${creator.name} | ${creator.niche} | A Collab Media`;
+    canonical?.setAttribute('href', `${window.location.origin}/creators/${creator.slug}`);
+
+    return () => {
+      document.title = previousTitle;
+      if (canonical && previousCanonical) canonical.setAttribute('href', previousCanonical);
+    };
+  }, [creator.name, creator.niche, creator.slug]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return undefined;
+    const items = root.querySelectorAll('.cd-reveal');
+    if (!items.length) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('cd-in');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    items.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const element = insightsRef.current;
+    if (!element) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        setBarsVisible(true);
+        observer.disconnect();
+      });
+    }, { threshold: 0.25 });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    let frame = null;
+    const update = () => {
+      frame = null;
+      const scrollTop = window.scrollY;
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(100, (scrollTop / maxScroll) * 100) : 0);
+      setShowFloating(scrollTop > 460);
+    };
+    const onScroll = () => {
+      if (frame === null) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame !== null) cancelAnimationFrame(frame);
+    };
+  }, []);
 
   useEffect(() => {
     if (lightbox === null) return undefined;
@@ -46,6 +164,66 @@ function CreatorDetailView({ creator }) {
     };
   }, [lightbox]);
 
+  useEffect(() => () => {
+    if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+  }, []);
+
+  const handleShare = async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${creator.name} | A Collab Media`,
+          text: creator.tagline,
+          url,
+        });
+        return;
+      } catch {
+        setCopied(false);
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      window.prompt('Copy this profile link', url);
+      return;
+    }
+    setCopied(true);
+    if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
+    copiedTimerRef.current = setTimeout(() => setCopied(false), 2200);
+  };
+
+  const handleHeroMove = (event) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    event.currentTarget.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+    event.currentTarget.style.setProperty('--my', `${event.clientY - rect.top}px`);
+  };
+
+  const handleTiltMove = (event) => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const rect = frame.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width;
+    const py = (event.clientY - rect.top) / rect.height;
+    frame.style.setProperty('--ry', `${((px - 0.5) * 14).toFixed(2)}deg`);
+    frame.style.setProperty('--rx', `${((0.5 - py) * 10).toFixed(2)}deg`);
+    frame.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`);
+    frame.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`);
+  };
+
+  const resetTilt = () => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    frame.style.setProperty('--rx', '0deg');
+    frame.style.setProperty('--ry', '0deg');
+  };
+
+  const scrollRail = (direction) => {
+    const rail = railRef.current;
+    if (!rail) return;
+    rail.scrollBy({ left: direction * Math.min(rail.clientWidth * 0.8, 460), behavior: 'smooth' });
+  };
+
   const statItems = [
     { label: 'Followers', value: creator.stats.followers, icon: 'fa-users' },
     { label: 'Avg. campaign reach', value: creator.stats.avgReach, icon: 'fa-eye' },
@@ -56,7 +234,9 @@ function CreatorDetailView({ creator }) {
   const inquiryLink = `mailto:acollabmedia@gmail.com?subject=${encodeURIComponent(`Campaign enquiry for ${creator.name}`)}&body=${encodeURIComponent(`Hi A Collab Media team,\n\nWe would like to collaborate with ${creator.name} on a campaign. Please share the media kit and availability.\n\nBrand:\nCampaign:\nTimeline:\n`)}`;
 
   return (
-    <div className="lp cd">
+    <div className="lp cd" ref={rootRef}>
+      <div className="cd-progress" style={{ transform: `scaleX(${scrollProgress / 100})` }} aria-hidden="true"></div>
+
       <div className="lp-bg" aria-hidden="true">
         <div className="lp-bg-mesh"></div>
         <div className="lp-bg-orb orb-a"></div>
@@ -68,7 +248,9 @@ function CreatorDetailView({ creator }) {
       <DetailNav />
 
       <main className="cd-main">
-        <section className="cd-hero">
+        <section className="cd-hero" onMouseMove={handleHeroMove}>
+          <div className="cd-hero-glow" aria-hidden="true"></div>
+
           <div className="cd-hero-copy">
             <nav className="cd-breadcrumb" aria-label="Breadcrumb">
               <Link to="/">Home</Link>
@@ -98,6 +280,10 @@ function CreatorDetailView({ creator }) {
                 <i className="fas fa-paper-plane" aria-hidden="true"></i>
                 Invite to campaign
               </a>
+              <button type="button" className="cd-btn cd-btn-ghost" onClick={handleShare}>
+                <i className={`fas ${copied ? 'fa-check' : 'fa-share-nodes'}`} aria-hidden="true"></i>
+                {copied ? 'Link copied' : 'Share profile'}
+              </button>
               <Link className="cd-btn cd-btn-ghost" to="/#creators">
                 <i className="fas fa-arrow-left" aria-hidden="true"></i>
                 All creators
@@ -106,8 +292,17 @@ function CreatorDetailView({ creator }) {
           </div>
 
           <div className="cd-hero-visual">
-            <div className="cd-photo-frame">
+            <div
+              className="cd-photo-frame"
+              ref={frameRef}
+              onMouseMove={handleTiltMove}
+              onMouseLeave={resetTilt}
+            >
               <img src={creator.cover} alt={`${creator.name}, ${creator.niche}`} />
+              <div className="cd-availability">
+                <span className="cd-pulse" aria-hidden="true"></span>
+                Open to collabs
+              </div>
               <div className="cd-photo-badge">
                 <strong>{creator.stats.avgReach}</strong>
                 <span>Avg. campaign reach</span>
@@ -120,25 +315,25 @@ function CreatorDetailView({ creator }) {
           {statItems.map((stat) => (
             <div className="cd-stat-card" key={stat.label}>
               <div className="cd-stat-icon"><i className={`fas ${stat.icon}`} aria-hidden="true"></i></div>
-              <strong>{stat.value}</strong>
+              <strong><CountUp value={stat.value} /></strong>
               <span>{stat.label}</span>
             </div>
           ))}
         </section>
 
         <section className="cd-section">
-          <div className="cd-section-head">
+          <div className="cd-section-head cd-reveal">
             <div className="lp-pill">Audience insights</div>
             <h2>Reach that actually <em>converts.</em></h2>
             <p>A quick look at who follows {creator.name}, where they are, and the content formats that perform best for brand campaigns.</p>
           </div>
 
-          <div className="cd-insights">
-            <div className="cd-panel">
+          <div className="cd-insights" ref={insightsRef}>
+            <div className="cd-panel cd-reveal">
               <h3>Audience mix</h3>
               <div className="cd-gender-bar" aria-label={`Audience gender split: ${creator.audience.gender.female}% female, ${creator.audience.gender.male}% male`}>
-                <span style={{ width: `${creator.audience.gender.female}%` }}></span>
-                <span style={{ width: `${creator.audience.gender.male}%` }}></span>
+                <span style={{ width: barsVisible ? `${creator.audience.gender.female}%` : '0%' }}></span>
+                <span style={{ width: barsVisible ? `${creator.audience.gender.male}%` : '0%' }}></span>
               </div>
               <div className="cd-gender-legend">
                 <span><i className="cd-dot cd-dot-female"></i>Female {creator.audience.gender.female}%</span>
@@ -147,17 +342,22 @@ function CreatorDetailView({ creator }) {
 
               <h3 className="cd-panel-subtitle">Age groups</h3>
               <div className="cd-age-list">
-                {creator.audience.ageGroups.map((group) => (
+                {creator.audience.ageGroups.map((group, index) => (
                   <div className="cd-age-row" key={group.label}>
                     <span>{group.label}</span>
-                    <div className="cd-age-track"><i style={{ width: `${group.value}%` }}></i></div>
+                    <div className="cd-age-track">
+                      <i style={{
+                        width: barsVisible ? `${group.value}%` : '0%',
+                        transitionDelay: `${index * 90}ms`,
+                      }}></i>
+                    </div>
                     <strong>{group.value}%</strong>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="cd-panel">
+            <div className="cd-panel cd-reveal" style={{ transitionDelay: '90ms' }}>
               <h3>Top cities</h3>
               <div className="cd-chip-list">
                 {creator.audience.topCities.map((city) => (
@@ -184,7 +384,7 @@ function CreatorDetailView({ creator }) {
               </div>
             </div>
 
-            <div className="cd-panel cd-panel-dark">
+            <div className="cd-panel cd-panel-dark cd-reveal" style={{ transitionDelay: '180ms' }}>
               <div className="cd-panel-badge"><i className="fas fa-bolt" aria-hidden="true"></i> Campaign ready</div>
               <h3>What {creator.name} can deliver</h3>
               <ul className="cd-deliverables">
@@ -204,22 +404,24 @@ function CreatorDetailView({ creator }) {
 
         {canBrowseGallery && (
           <section className="cd-section cd-gallery-section">
-            <div className="cd-section-head">
+            <div className="cd-section-head cd-reveal">
               <div className="lp-pill">Portfolio</div>
               <h2>More from <em>{creator.name}.</em></h2>
-              <p>Tap any photo to open the full-size gallery.</p>
+              <p>Tap any photo to open the full-size gallery. Swipe or use the arrow keys to browse.</p>
             </div>
 
             <div className={`cd-gallery${gallery.length === 2 ? ' cd-gallery-duo' : ''}`}>
               {gallery.map((image, index) => (
                 <button
                   type="button"
-                  className="cd-shot"
+                  className="cd-shot cd-reveal"
                   key={`${creator.slug}-${index}`}
+                  style={{ transitionDelay: `${Math.min(index * 70, 420)}ms` }}
                   onClick={() => setLightbox(index)}
                   aria-label={`Open photo ${index + 1} of ${gallery.length}`}
                 >
                   <img src={image} alt={`${creator.name} portfolio ${index + 1}`} loading="lazy" />
+                  <span className="cd-shot-index">{String(index + 1).padStart(2, '0')}</span>
                   <span className="cd-shot-zoom"><i className="fas fa-expand" aria-hidden="true"></i></span>
                 </button>
               ))}
@@ -227,7 +429,42 @@ function CreatorDetailView({ creator }) {
           </section>
         )}
 
-        <section className="cd-cta">
+        <section className="cd-section cd-more-section">
+          <div className="cd-more-head cd-reveal">
+            <div>
+              <div className="lp-pill">More creators</div>
+              <h2>Discover more <em>creator stories.</em></h2>
+            </div>
+            <div className="cd-more-nav">
+              <button type="button" onClick={() => scrollRail(-1)} aria-label="Scroll creators left">
+                <i className="fas fa-arrow-left" aria-hidden="true"></i>
+              </button>
+              <button type="button" onClick={() => scrollRail(1)} aria-label="Scroll creators right">
+                <i className="fas fa-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <div className="cd-more-rail cd-reveal" ref={railRef}>
+            {otherCreators.map((other) => (
+              <Link
+                key={other.slug}
+                to={`/creators/${other.slug}`}
+                className="cd-more-card"
+                aria-label={`View ${other.name}'s profile`}
+              >
+                <img src={other.cover} alt={`${other.name}, ${other.niche}`} loading="lazy" />
+                <div className="cd-more-overlay">
+                  <strong>{other.name}</strong>
+                  <span>{other.niche}</span>
+                  <span className="cd-more-link">View profile <i className="fas fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="cd-cta cd-reveal">
           <div className="lp-pill light">Ready to collaborate?</div>
           <h2>Work with {creator.name} on your next campaign.</h2>
           <p>Share your brief with A Collab Media and we will match you with {creator.name} or another creator in your niche.</p>
@@ -239,6 +476,25 @@ function CreatorDetailView({ creator }) {
       </main>
 
       <Footer />
+
+      <div className={`cd-floating${showFloating && lightbox === null ? ' is-visible' : ''}`}>
+        <div className="cd-floating-profile">
+          <img src={creator.cover} alt="" />
+          <div>
+            <strong>{creator.name}</strong>
+            <span>{creator.niche}</span>
+          </div>
+        </div>
+        <div className="cd-floating-actions">
+          <button type="button" className="cd-floating-share" onClick={handleShare} aria-label="Share profile">
+            <i className={`fas ${copied ? 'fa-check' : 'fa-share-nodes'}`} aria-hidden="true"></i>
+          </button>
+          <a className="cd-floating-cta" href={inquiryLink}>
+            <i className="fas fa-paper-plane" aria-hidden="true"></i>
+            Invite to campaign
+          </a>
+        </div>
+      </div>
 
       {lightbox !== null && (
         <div className="cd-lightbox" role="dialog" aria-modal="true" aria-label={`${creator.name} gallery`} onClick={() => setLightbox(null)}>
@@ -259,9 +515,23 @@ function CreatorDetailView({ creator }) {
             </button>
           )}
           <img
+            key={lightbox}
             src={gallery[lightbox]}
             alt={`${creator.name} portfolio ${lightbox + 1}`}
             onClick={(event) => event.stopPropagation()}
+            onPointerDown={(event) => {
+              swipeStartRef.current = event.clientX;
+            }}
+            onPointerUp={(event) => {
+              if (swipeStartRef.current === null) return;
+              const delta = event.clientX - swipeStartRef.current;
+              swipeStartRef.current = null;
+              if (!canBrowseGallery || Math.abs(delta) < 50) return;
+              setLightbox((index) => (delta < 0 ? (index + 1) % gallery.length : (index - 1 + gallery.length) % gallery.length));
+            }}
+            onPointerCancel={() => {
+              swipeStartRef.current = null;
+            }}
           />
           {canBrowseGallery && (
             <button
