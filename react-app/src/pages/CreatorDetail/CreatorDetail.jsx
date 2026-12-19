@@ -1,23 +1,28 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { creators, getCreatorBySlug } from '../../data/creatorsData.js';
+import { creators, getCreatorBySlug, profileDataNote, profileDataUpdated } from '../../data/creatorsData.js';
 import Footer from '../../components/layout/Footer.jsx';
 import acollalogo from '../../assets/acollalogo.png';
 import './CreatorDetail.css';
 
 function CountUp({ value }) {
   const text = String(value);
-  const match = text.match(/^([\d.]+)(.*)$/);
+  const match = text.match(/^([\d,.]+)(.*)$/);
   const hasNumber = Boolean(match);
-  const target = match ? Number.parseFloat(match[1]) : 0;
+  const numericPart = match ? match[1].replace(/,/g, '') : '0';
+  const target = Number.parseFloat(numericPart);
   const suffix = match ? match[2] : text;
+  const usesGrouping = Boolean(match && match[1].includes(','));
   const decimals = match && match[1].includes('.') ? match[1].split('.')[1].length : 0;
-  const [display, setDisplay] = useState(0);
+  const [display, setDisplay] = useState(() => (
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? target : 0
+  ));
   const ref = useRef(null);
 
   useEffect(() => {
     const element = ref.current;
     if (!element || !hasNumber) return undefined;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     let frameId = null;
     let started = false;
     const observer = new IntersectionObserver((entries) => {
@@ -43,8 +48,11 @@ function CountUp({ value }) {
     };
   }, [target, hasNumber]);
 
-  if (!hasNumber) return value;
-  return <span ref={ref}>{display.toFixed(decimals)}{suffix}</span>;
+  if (!hasNumber || Number.isNaN(target)) return value;
+  const formatted = usesGrouping
+    ? display.toLocaleString('en-IN', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+    : display.toFixed(decimals);
+  return <span ref={ref}>{formatted}{suffix}</span>;
 }
 
 function DetailNav() {
@@ -68,11 +76,9 @@ function DetailNav() {
 function CreatorDetailView({ creator }) {
   const [lightbox, setLightbox] = useState(null);
   const [copied, setCopied] = useState(false);
-  const [barsVisible, setBarsVisible] = useState(false);
   const [showFloating, setShowFloating] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const rootRef = useRef(null);
-  const insightsRef = useRef(null);
   const frameRef = useRef(null);
   const railRef = useRef(null);
   const swipeStartRef = useRef(null);
@@ -85,15 +91,19 @@ function CreatorDetailView({ creator }) {
     const previousTitle = document.title;
     const canonical = document.querySelector('link[rel="canonical"]');
     const previousCanonical = canonical?.getAttribute('href');
+    const metaDescription = document.querySelector('meta[name="description"]');
+    const previousDescription = metaDescription?.getAttribute('content');
 
     document.title = `${creator.name} | ${creator.niche} | A Collab Media`;
     canonical?.setAttribute('href', `${window.location.origin}/creators/${creator.slug}`);
+    metaDescription?.setAttribute('content', creator.bio);
 
     return () => {
       document.title = previousTitle;
       if (canonical && previousCanonical) canonical.setAttribute('href', previousCanonical);
+      if (metaDescription && previousDescription) metaDescription.setAttribute('content', previousDescription);
     };
-  }, [creator.name, creator.niche, creator.slug]);
+  }, [creator.bio, creator.name, creator.niche, creator.slug]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -108,20 +118,6 @@ function CreatorDetailView({ creator }) {
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     items.forEach((item) => observer.observe(item));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const element = insightsRef.current;
-    if (!element) return undefined;
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        setBarsVisible(true);
-        observer.disconnect();
-      });
-    }, { threshold: 0.25 });
-    observer.observe(element);
     return () => observer.disconnect();
   }, []);
 
@@ -226,9 +222,9 @@ function CreatorDetailView({ creator }) {
 
   const statItems = [
     { label: 'Followers', value: creator.stats.followers, icon: 'fa-users' },
-    { label: 'Avg. campaign reach', value: creator.stats.avgReach, icon: 'fa-eye' },
-    { label: 'Engagement rate', value: creator.stats.engagement, icon: 'fa-heart' },
-    { label: 'Brand campaigns', value: creator.stats.campaigns, icon: 'fa-briefcase' },
+    { label: 'Typical reel views', value: creator.stats.typicalViews, icon: 'fa-eye' },
+    { label: 'Avg. of last 9 reels', value: creator.stats.avgViews, icon: 'fa-chart-line' },
+    { label: 'Best reel', value: creator.stats.bestReel, icon: 'fa-bolt' },
   ];
 
   const inquiryLink = `mailto:acollabmedia@gmail.com?subject=${encodeURIComponent(`Campaign enquiry for ${creator.name}`)}&body=${encodeURIComponent(`Hi A Collab Media team,\n\nWe would like to collaborate with ${creator.name} on a campaign. Please share the media kit and availability.\n\nBrand:\nCampaign:\nTimeline:\n`)}`;
@@ -270,9 +266,10 @@ function CreatorDetailView({ creator }) {
             <p className="cd-bio">{creator.bio}</p>
 
             <div className="cd-meta">
-              <span><i className="fas fa-location-dot" aria-hidden="true"></i>{creator.location}</span>
-              <span><i className="fab fa-instagram" aria-hidden="true"></i>{creator.handle}</span>
-              <span><i className="fas fa-clock" aria-hidden="true"></i>Replies {creator.responseTime.toLowerCase()}</span>
+              <span><i className="fas fa-location-dot" aria-hidden="true"></i>{creator.location === 'Not listed' ? 'Location not listed' : creator.location}</span>
+              <a href={creator.instagramUrl} target="_blank" rel="noopener noreferrer"><i className="fab fa-instagram" aria-hidden="true"></i>{creator.handle}</a>
+              {creator.age && <span><i className="fas fa-child" aria-hidden="true"></i>{creator.age}</span>}
+              <span><i className="fas fa-calendar-check" aria-hidden="true"></i>Updated {profileDataUpdated}</span>
             </div>
 
             <div className="cd-hero-actions">
@@ -301,11 +298,11 @@ function CreatorDetailView({ creator }) {
               <img src={creator.cover} alt={`${creator.name}, ${creator.niche}`} />
               <div className="cd-availability">
                 <span className="cd-pulse" aria-hidden="true"></span>
-                Open to collabs
+                A Collab Media creator
               </div>
               <div className="cd-photo-badge">
-                <strong>{creator.stats.avgReach}</strong>
-                <span>Avg. campaign reach</span>
+                <strong><CountUp value={creator.stats.bestReel} /></strong>
+                <span>Best performing reel</span>
               </div>
             </div>
           </div>
@@ -323,83 +320,76 @@ function CreatorDetailView({ creator }) {
 
         <section className="cd-section">
           <div className="cd-section-head cd-reveal">
-            <div className="lp-pill">Audience insights</div>
-            <h2>Reach that actually <em>converts.</em></h2>
-            <p>A quick look at who follows {creator.name}, where they are, and the content formats that perform best for brand campaigns.</p>
+            <div className="lp-pill">Creator profile</div>
+            <h2>Content, brands and <em>collab history.</em></h2>
+            <p>A closer look at what {creator.name} creates, the brands on her profile, and the collaboration with A Collab Media.</p>
           </div>
 
-          <div className="cd-insights" ref={insightsRef}>
+          <div className="cd-insights">
             <div className="cd-panel cd-reveal">
-              <h3>Audience mix</h3>
-              <div className="cd-gender-bar" aria-label={`Audience gender split: ${creator.audience.gender.female}% female, ${creator.audience.gender.male}% male`}>
-                <span style={{ width: barsVisible ? `${creator.audience.gender.female}%` : '0%' }}></span>
-                <span style={{ width: barsVisible ? `${creator.audience.gender.male}%` : '0%' }}></span>
-              </div>
-              <div className="cd-gender-legend">
-                <span><i className="cd-dot cd-dot-female"></i>Female {creator.audience.gender.female}%</span>
-                <span><i className="cd-dot cd-dot-male"></i>Male {creator.audience.gender.male}%</span>
-              </div>
-
-              <h3 className="cd-panel-subtitle">Age groups</h3>
-              <div className="cd-age-list">
-                {creator.audience.ageGroups.map((group, index) => (
-                  <div className="cd-age-row" key={group.label}>
-                    <span>{group.label}</span>
-                    <div className="cd-age-track">
-                      <i style={{
-                        width: barsVisible ? `${group.value}%` : '0%',
-                        transitionDelay: `${index * 90}ms`,
-                      }}></i>
-                    </div>
-                    <strong>{group.value}%</strong>
-                  </div>
-                ))}
-              </div>
+              <h3>Content style</h3>
+              {creator.contentStyle.length > 0 ? (
+                <ul className="cd-content-list">
+                  {creator.contentStyle.map((item) => (
+                    <li key={item}>
+                      <i className="fas fa-circle-check" aria-hidden="true"></i>{item}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="cd-status-note">{creator.statusNote}</p>
+              )}
+              {creator.contentStyle.length > 0 && creator.statusNote && (
+                <p className="cd-status-note">{creator.statusNote}</p>
+              )}
             </div>
 
             <div className="cd-panel cd-reveal" style={{ transitionDelay: '90ms' }}>
-              <h3>Top cities</h3>
-              <div className="cd-chip-list">
-                {creator.audience.topCities.map((city) => (
-                  <span className="cd-chip" key={city}>
-                    <i className="fas fa-location-dot" aria-hidden="true"></i>{city}
-                  </span>
-                ))}
-              </div>
+              <h3>At a glance</h3>
+              <dl className="cd-fact-list">
+                <div><dt>Followers</dt><dd>{creator.stats.followers}</dd></div>
+                <div><dt>Posts</dt><dd>{creator.stats.posts}</dd></div>
+                <div><dt>Niche</dt><dd>{creator.niche}</dd></div>
+                <div><dt>Based in</dt><dd>{creator.location === 'Not listed' ? 'Not listed' : creator.location}</dd></div>
+                {creator.age && <div><dt>Age</dt><dd>{creator.age}</dd></div>}
+                <div><dt>Top reels</dt><dd>{creator.topReels.join(' · ')}</dd></div>
+              </dl>
 
-              <h3 className="cd-panel-subtitle">Languages</h3>
-              <div className="cd-chip-list">
-                {creator.audience.languages.map((language) => (
-                  <span className="cd-chip cd-chip-soft" key={language}>
-                    <i className="fas fa-language" aria-hidden="true"></i>{language}
-                  </span>
-                ))}
-              </div>
-
-              <h3 className="cd-panel-subtitle">Content categories</h3>
-              <div className="cd-chip-list">
-                {creator.categories.map((category) => (
-                  <span className="cd-chip cd-chip-accent" key={category}>{category}</span>
-                ))}
-              </div>
+              {creator.brands.length > 0 && (
+                <>
+                  <h3 className="cd-panel-subtitle">Brands on profile</h3>
+                  <div className="cd-chip-list">
+                    {creator.brands.map((brand) => (
+                      <span className="cd-chip" key={brand}>
+                        <i className="fas fa-star" aria-hidden="true"></i>{brand}
+                      </span>
+                    ))}
+                  </div>
+                </>
+              )}
             </div>
 
             <div className="cd-panel cd-panel-dark cd-reveal" style={{ transitionDelay: '180ms' }}>
-              <div className="cd-panel-badge"><i className="fas fa-bolt" aria-hidden="true"></i> Campaign ready</div>
-              <h3>What {creator.name} can deliver</h3>
-              <ul className="cd-deliverables">
-                {creator.deliverables.map((item) => (
-                  <li key={item}>
-                    <i className="fas fa-circle-check" aria-hidden="true"></i>{item}
-                  </li>
-                ))}
-              </ul>
+              <div className="cd-panel-badge"><i className="fas fa-handshake" aria-hidden="true"></i> With A Collab Media</div>
+              {creator.collab ? (
+                <>
+                  <h3>{creator.collab.title}</h3>
+                  <p className="cd-panel-text">{creator.collab.text}</p>
+                </>
+              ) : (
+                <>
+                  <h3>Profile in progress</h3>
+                  <p className="cd-panel-text">Collaboration details for {creator.name} will be added once her profile is confirmed.</p>
+                </>
+              )}
               <div className="cd-response">
-                <span>Typical response time</span>
-                <strong>{creator.responseTime}</strong>
+                <span>Profile data updated</span>
+                <strong>{profileDataUpdated}</strong>
               </div>
             </div>
           </div>
+
+          <p className="cd-data-note cd-reveal">{profileDataNote}</p>
         </section>
 
         {canBrowseGallery && (
