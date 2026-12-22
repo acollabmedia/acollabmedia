@@ -392,12 +392,15 @@ async function buildSitemap() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.join('\n')}\n</urlset>\n`;
 }
 
-app.get('/api/sitemap.xml', asyncRoute(async (req, res) => {
+async function sendSitemap(req, res) {
   const xml = await buildSitemap();
   res.set('Content-Type', 'application/xml; charset=utf-8');
   res.set('Cache-Control', 'public, max-age=300');
   res.send(xml);
-}));
+}
+
+app.get('/sitemap.xml', asyncRoute(sendSitemap));
+app.get('/api/sitemap.xml', asyncRoute(sendSitemap));
 
 app.use('/api', (req, res) => {
   res.status(404).json({ error: 'API route not found.' });

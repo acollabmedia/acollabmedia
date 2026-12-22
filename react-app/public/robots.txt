@@ -2,4 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://acollabmedia.com/sitemap.xml
-Sitemap: https://acollabmedia.com/api/sitemap.xml
