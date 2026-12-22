@@ -158,6 +158,7 @@ export default function ForBrandsPage() {
           </Link>
           <div className="lp-nav-links" aria-label="For Brands page sections">
             <Link to="/">Home</Link>
+            <Link to="/blog">Blog</Link>
             <a href="#why-brands">Why Brands</a>
             <a href="#process">How It Works</a>
             <a href="#brand-faqs">FAQs</a>

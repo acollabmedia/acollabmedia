@@ -14,7 +14,7 @@ import CreatorSetupModal from '../../components/modals/CreatorSetupModal.jsx';
 import './CreatorMarketplace.css';
 
 export default function CreatorMarketplace() {
-  const { currentUser, logout, openAuthModal } = useAuth();
+  const { currentUser, openAuthModal } = useAuth();
   const navigate = useNavigate();
   const [isSetupModalOpen, setIsSetupModalOpen] = React.useState(false);
 
@@ -54,15 +54,6 @@ export default function CreatorMarketplace() {
       observer.disconnect();
     };
   }, [currentUser]);
-
-  const handleLogout = async () => {
-    try {
-      await logout();
-      navigate('/');
-    } catch (error) {
-      console.error('Failed to log out', error);
-    }
-  };
 
   if (!currentUser) {
     return <div className="loader-screen" style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#0f172a', color: 'white' }}>Loading...</div>;

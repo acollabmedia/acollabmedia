@@ -177,6 +177,7 @@ export default function CreatorLanding() {
             </a>
             <div className="lp-nav-links" aria-label="Landing page sections">
               <Link to="/influencer-marketing-agency-india/">For Brands</Link>
+              <Link to="/blog">Blog</Link>
               <a href="#why">Why Creators</a>
               <a href="#brands">Why Brands</a>
               <a href="#how">How It Works</a>

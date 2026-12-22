@@ -59,5 +59,11 @@ export default defineConfig({
   server: {
     // host: '192.168.1.8', // Explicitly expose the server on this IP
     port: 5173,
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:5055',
+        changeOrigin: true,
+      },
+    },
   },
 })

@@ -51,7 +51,7 @@ export default function Testimonials() {
         </div>
 
         <div className="tcard-grid" data-reveal-grid>
-          {testimonials.map((t, i) => (
+          {testimonials.map((t) => (
             <article className="tcard" key={t.name} data-reveal>
               <Stars />
               <p className="tcard-quote">&ldquo;{t.quote}&rdquo;</p>

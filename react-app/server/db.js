@@ -1,0 +1,65 @@
+import { MongoClient } from 'mongodb';
+
+const DEFAULT_DB = 'acollabmedia';
+
+let clientPromise = null;
+let indexesReady = false;
+
+function getUri() {
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error('MONGODB_URI is required. Add your live MongoDB connection string.');
+  }
+  return uri;
+}
+
+function getDbName() {
+  return process.env.MONGODB_DB || DEFAULT_DB;
+}
+
+async function connect() {
+  if (!clientPromise) {
+    const client = new MongoClient(getUri(), {
+      serverSelectionTimeoutMS: 8000,
+      maxPoolSize: 10,
+    });
+    clientPromise = client.connect().catch((error) => {
+      clientPromise = null;
+      throw error;
+    });
+  }
+  return clientPromise;
+}
+
+export async function getDb() {
+  const client = await connect();
+  const db = client.db(getDbName());
+
+  if (!indexesReady) {
+    indexesReady = true;
+    try {
+      await db.collection('posts').createIndex({ slug: 1 }, { unique: true });
+      await db.collection('posts').createIndex({ status: 1, publishedAt: -1 });
+      await db.collection('posts').createIndex({ updatedAt: -1 });
+    } catch (error) {
+      indexesReady = false;
+      throw error;
+    }
+  }
+
+  return db;
+}
+
+export async function getPostsCollection() {
+  const db = await getDb();
+  return db.collection('posts');
+}
+
+export async function getMediaCollection() {
+  const db = await getDb();
+  return db.collection('media');
+}
+
+export function getAdminPassword() {
+  return process.env.ADMIN_PASSWORD || 'acollabmedia2026';
+}

@@ -42,7 +42,7 @@ export default function USP() {
         </div>
 
         <div className="usp-enhanced-grid" data-reveal-grid>
-          {usps.map((u, i) => (
+          {usps.map((u) => (
             <article className="usp-enhanced-card" key={u.title} data-reveal>
               <div className="usp-enhanced-icon">
                 <i className={`fas ${u.icon}`}></i>

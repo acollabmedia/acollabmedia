@@ -56,6 +56,7 @@ export default function Footer() {
             <div className="footer-links">
               <Link to="/">Home</Link>
               <Link to="/influencer-marketing-agency-india/">For Brands</Link>
+              <Link to="/blog">Blog</Link>
               <Link to="/#creators">Creators</Link>
               <Link to="/#faqs">FAQs</Link>
             </div>

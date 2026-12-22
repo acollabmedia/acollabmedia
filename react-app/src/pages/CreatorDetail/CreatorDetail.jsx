@@ -64,6 +64,7 @@ function DetailNav() {
         </Link>
         <div className="lp-nav-links" aria-label="Site sections">
           <Link to="/influencer-marketing-agency-india/">For Brands</Link>
+          <Link to="/blog">Blog</Link>
           <a href="/#why">Why Creators</a>
           <a href="/#creators">Creators</a>
           <a href="/#faqs">FAQs</a>
