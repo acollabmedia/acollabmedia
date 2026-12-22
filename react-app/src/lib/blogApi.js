@@ -57,7 +57,11 @@ async function request(path, { method = 'GET', body, password, signal } = {}) {
   }
 
   if (!response.ok) {
-    const message = payload?.error || `Request failed with status ${response.status}.`;
+    const rawError = payload?.error;
+    const message =
+      typeof rawError === 'string'
+        ? rawError
+        : rawError?.message || `Request failed with status ${response.status}.`;
     const error = new Error(message);
     error.status = response.status;
     throw error;

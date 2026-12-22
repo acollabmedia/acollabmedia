@@ -167,11 +167,24 @@ function parseId(id) {
   return new ObjectId(id);
 }
 
-app.get('/api/health', asyncRoute(async (req, res) => {
-  const posts = await getPostsCollection();
-  await posts.findOne({}, { projection: { _id: 1 } });
-  res.json({ ok: true, database: 'connected' });
-}));
+app.get('/api/health', async (req, res) => {
+  try {
+    const posts = await getPostsCollection();
+    await posts.findOne({}, { projection: { _id: 1 } });
+    res.json({ ok: true, database: 'connected' });
+  } catch (error) {
+    console.error('Health check failed:', error?.message || error);
+    const code = /MONGODB_URI is required/.test(error?.message || '')
+      ? 'MissingMONGODB_URI'
+      : error?.name || 'Error';
+    res.status(503).json({
+      ok: false,
+      database: 'disconnected',
+      error: 'Database connection failed.',
+      code,
+    });
+  }
+});
 
 app.post('/api/admin/login', (req, res) => {
   if (!isAdmin(req)) {

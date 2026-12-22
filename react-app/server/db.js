@@ -6,7 +6,9 @@ let clientPromise = null;
 let indexesReady = false;
 
 function getUri() {
-  const uri = process.env.MONGODB_URI;
+  const uri = String(process.env.MONGODB_URI || '')
+    .trim()
+    .replace(/^["']|["']$/g, '');
   if (!uri) {
     throw new Error('MONGODB_URI is required. Add your live MongoDB connection string.');
   }
@@ -14,7 +16,9 @@ function getUri() {
 }
 
 function getDbName() {
-  return process.env.MONGODB_DB || DEFAULT_DB;
+  return String(process.env.MONGODB_DB || DEFAULT_DB)
+    .trim()
+    .replace(/^["']|["']$/g, '') || DEFAULT_DB;
 }
 
 async function connect() {
