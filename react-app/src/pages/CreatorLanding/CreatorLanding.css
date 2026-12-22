@@ -1306,6 +1306,7 @@
 }
 
 .lp-creator-overlay span {
+  display: block;
   font-size: 0.82rem;
   color: rgba(255, 255, 255, 0.68);
 }
@@ -1849,4 +1850,231 @@ button:focus-visible {
 
 .lp-strip-pill--accent i {
   color: #34d399;
+}
+
+/* ── ABOUT ── */
+.lp-about-section .lp-section-head {
+  max-width: 860px;
+  margin-bottom: 0;
+}
+
+.lp-about-section .lp-section-head p {
+  font-size: 1.08rem;
+}
+
+/* ── BRAND REASONS ── */
+.lp-reasons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.lp-reason-card {
+  padding: 26px;
+  border-radius: 24px;
+  background: var(--card-s);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: var(--sh-sm);
+  transition: transform 0.3s var(--spring), box-shadow 0.3s var(--ease), border-color 0.3s;
+}
+
+.lp-reason-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--sh-md);
+  border-color: rgba(37, 99, 235, 0.15);
+}
+
+.lp-reason-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.12), rgba(124, 58, 237, 0.12));
+  color: var(--blue-d);
+  font-size: 1.05rem;
+}
+
+.lp-reason-card h3 {
+  margin: 0 0 8px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.lp-reason-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.lp-section-cta {
+  margin-top: 32px;
+}
+
+.lp-section-cta .lp-cta-primary {
+  padding: 14px 24px;
+  font-size: 0.98rem;
+  border-radius: 100px;
+  text-decoration: none;
+}
+
+/* ── FAQ ── */
+.lp-faq-section {
+  padding-bottom: 48px;
+}
+
+.lp-faq {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+}
+
+.lp-faq-item {
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--sh-sm);
+  overflow: hidden;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.lp-faq-item[open] {
+  border-color: rgba(37, 99, 235, 0.2);
+  box-shadow: var(--sh-md);
+}
+
+.lp-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 24px;
+  cursor: pointer;
+  list-style: none;
+  color: var(--ink);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lp-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lp-faq-item summary i {
+  flex-shrink: 0;
+  color: var(--blue);
+  font-size: 0.85rem;
+  transition: transform 0.25s var(--ease);
+}
+
+.lp-faq-item[open] summary i {
+  transform: rotate(45deg);
+}
+
+.lp-faq-item p {
+  margin: 0;
+  padding: 0 24px 22px;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* ── CTA ACTIONS ── */
+.lp-cta-inner > p {
+  margin-bottom: 36px;
+}
+
+.lp-cta-actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.lp-cta-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.25s var(--spring), background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.lp-cta-action:hover {
+  transform: translateY(-3px);
+  background: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.32);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+.lp-cta-whatsapp {
+  background: #16a34a;
+  border-color: #16a34a;
+}
+
+.lp-cta-whatsapp:hover {
+  background: #15803d;
+  border-color: #15803d;
+}
+
+@media (max-width: 1100px) {
+  .lp-reasons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .lp-reasons {
+    grid-template-columns: 1fr;
+  }
+
+  .lp-faq-item summary {
+    padding: 18px 18px;
+    font-size: 0.95rem;
+  }
+
+  .lp-faq-item p {
+    padding: 0 18px 18px;
+  }
+
+  .lp-cta-actions {
+    flex-direction: column;
+  }
+
+  .lp-cta-action {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .lp-creator-card {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .lp-strip-track {
+    animation: none;
+  }
+
+  .lp-creator-card img,
+  .lp-creator-card:hover img {
+    transition: none;
+    transform: none;
+  }
 }

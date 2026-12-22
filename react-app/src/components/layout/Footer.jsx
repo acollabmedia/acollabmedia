@@ -1,6 +1,24 @@
 import { Link } from 'react-router-dom';
 import acollalogo from '../../assets/acollalogo.png';
 
+const socialLinks = [
+  {
+    label: 'Instagram',
+    icon: 'fa-instagram',
+    href: 'https://www.instagram.com/acollabmedia.in/',
+  },
+  {
+    label: 'Facebook',
+    icon: 'fa-facebook-f',
+    href: '#',
+  },
+  {
+    label: 'LinkedIn',
+    icon: 'fa-linkedin-in',
+    href: '#',
+  },
+];
+
 export default function Footer() {
   const year = new Date().getFullYear();
 
@@ -13,43 +31,55 @@ export default function Footer() {
               <img src={acollalogo} alt="A Collab Media logo" style={{ height: 'auto', width: '120px' }} />
             </Link>
             <p style={{ marginTop: '18px' }}>
-              Helping creators get hired and helping brands find, shortlist, and manage the right creators for every campaign.
+              A Collab Media – Influencer marketing agency in India
             </p>
-            {/* Social links are temporarily hidden while the site is in single-page mode. */}
+            <p className="footer-follow">Follow us:</p>
+            <div className="footer-socials">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.href}
+                  className="footer-social-link"
+                  target={social.href.startsWith('http') ? '_blank' : undefined}
+                  rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  aria-label={social.label}
+                >
+                  <i className={`fab ${social.icon}`} aria-hidden="true"></i>
+                  {social.label}
+                </a>
+              ))}
+            </div>
           </div>
 
           <div>
-            <h3 className="footer-title">Navigate</h3>
+            <h3 className="footer-title">Links</h3>
             <div className="footer-links">
-              <a href="/#top">Creator Showcase</a>
-              <a href="/#why">Why Join</a>
-              <a href="/#how">How it Works</a>
-              <a href="/#results">Ready to Join?</a>
+              <Link to="/">Home</Link>
+              <Link to="/influencer-marketing-agency-india/">For Brands</Link>
+              <Link to="/#creators">Creators</Link>
+              <Link to="/#faqs">FAQs</Link>
             </div>
           </div>
 
           <div>
             <h3 className="footer-title">Contact</h3>
             <div className="footer-links">
-              <span>acollabmedia@gmail.com</span>
-              <span>+91 9999200004</span>
-              <span>@acollabmedia</span>
-            </div>
-          </div>
-
-          <div>
-            <h3 className="footer-title">Legal</h3>
-            <div className="footer-links">
-              <span>Privacy Policy</span>
-              <span>Terms of Service</span>
-              <span>Creator Guidelines</span>
+              <span>
+                Email: <a href="mailto:acollabmedia@gmail.com">acollabmedia@gmail.com</a>
+              </span>
+              <span>
+                Phone: <a href="tel:+919999200004">+91 9999200004</a>
+              </span>
+              <span>
+                Instagram: <a href="https://www.instagram.com/acollabmedia.in/" target="_blank" rel="noopener noreferrer">@acollabmedia.in</a>
+              </span>
             </div>
           </div>
         </div>
 
         <div className="footer-bottom">
           <div className="footer-note">© {year} A Collab Media. All rights reserved.</div>
-          <div className="footer-note">Made with <span style={{ color: '#f87171' }}>♥</span> for creators</div>
+          <div className="footer-note">Influencer marketing agency in India</div>
         </div>
       </div>
     </footer>

@@ -63,9 +63,10 @@ function DetailNav() {
           <img src={acollalogo} alt="A Collab Media logo" style={{ width: '120px' }} />
         </Link>
         <div className="lp-nav-links" aria-label="Site sections">
-          <a href="/#why">Why Join</a>
-          <a href="/#how">How It Works</a>
+          <Link to="/influencer-marketing-agency-india/">For Brands</Link>
+          <a href="/#why">Why Creators</a>
           <a href="/#creators">Creators</a>
+          <a href="/#faqs">FAQs</a>
           <a href="/#results">Ready to Join?</a>
         </div>
       </div>
@@ -266,9 +267,10 @@ function CreatorDetailView({ creator }) {
             <p className="cd-bio">{creator.bio}</p>
 
             <div className="cd-meta">
-              <span><i className="fas fa-location-dot" aria-hidden="true"></i>{creator.location === 'Not listed' ? 'Location not listed' : creator.location}</span>
+              {creator.location && (
+                <span><i className="fas fa-location-dot" aria-hidden="true"></i>{creator.location === 'Not listed' ? 'Location not listed' : creator.location}</span>
+              )}
               <a href={creator.instagramUrl} target="_blank" rel="noopener noreferrer"><i className="fab fa-instagram" aria-hidden="true"></i>{creator.handle}</a>
-              {creator.age && <span><i className="fas fa-child" aria-hidden="true"></i>{creator.age}</span>}
               <span><i className="fas fa-calendar-check" aria-hidden="true"></i>Updated {profileDataUpdated}</span>
             </div>
 
@@ -295,15 +297,17 @@ function CreatorDetailView({ creator }) {
               onMouseMove={handleTiltMove}
               onMouseLeave={resetTilt}
             >
-              <img src={creator.cover} alt={`${creator.name}, ${creator.niche}`} />
+              <img src={creator.cover} alt={creator.imageAlt || `${creator.name}, ${creator.niche}`} />
               <div className="cd-availability">
                 <span className="cd-pulse" aria-hidden="true"></span>
                 A Collab Media creator
               </div>
-              <div className="cd-photo-badge">
-                <strong><CountUp value={creator.stats.bestReel} /></strong>
-                <span>Best performing reel</span>
-              </div>
+              {/^[\d.,]/.test(String(creator.stats.bestReel)) && (
+                <div className="cd-photo-badge">
+                  <strong><CountUp value={creator.stats.bestReel} /></strong>
+                  <span>Best performing reel</span>
+                </div>
+              )}
             </div>
           </div>
         </section>
@@ -350,8 +354,9 @@ function CreatorDetailView({ creator }) {
                 <div><dt>Followers</dt><dd>{creator.stats.followers}</dd></div>
                 <div><dt>Posts</dt><dd>{creator.stats.posts}</dd></div>
                 <div><dt>Niche</dt><dd>{creator.niche}</dd></div>
-                <div><dt>Based in</dt><dd>{creator.location === 'Not listed' ? 'Not listed' : creator.location}</dd></div>
-                {creator.age && <div><dt>Age</dt><dd>{creator.age}</dd></div>}
+                {creator.location && (
+                  <div><dt>Based in</dt><dd>{creator.location === 'Not listed' ? 'Not listed' : creator.location}</dd></div>
+                )}
                 <div><dt>Top reels</dt><dd>{creator.topReels.join(' · ')}</dd></div>
               </dl>
 
@@ -379,7 +384,7 @@ function CreatorDetailView({ creator }) {
               ) : (
                 <>
                   <h3>Profile in progress</h3>
-                  <p className="cd-panel-text">Collaboration details for {creator.name} will be added once her profile is confirmed.</p>
+                  <p className="cd-panel-text">Collaboration details for {creator.name} will be added soon.</p>
                 </>
               )}
               <div className="cd-response">
@@ -443,7 +448,7 @@ function CreatorDetailView({ creator }) {
                 className="cd-more-card"
                 aria-label={`View ${other.name}'s profile`}
               >
-                <img src={other.cover} alt={`${other.name}, ${other.niche}`} loading="lazy" />
+                <img src={other.cover} alt={other.imageAlt || `${other.name}, ${other.niche}`} loading="lazy" />
                 <div className="cd-more-overlay">
                   <strong>{other.name}</strong>
                   <span>{other.niche}</span>

@@ -1,3 +1,4 @@
+import jiyaImg from '../assets/images/jiya.jpg';
 import kajal1 from '../assets/images/Kajal photo 1.jpg';
 import kajal2 from '../assets/images/Kajal photo 2.jpg';
 import kajal3 from '../assets/images/Kajal photo 3.jpg';
@@ -37,12 +38,43 @@ export const profileDataNote = 'Typical views are the middle value of each creat
 
 export const creators = [
   {
+    slug: 'jiya-kapoor',
+    name: 'Jiya Kapoor',
+    handle: '@jiya.kapoor',
+    instagramUrl: 'https://www.instagram.com/jiya.kapoor/',
+    niche: 'Travel Creator',
+    location: 'Mumbai, India',
+    imageAlt: 'Jiya Kapoor, travel creator',
+    cover: jiyaImg,
+    gallery: [jiyaImg],
+    tagline: 'Turning travel stories into scroll-stopping brand campaigns.',
+    bio: 'Jiya documents slow travel, mountain escapes and city guides with cinematic Reels and honest reviews. Her audience trusts her picks for stays, gear and experiences, making her a strong fit for travel, lifestyle and fashion campaigns.',
+    stats: {
+      followers: 'Not listed',
+      posts: 'Not listed',
+      typicalViews: 'Not enough data',
+      avgViews: 'Not enough data',
+      bestReel: 'Not available',
+    },
+    topReels: ['Not listed'],
+    contentStyle: [
+      'Slow travel and mountain escapes',
+      'City guides and honest reviews',
+      'Cinematic Reels',
+      'Stays, gear and experience picks',
+    ],
+    statusNote: 'Jiya’s latest follower and reel metrics are being updated.',
+    brands: [],
+    collab: null,
+  },
+  {
     slug: 'riya',
     name: 'Riya',
     handle: '@riyamondalll',
     instagramUrl: 'https://www.instagram.com/riyamondalll/',
     niche: 'Fashion, Lifestyle & Travel',
     location: 'Kolkata, India',
+    imageAlt: 'Riya, Kolkata fashion and beauty creator',
     cover: riyaImg,
     gallery: [riyaImg, riya1, riya2, riya3, riya4, riya5, riya6, riya7],
     tagline: 'Chic finds, festive looks and travel diaries from Kolkata to the hills.',
@@ -74,6 +106,7 @@ export const creators = [
     instagramUrl: 'https://www.instagram.com/gauri28057/',
     niche: 'Beauty, Skin & Hair · UGC',
     location: 'Delhi, India',
+    imageAlt: 'Gauri, Delhi lifestyle creator',
     cover: gauriImg,
     gallery: [gauriImg, gauri1, gauri2, gauri3, gauri4, gauri5],
     tagline: 'GRWM, honest product try-ons and saree looks with real reach.',
@@ -106,6 +139,7 @@ export const creators = [
     instagramUrl: 'https://www.instagram.com/_lifewithpriyanka_/',
     niche: 'Lifestyle, Fashion, Beauty & UGC',
     location: 'Delhi, India',
+    imageAlt: 'Priyanka, Delhi beauty creator',
     cover: priyankaImg,
     gallery: [priyankaImg, priyanka2, priyanka3, priyanka4, priyanka5, priyanka6, priyanka7, priyanka8, priyanka9, priyanka10],
     tagline: '“Your Gen Z teacher” with reels that reach far beyond her follower count.',
@@ -137,8 +171,8 @@ export const creators = [
     handle: '@diannasethi25',
     instagramUrl: 'https://www.instagram.com/diannasethi25/',
     niche: 'Kids Fashion Model',
-    location: 'Not listed',
-    age: '6 years old',
+    cardLine: 'Kids fashion model (managed by A Collab Media) · 1.3M+ reel views',
+    imageAlt: 'Dianna, kids fashion model managed by A Collab Media',
     cover: dianna1,
     gallery: [dianna1, dianna2],
     tagline: 'Confident, fun and natural on camera — managed by A Collab Media.',
@@ -170,6 +204,7 @@ export const creators = [
     instagramUrl: 'https://www.instagram.com/kajal_verse2026/',
     niche: 'UGC & Makeup',
     location: 'Not listed',
+    imageAlt: 'Kajal, UGC and makeup creator',
     cover: kajal1,
     gallery: [kajal1, kajal2, kajal3, kajal4, kajal5, kajal6],
     tagline: 'UGC and makeup content — full profile details being confirmed.',

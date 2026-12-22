@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import './HeroVideoGrid.css';
 
 const HERO_IMAGES = [
@@ -16,8 +17,6 @@ const HERO_IMAGES = [
   'https://lh3.googleusercontent.com/d/1L-4CrvU8eysGbhwgzZU_O1_hsZGqrYe_',
 ];
 
-// 6 columns — each has 3 cards, all 9:16
-// Masonry feel comes from even columns being offset down
 const COLUMNS = [
   [0, 6, 11],
   [1, 7, 0],
@@ -27,7 +26,6 @@ const COLUMNS = [
   [5, 11, 7],
 ];
 
-// Center columns stay bright, edge columns dim
 const BRIGHT_COLS = new Set([1, 2, 3, 4]);
 
 function ImageCard({ src, dim, index }) {
@@ -48,14 +46,10 @@ export default function HeroVideoGrid() {
 
   useEffect(() => {
     const el = stageRef.current;
-    if (!el) return;
+    if (!el) return undefined;
     const t = setTimeout(() => el.classList.add('hvg-center-stage--visible'), 120);
     return () => clearTimeout(t);
   }, []);
-
-  const handleScroll = () => {
-    window.scrollTo({ top: window.innerHeight * 5.65, behavior: 'smooth' });
-  };
 
   return (
     <section className="hvg-section">
@@ -77,22 +71,21 @@ export default function HeroVideoGrid() {
       </div>
 
       <div className="hvg-center-stage" ref={stageRef}>
-        <div className="hvg-title-mask">
-          <h1 className="hvg-title" style={{ color: "#0e0e69ff" }}>A <span style={{ color: "#10b92fff" }}>Collab</span> Media</h1>
+        <h1 className="hvg-title">
+          A <span className="hvg-title-accent">Collab</span> Media
+          <span className="hvg-title-sub">– Influencer Marketing Agency Connecting Brands and Creators in India</span>
+        </h1>
+        <p className="hvg-tagline">
+          We help brands grow on Instagram with real creators. Creators make reels using your product, and we boost them with ads so more buyers see them.
+        </p>
+        <div className="hvg-hero-actions">
+          <Link className="hvg-btn-primary" to="/influencer-marketing-agency-india/">
+            I’m a Brand
+          </Link>
+          <a className="hvg-btn-secondary" href="#results">
+            I’m a Creator
+          </a>
         </div>
-        <p className="hvg-tagline">ACollab connects creators with top brand deals in a simple, transparent platform.</p>
-        <button className="hvg-btn-primary" onClick={handleScroll}>
-          Get Started
-        </button>
-        {/* <div className="hvg-footer-area">
-          <p className="hvg-subtext">
-            Explore <a href="#">Google AI Subscriptions.</a> See <a href="#">FAQ.</a>
-          </p>
-          <button className="hvg-scroll-btn" onClick={handleScroll}>
-            <span>Scroll to Explore</span>
-            <div className="hvg-scroll-line" />
-          </button>
-        </div> */}
       </div>
     </section>
   );
