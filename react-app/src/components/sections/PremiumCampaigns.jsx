@@ -1,5 +1,7 @@
+'use client';
+
 import { useState, useRef, useEffect, useCallback } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '../../contexts/AuthContext.jsx';
 import { db } from '../../lib/firebase.js';
 import { collection, addDoc, serverTimestamp, doc, updateDoc, getDocs } from 'firebase/firestore';
@@ -82,7 +84,7 @@ const CARDS_VISIBLE = 3;
 
 /* ── Single premium card ───────────────────────── */
 function PremiumCard({ campaign, onApply }) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const accent = adjustColor(campaign.theme.primary);
   const accentDeep = adjustColor(campaign.theme.primaryDeep);
   const dels = campaign.deliverables.map(parseDel);
@@ -197,7 +199,7 @@ function PremiumCard({ campaign, onApply }) {
             <button 
               className="pc-btn-secondary"
               style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer', fontFamily: 'inherit' }}
-              onClick={(e) => { e.preventDefault(); navigate('/campaign/' + campaign.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-')); }}
+              onClick={(e) => { e.preventDefault(); router.push('/campaign/' + campaign.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-')); }}
             >
               <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
                 <circle cx="7" cy="7" r="4.5" stroke="currentColor" strokeWidth="1.3" />
@@ -295,24 +297,19 @@ export default function PremiumCampaigns() {
     setCurrentIndex(prev => prev - 1);
   }, [isTransitioning, totalReal, isInfiniteScroll, currentIndex]);
 
-  // Auto-play
-  useEffect(() => {
-    autoPlayRef.current = setInterval(goNext, 4000);
-    return () => clearInterval(autoPlayRef.current);
-  }, [goNext]);
-
-  const pauseAuto = () => clearInterval(autoPlayRef.current);
-  const resumeAuto = () => {
+  const pauseAuto = useCallback(() => clearInterval(autoPlayRef.current), []);
+  const resumeAuto = useCallback(() => {
     clearInterval(autoPlayRef.current);
     if (!isModalOpen) {
       autoPlayRef.current = setInterval(goNext, 4000);
     }
-  };
+  }, [goNext, isModalOpen]);
 
   useEffect(() => {
     if (isModalOpen) pauseAuto();
     else resumeAuto();
-  }, [isModalOpen]);
+    return () => clearInterval(autoPlayRef.current);
+  }, [isModalOpen, pauseAuto, resumeAuto]);
 
   // Handlers for Application
   const handleApplyClick = (campaign) => {

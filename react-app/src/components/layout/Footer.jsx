@@ -1,5 +1,6 @@
-import { Link } from 'react-router-dom';
-import acollalogo from '../../assets/acollalogo.png';
+import Link from 'next/link';
+
+const acollalogo = '/logo.png';
 
 const socialLinks = [
   {
@@ -27,7 +28,7 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-copy">
-            <Link to="/" className="brand">
+            <Link href="/" className="brand">
               <img src={acollalogo} alt="A Collab Media logo" style={{ height: 'auto', width: '120px' }} />
             </Link>
             <p style={{ marginTop: '18px' }}>
@@ -54,11 +55,11 @@ export default function Footer() {
           <div>
             <h3 className="footer-title">Links</h3>
             <div className="footer-links">
-              <Link to="/">Home</Link>
-              <Link to="/influencer-marketing-agency-india/">For Brands</Link>
-              <Link to="/blog">Blog</Link>
-              <Link to="/#creators">Creators</Link>
-              <Link to="/#faqs">FAQs</Link>
+              <Link href="/">Home</Link>
+              <Link href="/influencer-marketing-agency-india">For Brands</Link>
+              <Link href="/blog">Blog</Link>
+              <Link href="/#creators">Creators</Link>
+              <Link href="/#faqs">FAQs</Link>
             </div>
           </div>
 

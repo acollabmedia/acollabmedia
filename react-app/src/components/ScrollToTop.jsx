@@ -1,10 +1,13 @@
+'use client';
+
 import { useEffect } from 'react';
-import { useLocation } from 'react-router-dom';
+import { usePathname } from 'next/navigation';
 
 export default function ScrollToTop() {
-  const { pathname, hash } = useLocation();
+  const pathname = usePathname();
 
   useEffect(() => {
+    const hash = window.location.hash;
     if (hash) {
       const id = hash.slice(1);
       const frame = requestAnimationFrame(() => {
@@ -19,7 +22,7 @@ export default function ScrollToTop() {
     }
 
     window.scrollTo(0, 0);
-  }, [pathname, hash]);
+  }, [pathname]);
 
   return null;
 }

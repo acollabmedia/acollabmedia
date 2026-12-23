@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" role="img" aria-labelledby="title desc">
+  <title id="title">FAQ illustration</title>
+  <desc id="desc">Abstract support illustration for frequently asked questions.</desc>
+  <defs>
+    <linearGradient id="panel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#eff6ff" />
+      <stop offset="100%" stop-color="#ede9fe" />
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#7c3aed" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="480" rx="36" fill="url(#panel)" />
+  <circle cx="146" cy="116" r="56" fill="#dbeafe" />
+  <circle cx="524" cy="92" r="42" fill="#ede9fe" />
+  <rect x="108" y="118" width="424" height="244" rx="28" fill="#fff" stroke="#cbd5e1" />
+  <rect x="146" y="162" width="208" height="18" rx="9" fill="#1e293b" opacity=".9" />
+  <rect x="146" y="204" width="286" height="12" rx="6" fill="#94a3b8" />
+  <rect x="146" y="238" width="244" height="12" rx="6" fill="#cbd5e1" />
+  <rect x="146" y="284" width="124" height="42" rx="21" fill="url(#accent)" />
+  <path d="M456 212c0-41 30-71 72-71 24 0 44 10 57 27l-24 18c-8-10-18-15-31-15-21 0-35 16-35 39s14 39 35 39c13 0 23-5 31-15l24 18c-13 17-33 27-57 27-42 0-72-30-72-71Zm66 109a15 15 0 1 1 0-30 15 15 0 0 1 0 30Z" fill="#2563eb" opacity=".95" />
+</svg>

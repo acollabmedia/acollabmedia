@@ -1,128 +1,122 @@
-export function setMetaByName(name, content) {
-  let tag = document.querySelector(`meta[name="${name}"]`);
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute('name', name);
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute('content', content);
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || 'https://acollabmedia.com').replace(/\/+$/, '');
+export const SITE_NAME = 'A Collab Media';
+export const SITE_TITLE = 'A Collab Media | Influencer Marketing Agency in India for Brands & Creators';
+export const SITE_DESCRIPTION =
+  'A Collab Media is an Instagram influencer marketing agency in India. We connect brands with real creators for collab reels and boost them with ads for more reach.';
+export const DEFAULT_OG_IMAGE = '/og-cover.png';
+
+export function absoluteUrl(path) {
+  if (!path) return '';
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${SITE_URL}${path.startsWith('/') ? '' : '/'}${path}`;
 }
 
-export function setMetaByProperty(property, content) {
-  let tag = document.querySelector(`meta[property="${property}"]`);
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute('property', property);
-    document.head.appendChild(tag);
+export function pageMetadata({
+  title,
+  description,
+  path = '/',
+  image = DEFAULT_OG_IMAGE,
+  imageAlt = 'A Collab Media - Influencer marketing agency in India',
+  type = 'website',
+  robots = 'index, follow, max-image-preview:large',
+  publishedTime,
+  modifiedTime,
+  authors,
+}) {
+  const url = /^https?:\/\//i.test(path) ? path : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+  const imageUrl = absoluteUrl(image);
+  const openGraph = {
+    type,
+    siteName: SITE_NAME,
+    title,
+    description,
+    url,
+    locale: 'en_IN',
+    images: [{ url: imageUrl, width: 1200, height: 630, alt: imageAlt }],
+  };
+  if (type === 'article') {
+    if (publishedTime) openGraph.publishedTime = publishedTime;
+    if (modifiedTime) openGraph.modifiedTime = modifiedTime;
+    if (authors?.length) openGraph.authors = authors;
   }
-  tag.setAttribute('content', content);
+  return {
+    metadataBase: new URL(SITE_URL),
+    title,
+    description,
+    robots,
+    alternates: { canonical: url },
+    openGraph,
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: [{ url: imageUrl, alt: imageAlt }],
+    },
+  };
 }
 
-export function setCanonical(href) {
-  let tag = document.querySelector('link[rel="canonical"]');
-  if (!tag) {
-    tag = document.createElement('link');
-    tag.setAttribute('rel', 'canonical');
-    document.head.appendChild(tag);
+export function postMetadata(post) {
+  if (!post) {
+    return pageMetadata({
+      title: 'Article not found | A Collab Media',
+      description: 'This article may have been moved or unpublished.',
+      path: '/blog',
+      robots: 'noindex, follow',
+    });
   }
-  tag.setAttribute('href', href);
-}
-
-export function setJsonLd(id, data) {
-  let script = document.getElementById(id);
-  if (!script) {
-    script = document.createElement('script');
-    script.id = id;
-    script.type = 'application/ld+json';
-    document.head.appendChild(script);
-  }
-  script.textContent = data ? JSON.stringify(data) : '';
-}
-
-export function setRobots(content) {
-  setMetaByName('robots', content);
-}
-
-export function snapshotHead() {
-  const title = document.title;
-  const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href');
-  const description = document.querySelector('meta[name="description"]')?.getAttribute('content');
-  const robots = document.querySelector('meta[name="robots"]')?.getAttribute('content');
-  const og = {};
-  for (const key of ['og:title', 'og:description', 'og:url', 'og:image', 'og:type']) {
-    og[key] = document.querySelector(`meta[property="${key}"]`)?.getAttribute('content');
-  }
-  const twitter = {};
-  for (const key of ['twitter:title', 'twitter:description', 'twitter:image']) {
-    twitter[key] = document.querySelector(`meta[name="${key}"]`)?.getAttribute('content');
-  }
-  return { title, canonical, description, robots, og, twitter };
-}
-
-export function restoreHead(snapshot) {
-  if (!snapshot) return;
-  document.title = snapshot.title;
-  if (snapshot.canonical) setCanonical(snapshot.canonical);
-  if (snapshot.description != null) setMetaByName('description', snapshot.description);
-  if (snapshot.robots != null) setRobots(snapshot.robots);
-  for (const [key, value] of Object.entries(snapshot.og)) {
-    if (value != null) setMetaByProperty(key, value);
-  }
-  for (const [key, value] of Object.entries(snapshot.twitter)) {
-    if (value != null) setMetaByName(key, value);
-  }
-}
-
-export function applyPostSeo(post, { siteUrl = 'https://acollabmedia.com' } = {}) {
   const seo = post.seo || {};
-  const base = siteUrl.replace(/\/+$/, '');
-  const canonical = seo.canonicalUrl || `${base}/blog/${post.slug}`;
-  const metaTitle = seo.metaTitle || `${post.title} | A Collab Media`;
-  const metaDescription =
-    seo.metaDescription ||
-    post.excerpt ||
-    `Read ${post.title} on the A Collab Media blog.`;
+  const canonical = seo.canonicalUrl || `${SITE_URL}/blog/${post.slug}`;
+  const title = seo.metaTitle || `${post.title} | A Collab Media`;
+  const description = seo.metaDescription || post.excerpt || `Read ${post.title} on the A Collab Media blog.`;
+  const image = seo.ogImage || post.coverImage || DEFAULT_OG_IMAGE;
+  const ogTitle = seo.ogTitle || title;
+  const ogDescription = seo.ogDescription || description;
+  const imageUrl = absoluteUrl(image);
 
-  const cover = seo.ogImage || post.coverImage || `${base}/og-cover.png`;
-  const ogImage = /^https?:\/\//i.test(cover) ? cover : `${base}${cover.startsWith('/') ? '' : '/'}${cover}`;
-  const ogTitle = seo.ogTitle || metaTitle;
-  const ogDescription = seo.ogDescription || metaDescription;
+  const metadata = pageMetadata({
+    title,
+    description,
+    path: canonical,
+    image,
+    imageAlt: post.coverImageAlt || post.title,
+    type: 'article',
+    robots: seo.noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large',
+    publishedTime: post.publishedAt || undefined,
+    modifiedTime: post.updatedAt || post.publishedAt || undefined,
+    authors: [post.author || SITE_NAME],
+  });
 
-  document.title = metaTitle;
-  setCanonical(canonical);
-  setMetaByName('description', metaDescription);
-  setRobots(seo.noIndex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large');
+  metadata.openGraph.title = ogTitle;
+  metadata.openGraph.description = ogDescription;
+  metadata.openGraph.images = [{ url: imageUrl, width: 1200, height: 630, alt: post.coverImageAlt || post.title }];
+  metadata.twitter.title = ogTitle;
+  metadata.twitter.description = ogDescription;
+  metadata.twitter.images = [{ url: imageUrl, alt: post.coverImageAlt || post.title }];
 
-  setMetaByProperty('og:type', 'article');
-  setMetaByProperty('og:title', ogTitle);
-  setMetaByProperty('og:description', ogDescription);
-  setMetaByProperty('og:url', canonical);
-  setMetaByProperty('og:image', ogImage);
-  setMetaByProperty('og:image:alt', post.coverImageAlt || post.title);
-  if (post.publishedAt) setMetaByProperty('article:published_time', post.publishedAt);
-  if (post.updatedAt) setMetaByProperty('article:modified_time', post.updatedAt);
+  return metadata;
+}
 
-  setMetaByName('twitter:title', ogTitle);
-  setMetaByName('twitter:description', ogDescription);
-  setMetaByName('twitter:image', ogImage);
-  setMetaByName('twitter:image:alt', post.coverImageAlt || post.title);
-
-  const schema = {
+export function buildPostJsonLd(post) {
+  const seo = post.seo || {};
+  const canonical = seo.canonicalUrl || `${SITE_URL}/blog/${post.slug}`;
+  const description = seo.metaDescription || post.excerpt || `Read ${post.title} on the A Collab Media blog.`;
+  const image = absoluteUrl(seo.ogImage || post.coverImage || DEFAULT_OG_IMAGE);
+  return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': seo.schemaType || 'BlogPosting',
         '@id': `${canonical}#article`,
         headline: post.title,
-        description: metaDescription,
-        image: [ogImage],
+        description,
+        image: [image],
         datePublished: post.publishedAt || undefined,
         dateModified: post.updatedAt || post.publishedAt || undefined,
-        author: { '@type': 'Organization', name: post.author || 'A Collab Media' },
+        author: { '@type': 'Organization', name: post.author || SITE_NAME },
         publisher: {
           '@type': 'Organization',
-          name: 'A Collab Media',
-          logo: { '@type': 'ImageObject', url: `${base}/logo.png` },
+          name: SITE_NAME,
+          logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
         },
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
         keywords: seo.keywords || post.tags?.join(', ') || undefined,
@@ -133,12 +127,117 @@ export function applyPostSeo(post, { siteUrl = 'https://acollabmedia.com' } = {}
         '@type': 'BreadcrumbList',
         '@id': `${canonical}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: `${base}/` },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${base}/blog` },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
           { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
         ],
       },
     ],
   };
-  setJsonLd('blog-post-schema', schema);
+}
+
+export function buildBlogListJsonLd() {
+  const description =
+    'Practical influencer marketing guides for Indian brands and creators: collab reels, paid partnership ads, pricing, pitching and Instagram growth tips.';
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    '@id': `${SITE_URL}/blog#blog`,
+    name: 'A Collab Media Blog',
+    url: `${SITE_URL}/blog`,
+    description,
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    inLanguage: 'en-IN',
+  };
+}
+
+export function buildSiteJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#org`,
+        name: SITE_NAME,
+        alternateName: 'Acollabmedia',
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/logo.png`,
+        email: 'acollabmedia@gmail.com',
+        telephone: '+91 9999200004',
+        areaServed: 'IN',
+        description:
+          'Instagram influencer marketing agency in India connecting brands with creators for collab reels boosted with paid partnership ads.',
+        sameAs: ['https://www.instagram.com/acollabmedia.in/'],
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${SITE_URL}/#website`,
+        url: `${SITE_URL}/`,
+        name: SITE_NAME,
+        publisher: { '@id': `${SITE_URL}/#org` },
+        inLanguage: 'en-IN',
+      },
+    ],
+  };
+}
+
+export function buildFaqJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What is A Collab Media?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'A Collab Media is an Instagram influencer marketing agency in India that connects brands with creators for collab reels and boosts them with ads.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How can I join as a creator?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'DM us on Instagram @acollabmedia.in or email acollabmedia@gmail.com with your profile link and niche.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Do I need a lot of followers?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'No. We look for good content and real engagement. Small creators are welcome.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Is it free to join?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Creators never pay to join A Collab Media.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Will I get paid?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'It depends on the campaign. Some are paid, some are barter, and some are both. You see the details before you say yes.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How can brands start a campaign?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Call or WhatsApp +91 9999200004, or DM us on Instagram. We share a creator plan that fits your budget.',
+        },
+      },
+    ],
+  };
+}
+
+export function jsonLdString(data) {
+  return JSON.stringify(data).replace(/</g, '\\u003c');
 }

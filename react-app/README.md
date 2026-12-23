@@ -1,16 +1,56 @@
-# React + Vite
+# A Collab Media
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Next.js App Router website for A Collab Media, converting the original React/Vite marketing site and Express blog API into a single Next.js application.
 
-Currently, two official plugins are available:
+## Getting Started
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. Install dependencies:
 
-## React Compiler
+```bash
+npm install
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+2. Copy `.env.example` to `.env.local` and fill in your MongoDB connection string and admin password. `SITE_URL` and optional Firebase client values can also be configured there.
 
-## Expanding the ESLint configuration
+3. Run the development server:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Scripts
+
+```bash
+npm run dev     # start the Next.js development server
+npm run build   # create an optimized production build
+npm run start   # serve the production build
+npm run lint    # run ESLint
+```
+
+## Routes
+
+- `/` – creator landing page
+- `/creators/[slug]` – creator profiles
+- `/influencer-marketing-agency-india` – brand landing page
+- `/blog` – blog listing with search and category filters
+- `/blog/[slug]` – blog article
+- `/admin/blog` – blog admin dashboard (password protected)
+- `/admin/blog/new` – create a post
+- `/admin/blog/edit/[id]` – edit a post
+
+## API Routes
+
+- `GET /api/health`
+- `GET /api/posts`
+- `GET /api/posts/[slug]`
+- `POST /api/admin/login`
+- `GET /api/admin/me`
+- `GET|POST /api/admin/posts`
+- `GET|PUT|DELETE /api/admin/posts/[id]`
+- `POST /api/admin/upload`
+- `GET /api/media/[id]`
+- `GET /api/sitemap.xml`
+
+`sitemap.xml` is also generated from the App Router sitemap metadata route.

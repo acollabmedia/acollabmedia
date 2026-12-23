@@ -1,6 +1,8 @@
+'use client';
+
 import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useAuth } from '../../contexts/AuthContext';
-import { useNavigate } from 'react-router-dom';
 import { db } from '../../lib/firebase';
 import { doc, getDoc } from 'firebase/firestore';
 
@@ -13,7 +15,7 @@ export default function AuthModal() {
     signup,
     loginWithGoogle
   } = useAuth();
-  const navigate = useNavigate();
+  const router = useRouter();
 
   const [tab, setTab] = useState('creator');
   const [mode, setMode] = useState('signup');
@@ -78,13 +80,13 @@ export default function AuthModal() {
         }
         await signup(email, password, tab);
         closeAuthModal();
-        navigate(tab === 'creator' ? '/creator/marketplace' : '/brand/dashboard');
+        router.push(tab === 'creator' ? '/creator/marketplace' : '/brand/dashboard');
       } else {
         const userCred = await login(email, password);
         const userDoc = await getDoc(doc(db, 'users', userCred.user.uid));
         const actualRole = userDoc.exists() ? userDoc.data().role : 'creator';
         closeAuthModal();
-        navigate(actualRole === 'brand' ? '/brand/dashboard' : '/creator/marketplace');
+        router.push(actualRole === 'brand' ? '/brand/dashboard' : '/creator/marketplace');
       }
     } catch (err) {
       console.error(err);
@@ -102,7 +104,7 @@ export default function AuthModal() {
       const userDoc = await getDoc(doc(db, 'users', user.uid));
       const actualRole = userDoc.exists() ? userDoc.data().role : tab;
       closeAuthModal();
-      navigate(actualRole === 'brand' ? '/brand/dashboard' : '/creator/marketplace');
+      router.push(actualRole === 'brand' ? '/brand/dashboard' : '/creator/marketplace');
     } catch (err) {
       console.error(err);
       setError(getFriendlyErrorMessage(err));

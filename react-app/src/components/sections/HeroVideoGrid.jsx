@@ -1,5 +1,7 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
-import { Link } from 'react-router-dom';
+import Link from 'next/link';
 import './HeroVideoGrid.css';
 
 const HERO_IMAGES = [
@@ -79,7 +81,7 @@ export default function HeroVideoGrid() {
           We help brands grow on Instagram with real creators. Creators make reels using your product, and we boost them with ads so more buyers see them.
         </p>
         <div className="hvg-hero-actions">
-          <Link className="hvg-btn-primary" to="/influencer-marketing-agency-india/">
+          <Link className="hvg-btn-primary" href="/influencer-marketing-agency-india">
             I’m a Brand
           </Link>
           <a className="hvg-btn-secondary" href="#results">

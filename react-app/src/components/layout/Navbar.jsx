@@ -1,7 +1,10 @@
+'use client';
+
 import { useEffect, useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
-import { Link } from 'react-router-dom';
-import acollalogo from '../../assets/acollalogo.png';
+import Link from 'next/link';
+
+const acollalogo = '/logo.png';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -34,7 +37,7 @@ export default function Navbar() {
           
           {currentUser ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-              <Link to={userRole === 'brand' ? '/brand/dashboard' : '/creator/marketplace'} style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink)', textDecoration: 'none' }}>
+              <Link href={userRole === 'brand' ? '/brand/dashboard' : '/creator/marketplace'} style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--ink)', textDecoration: 'none' }}>
                 {userRole === 'brand' ? 'Brand Dashboard' : 'Marketplace'}
               </Link>
               <button className="btn btn-secondary" onClick={logout} style={{ padding: '8px 16px', fontSize: '0.85rem' }}>
