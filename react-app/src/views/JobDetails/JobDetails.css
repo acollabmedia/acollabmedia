@@ -79,7 +79,7 @@
   top: -15%;
   left: 50%;
   transform: translateX(-50%);
-  font-family: 'Bebas Neue', 'Space Grotesk', inherit;
+  font-family: 'Bebas Neue', var(--font-space-grotesk), inherit;
   font-size: 12rem;
   font-weight: 800;
   line-height: 1;

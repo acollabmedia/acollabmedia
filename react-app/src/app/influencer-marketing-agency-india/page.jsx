@@ -1,5 +1,5 @@
 ﻿import ForBrandsPage from '@/views/ForBrands/ForBrandsPage.jsx';
-import { pageMetadata } from '@/lib/seo.js';
+import { buildForBrandsJsonLd, jsonLdString, pageMetadata } from '@/lib/seo.js';
 
 export const metadata = pageMetadata({
   title: 'For Brands | Influencer Marketing Agency in India | A Collab Media',
@@ -10,5 +10,13 @@ export const metadata = pageMetadata({
 });
 
 export default function ForBrandsRoute() {
-  return <ForBrandsPage />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(buildForBrandsJsonLd()) }}
+      />
+      <ForBrandsPage />
+    </>
+  );
 }

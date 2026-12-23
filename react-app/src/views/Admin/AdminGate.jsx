@@ -6,7 +6,7 @@ import { checkAdmin, getStoredPassword, loginAdmin, storePassword } from '../../
 import { AdminAuthContext } from './adminAuth.js';
 import './Admin.css';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 export default function AdminGate({ children }) {
   const [status, setStatus] = useState('checking');

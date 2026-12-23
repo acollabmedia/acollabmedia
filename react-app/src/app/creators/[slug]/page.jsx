@@ -1,6 +1,9 @@
-﻿import CreatorDetail from '@/views/CreatorDetail/CreatorDetail.jsx';
+﻿import { notFound } from 'next/navigation';
+import CreatorDetail from '@/views/CreatorDetail/CreatorDetail.jsx';
 import { creators, getCreatorBySlug } from '@/data/creatorsData.js';
-import { pageMetadata } from '@/lib/seo.js';
+import { buildCreatorJsonLd, jsonLdString, pageMetadata } from '@/lib/seo.js';
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return creators.map((creator) => ({ slug: creator.slug }));
@@ -9,15 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const creator = getCreatorBySlug(slug);
-
-  if (!creator) {
-    return pageMetadata({
-      title: 'Creator not found | A Collab Media',
-      description: 'This creator profile does not exist. Explore all creators on the A Collab Media homepage.',
-      path: `/creators/${slug}`,
-      robots: 'noindex, follow',
-    });
-  }
+  if (!creator) notFound();
 
   return pageMetadata({
     title: `${creator.name} | ${creator.niche} | A Collab Media`,
@@ -31,5 +26,15 @@ export async function generateMetadata({ params }) {
 export default async function CreatorDetailPage({ params }) {
   const { slug } = await params;
   const creator = getCreatorBySlug(slug);
-  return <CreatorDetail creator={creator || null} />;
+  if (!creator) notFound();
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(buildCreatorJsonLd(creator)) }}
+      />
+      <CreatorDetail creator={creator} />
+    </>
+  );
 }

@@ -25,7 +25,7 @@
 
 .blog-hero h1 {
   margin: 20px 0 18px;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-size: clamp(2.5rem, 5vw, 4.3rem);
   font-weight: 900;
   line-height: 1.04;
@@ -59,7 +59,7 @@
 
 .blog-section-head h2 {
   margin: 14px 0 0;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-size: clamp(1.9rem, 3vw, 2.7rem);
   letter-spacing: -0.04em;
   color: var(--ink);
@@ -157,7 +157,7 @@
 
 .blog-featured-body h2 {
   margin: 0 0 14px;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-size: clamp(1.6rem, 2.6vw, 2.25rem);
   line-height: 1.12;
   letter-spacing: -0.035em;
@@ -306,6 +306,7 @@
 }
 
 .blog-card-media {
+  position: relative;
   display: block;
   aspect-ratio: 16 / 9;
   background: linear-gradient(145deg, #dbeafe, #c4b5fd 55%, #fbcfe8);
@@ -326,7 +327,7 @@
 
 .blog-card-body h3 {
   margin: 0 0 10px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.12rem;
   line-height: 1.35;
   letter-spacing: -0.02em;
@@ -366,7 +367,7 @@
 .blog-empty h1,
 .blog-empty h2 {
   margin: 0 0 10px;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   letter-spacing: -0.03em;
   color: var(--ink);
 }
@@ -424,7 +425,7 @@
 
 .blog-cta-band h2 {
   margin: 0 0 8px;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-size: clamp(1.5rem, 2.6vw, 2.1rem);
   letter-spacing: -0.035em;
 }
@@ -496,7 +497,7 @@
 
 .blog-article-header h1 {
   margin: 0 0 16px;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-size: clamp(2.2rem, 4.4vw, 3.6rem);
   font-weight: 900;
   line-height: 1.08;
@@ -512,6 +513,8 @@
 }
 
 .blog-article-cover {
+  position: relative;
+  height: clamp(220px, 46vw, 560px);
   margin: 0 0 36px;
   border-radius: 28px;
   overflow: hidden;
@@ -522,7 +525,7 @@
 .blog-article-cover img {
   display: block;
   width: 100%;
-  max-height: 560px;
+  height: 100%;
   object-fit: cover;
 }
 
@@ -551,7 +554,7 @@
 .blog-prose h3,
 .blog-prose h4 {
   color: var(--ink);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   letter-spacing: -0.025em;
   line-height: 1.25;
   scroll-margin-top: 110px;
@@ -693,7 +696,7 @@
 
 .blog-article-cta h3 {
   margin: 0 0 6px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.1rem;
   letter-spacing: -0.02em;
 }
@@ -729,7 +732,7 @@
 
 .blog-side-card h3 {
   margin: 0 0 14px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 0.98rem;
   letter-spacing: -0.01em;
   color: var(--ink);

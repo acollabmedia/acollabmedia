@@ -1,43 +1,82 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import './HeroVideoGrid.css';
 
 const HERO_IMAGES = [
-  'https://lh3.googleusercontent.com/d/1JDHdrqrOy3-Ns3zfbx6QKtBRtl94_DRl',
-  'https://lh3.googleusercontent.com/d/19PRlRWl2IsLLDR6nVWlA1G8YzgD59ioM',
-  'https://lh3.googleusercontent.com/d/17bBRTFXXheYzcVlPGddSw34gYsOrPqHZ',
-  'https://lh3.googleusercontent.com/d/1gv5Hh4qZ8siKScVI-hrHEkGWZ8SioBK5',
-  'https://lh3.googleusercontent.com/d/1xVMbmEk-jfItxxYfg90b7NsfTZzBmOde',
-  'https://lh3.googleusercontent.com/d/1f-wsT3Ymn0mqdRPIgssNsT3ODB8uPnVX',
-  'https://lh3.googleusercontent.com/d/19WR-2x0qrE3qQF68-cLTYs2NgoU-qYKd',
-  'https://lh3.googleusercontent.com/d/1dT8Z5ZslVd1tvJypHlnMpfJnN5LiwfBo',
-  'https://lh3.googleusercontent.com/d/1vJ11sLfHUoGuNJKlQegOncvhua55S9lo',
-  'https://lh3.googleusercontent.com/d/1l365VcdOmCvidLjlubBQbv0GmsOmWNT9',
-  'https://lh3.googleusercontent.com/d/1aCY3gEeaFBMLjspiJfn7NGBAoB9iIuAg',
-  'https://lh3.googleusercontent.com/d/1L-4CrvU8eysGbhwgzZU_O1_hsZGqrYe_',
+  {
+    src: '/images/creators/priyanka-park.webp',
+    alt: 'Priyanka, Delhi beauty creator, applying skincare in a brand collab reel',
+  },
+  {
+    src: '/images/creators/riya-mountain-bench.webp',
+    alt: 'Riya, Kolkata fashion creator, styling a travel outfit for a brand collab',
+  },
+  {
+    src: '/images/creators/gauri-saree.webp',
+    alt: 'Gauri, Delhi beauty creator, showing a festive saree look for a brand',
+  },
+  {
+    src: '/images/creators/jiya.webp',
+    alt: 'Jiya Kapoor, Mumbai travel creator, filming a mountain travel campaign',
+  },
+  {
+    src: '/images/creators/dianna-1.webp',
+    alt: 'Dianna, kids fashion model managed by A Collab Media, on a brand outfit shoot',
+  },
+  {
+    src: '/images/creators/kajal-1.webp',
+    alt: 'Kajal, makeup creator, filming a UGC beauty reel for a brand',
+  },
+  {
+    src: '/images/creators/priyanka-3.webp',
+    alt: 'Priyanka, Delhi lifestyle creator, shooting an everyday fashion reel for a brand',
+  },
+  {
+    src: '/images/creators/riya-1.webp',
+    alt: 'Riya, Kolkata fashion creator, sharing a festive outfit look for a collab',
+  },
+  {
+    src: '/images/creators/gauri-2.webp',
+    alt: 'Gauri, Delhi beauty creator, testing makeup in a get-ready-with-me video',
+  },
+  {
+    src: '/images/creators/dianna-2.webp',
+    alt: 'Dianna, kids fashion model, unboxing a brand outfit for a collab reel',
+  },
+  {
+    src: '/images/creators/kajal-2.webp',
+    alt: 'Kajal, UGC creator, creating a makeup tutorial for a brand campaign',
+  },
+  {
+    src: '/images/creators/riya-4.webp',
+    alt: 'Riya, lifestyle creator, filming a travel diary for a brand collaboration',
+  },
 ];
 
 const COLUMNS = [
-  [0, 6, 11],
-  [1, 7, 0],
-  [2, 8, 5],
-  [3, 9, 4],
-  [4, 10, 2],
-  [5, 11, 7],
+  [0, 6],
+  [1, 7],
+  [2, 8],
+  [3, 9],
+  [4, 10],
+  [5, 11],
 ];
 
 const BRIGHT_COLS = new Set([1, 2, 3, 4]);
 
-function ImageCard({ src, dim, index }) {
+function ImageCard({ image, dim, index }) {
   return (
     <div className={`hvg-card${dim ? ' hvg-card--dim' : ''}`}>
-      <img
-        src={src}
-        alt={`Creator showcase ${index + 1}`}
-        loading="lazy"
-        referrerPolicy="no-referrer"
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        priority={index < 2}
+        sizes="(max-width: 768px) 32vw, 16vw"
+        style={{ objectFit: 'cover', objectPosition: 'center top' }}
       />
     </div>
   );
@@ -57,13 +96,13 @@ export default function HeroVideoGrid() {
     <section className="hvg-section">
       <div className="hvg-scrim" aria-hidden="true" />
 
-      <div className="hvg-masonry" aria-hidden="true">
+      <div className="hvg-masonry">
         {COLUMNS.map((col, colIndex) => (
           <div className="hvg-col" key={colIndex}>
             {col.map((imageIndex, cardIndex) => (
               <ImageCard
                 key={`${colIndex}-${cardIndex}`}
-                src={HERO_IMAGES[imageIndex]}
+                image={HERO_IMAGES[imageIndex]}
                 dim={!BRIGHT_COLS.has(colIndex)}
                 index={imageIndex}
               />

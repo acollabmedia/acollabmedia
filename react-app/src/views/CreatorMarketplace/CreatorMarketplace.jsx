@@ -15,7 +15,7 @@ import Footer from '../../components/layout/Footer.jsx';
 import CreatorSetupModal from '../../components/modals/CreatorSetupModal.jsx';
 import './CreatorMarketplace.css';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 export default function CreatorMarketplace() {
   const { currentUser, openAuthModal } = useAuth();

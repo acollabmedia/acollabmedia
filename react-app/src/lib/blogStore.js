@@ -2,6 +2,7 @@ import 'server-only';
 import { ObjectId } from 'mongodb';
 import { getAdminPassword, getMediaCollection, getPostsCollection } from './db.js';
 import { countWords, estimateReadingTime, slugify } from './blogSeo.js';
+import { creators } from '../data/creatorsData.js';
 
 export const SITE_URL = (process.env.SITE_URL || 'https://acollabmedia.com').replace(/\/+$/, '');
 
@@ -267,12 +268,12 @@ export async function getSitemapEntries() {
       priority: '0.9',
     },
     { loc: `${SITE_URL}/blog`, lastmod: today, changefreq: 'weekly', priority: '0.9' },
-    { loc: `${SITE_URL}/creators/jiya-kapoor`, lastmod: '2026-12-22', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${SITE_URL}/creators/kajal`, lastmod: '2026-12-22', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${SITE_URL}/creators/dianna`, lastmod: '2026-12-22', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${SITE_URL}/creators/gauri`, lastmod: '2026-12-22', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${SITE_URL}/creators/priyanka`, lastmod: '2026-12-22', changefreq: 'monthly', priority: '0.8' },
-    { loc: `${SITE_URL}/creators/riya`, lastmod: '2026-12-22', changefreq: 'monthly', priority: '0.8' },
+    ...creators.map((creator) => ({
+      loc: `${SITE_URL}/creators/${creator.slug}`,
+      lastmod: '2026-12-22',
+      changefreq: 'monthly',
+      priority: '0.8',
+    })),
   ];
 
   try {

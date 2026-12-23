@@ -44,7 +44,7 @@
 
 .pc-heading {
   margin: 0 0 10px;
-  font-family: 'Bebas Neue', 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', var(--font-space-grotesk), sans-serif;
   font-size: clamp(1.8rem, 3.6vw, 2.8rem);
   line-height: 1.08;
   letter-spacing: 0.02em;
@@ -75,7 +75,7 @@
 }
 
 .pc-live-num {
-  font-family: 'Bebas Neue', 'Space Grotesk', sans-serif;
+  font-family: 'Bebas Neue', var(--font-space-grotesk), sans-serif;
   font-size: 1.5rem;
   font-weight: 800;
   color: #F5A623;
@@ -635,7 +635,7 @@
   border: 1px solid rgba(255,255,255,0.1);
 }
 .pc-modal-header h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.4rem;
   color: #fff;
   margin: 0 0 4px;
@@ -748,7 +748,7 @@
 }
 .pc-modal-success h2 {
   color: #fff;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.8rem;
   margin-bottom: 12px;
 }
@@ -815,7 +815,7 @@
 }
 
 .pc-lock-card h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   color: #0f172a;
   font-size: 1.5rem;
   font-weight: 600;
@@ -833,7 +833,7 @@
 .pc-btn-pay {
   background: #0f172a;
   color: #ffffff;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-weight: 600;
   font-size: 1rem;
   padding: 16px 32px;

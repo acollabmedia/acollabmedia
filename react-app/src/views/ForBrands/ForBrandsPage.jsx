@@ -1,12 +1,13 @@
 'use client';
 
 import { useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '../../components/layout/Footer.jsx';
 import '../CreatorLanding/CreatorLanding.css';
 import './ForBrandsPage.css';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 const reasons = [
   {
@@ -136,7 +137,14 @@ export default function ForBrandsPage() {
       <nav className="lp-nav">
         <div className="lp-nav-inner">
           <Link href="/" className="lp-logo" aria-label="A Collab Media home">
-            <img src={acollalogo} alt="A Collab Media logo" style={{ width: '120px' }} />
+            <Image
+              src={acollalogo}
+              alt="A Collab Media logo"
+              width={120}
+              height={59}
+              priority
+              style={{ width: '120px', height: 'auto' }}
+            />
           </Link>
           <div className="lp-nav-links" aria-label="For Brands page sections">
             <Link href="/">Home</Link>

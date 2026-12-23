@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import Link from 'next/link';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);

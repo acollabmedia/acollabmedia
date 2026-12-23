@@ -3,7 +3,7 @@
   min-height: 100vh;
   background: #070c18;
   color: #f0f4ff;
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: var(--font-outfit), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
   position: relative;
@@ -98,7 +98,7 @@
   background: linear-gradient(135deg, #a855f7, #ec4899);
   display: grid;
   place-items: center;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.15rem;
   font-weight: 900;
   color: #fff;
@@ -217,7 +217,7 @@
 }
 
 .cp-ig-modal h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.7rem;
   font-weight: 800;
   margin: 0 0 12px;
@@ -436,7 +436,7 @@
 }
 
 .cp-name {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -585,7 +585,7 @@
 }
 
 .cp-stat-val {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.75rem;
   font-weight: 800;
   color: #fff;
@@ -698,7 +698,7 @@
 }
 
 .cp-card-head h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
   color: #f0f4ff;
@@ -876,7 +876,7 @@
 }
 
 .cp-metric-val {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.8rem;
   font-weight: 800;
   color: #fff;
@@ -975,7 +975,7 @@
   color: #fff;
   font-size: 1.05rem;
   font-weight: 800;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
 }
 
 .cp-value-item span {

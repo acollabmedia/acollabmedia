@@ -1,13 +1,14 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '../../components/layout/Footer.jsx';
 import { apiUrl } from '../../lib/blogApi.js';
 import '../CreatorLanding/CreatorLanding.css';
 import './Blog.css';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 function formatDate(value) {
   if (!value) return '';
@@ -115,7 +116,13 @@ export default function BlogPostPage({
 
           {cover && (
             <figure className="blog-article-cover">
-              <img src={cover} alt={post.coverImageAlt || post.title} />
+              <Image
+                src={cover}
+                alt={post.coverImageAlt || post.title}
+                fill
+                priority
+                sizes="(max-width: 900px) 100vw, 1100px"
+              />
             </figure>
           )}
 
@@ -223,7 +230,12 @@ export default function BlogPostPage({
                 <article className="blog-card" key={item._id}>
                   <Link href={`/blog/${item.slug}`} className="blog-card-media" aria-label={`Read ${item.title}`}>
                     {item.coverImage ? (
-                      <img src={apiUrl(item.coverImage)} alt={item.coverImageAlt || item.title} loading="lazy" />
+                      <Image
+                        src={apiUrl(item.coverImage)}
+                        alt={item.coverImageAlt || item.title}
+                        fill
+                        sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 380px"
+                      />
                     ) : (
                       <span className="blog-cover-fallback"><i className="fas fa-feather-pointed" aria-hidden="true"></i></span>
                     )}
@@ -254,7 +266,13 @@ function BlogNav() {
     <nav className="lp-nav">
       <div className="lp-nav-inner">
         <Link href="/" className="lp-logo" aria-label="A Collab Media home">
-          <img src={acollalogo} alt="A Collab Media logo" style={{ width: '120px' }} />
+          <Image
+            src={acollalogo}
+            alt="A Collab Media logo"
+            width={120}
+            height={59}
+            style={{ width: '120px', height: 'auto' }}
+          />
         </Link>
         <div className="lp-nav-links" aria-label="Site sections">
           <Link href="/">Home</Link>

@@ -26,7 +26,7 @@
   --grad: linear-gradient(135deg, var(--blue) 0%, var(--violet) 100%);
 
   position: relative;
-  font-family: 'Outfit', system-ui, sans-serif;
+  font-family: var(--font-outfit), system-ui, sans-serif;
   color: var(--ink);
   background: #fafbff;
   overflow-x: hidden;
@@ -157,7 +157,7 @@
   border-radius: 12px;
   background: var(--grad);
   color: #fff;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-size: 1.3rem;
   font-weight: 900;
   display: grid;
@@ -167,7 +167,7 @@
 
 .lp-logo-text strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-weight: 700;
   font-size: 0.98rem;
   line-height: 1;
@@ -266,7 +266,7 @@
 
 /* ── HERO COPY ── */
 .lp-hero-copy h1 {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-size: clamp(2.8rem, 5vw, 4.8rem);
   font-weight: 900;
   line-height: 1.04;
@@ -503,7 +503,7 @@
 }
 
 .lp-card-header h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.2rem;
   margin: 0;
 }
@@ -536,7 +536,7 @@
 }
 
 .lp-earn-big {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 3rem;
   font-weight: 800;
   letter-spacing: -0.06em;
@@ -616,7 +616,7 @@
 
 .lp-canvas-tooltip strong {
   font-size: 0.92rem;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
 }
 
 .lp-bar-row {
@@ -698,7 +698,7 @@
   border-radius: 14px;
   background: var(--grad);
   color: #fff;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-weight: 800;
   font-size: 0.85rem;
   display: grid;
@@ -723,7 +723,7 @@
 }
 
 .lp-campaign-amt {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-weight: 800;
   font-size: 1.1rem;
 }
@@ -912,7 +912,7 @@
 
 .lp-stat strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 2rem;
   font-weight: 800;
   background: var(--grad);
@@ -954,7 +954,7 @@
 }
 
 .lp-section-head h2 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: clamp(2rem, 4vw, 3.4rem);
   line-height: 1.06;
   letter-spacing: -0.05em;
@@ -1050,7 +1050,7 @@
 }
 
 .lp-bento-card h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.3rem;
   margin: 0 0 12px;
   letter-spacing: -0.03em;
@@ -1148,7 +1148,7 @@
 }
 
 .lp-step-n {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-size: 3rem;
   font-weight: 900;
   line-height: 1;
@@ -1178,7 +1178,7 @@
 }
 
 .lp-step-card h3 {
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.1rem;
   margin: 0 0 10px;
   letter-spacing: -0.02em;
@@ -1258,7 +1258,7 @@
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.35);
   color: rgba(30, 41, 59, 0.65);
-  font: 800 2rem 'Space Grotesk', sans-serif;
+  font: 800 2rem var(--font-space-grotesk), sans-serif;
 }
 
 .lp-creator-card img {
@@ -1298,7 +1298,7 @@
 
 .lp-creator-overlay strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.1rem;
   margin-bottom: 4px;
 }
@@ -1426,7 +1426,7 @@
 }
 
 .lp-cta-inner h2 {
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-syne), sans-serif;
   font-size: clamp(2rem, 4vw, 3.6rem);
   font-weight: 900;
   letter-spacing: -0.04em;
@@ -1521,7 +1521,7 @@
 
 .lp-path-card strong {
   display: block;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.3rem;
   margin-bottom: 10px;
 }
@@ -1826,7 +1826,7 @@ button:focus-visible {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
   color: rgba(255, 255, 255, 0.88);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 0.86rem;
   font-weight: 500;
   letter-spacing: 0.01em;
@@ -1896,7 +1896,7 @@ button:focus-visible {
 
 .lp-reason-card h3 {
   margin: 0 0 8px;
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.08rem;
   letter-spacing: -0.02em;
 }
@@ -1953,7 +1953,7 @@ button:focus-visible {
   cursor: pointer;
   list-style: none;
   color: var(--ink);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.01em;

@@ -8,7 +8,7 @@ import { db } from '../../lib/firebase';
 import { collection, addDoc, serverTimestamp, getDocs } from 'firebase/firestore';
 import './BrandCreators.css';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 export default function BrandCreators() {
   const { currentUser, userRole } = useAuth();

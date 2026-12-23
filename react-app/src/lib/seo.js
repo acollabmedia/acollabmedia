@@ -96,40 +96,155 @@ export function postMetadata(post) {
   return metadata;
 }
 
-export function buildPostJsonLd(post) {
+export function buildPostJsonLd(post, faqs = []) {
   const seo = post.seo || {};
   const canonical = seo.canonicalUrl || `${SITE_URL}/blog/${post.slug}`;
   const description = seo.metaDescription || post.excerpt || `Read ${post.title} on the A Collab Media blog.`;
   const image = absoluteUrl(seo.ogImage || post.coverImage || DEFAULT_OG_IMAGE);
+  const graph = [
+    {
+      '@type': seo.schemaType || 'BlogPosting',
+      '@id': `${canonical}#article`,
+      headline: post.title,
+      description,
+      image: [image],
+      datePublished: post.publishedAt || undefined,
+      dateModified: post.updatedAt || post.publishedAt || undefined,
+      author: { '@type': 'Organization', name: post.author || SITE_NAME },
+      publisher: {
+        '@type': 'Organization',
+        name: SITE_NAME,
+        logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.webp` },
+      },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+      keywords: seo.keywords || post.tags?.join(', ') || undefined,
+      articleSection: post.category || undefined,
+      inLanguage: 'en-IN',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+        { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
+      ],
+    },
+  ];
+
+  if (faqs.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      '@id': `${canonical}#faq`,
+      mainEntity: faqs.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    });
+  }
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': graph,
+  };
+}
+
+export function buildCreatorJsonLd(creator) {
+  const url = `${SITE_URL}/creators/${creator.slug}`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': seo.schemaType || 'BlogPosting',
-        '@id': `${canonical}#article`,
-        headline: post.title,
-        description,
-        image: [image],
-        datePublished: post.publishedAt || undefined,
-        dateModified: post.updatedAt || post.publishedAt || undefined,
-        author: { '@type': 'Organization', name: post.author || SITE_NAME },
-        publisher: {
-          '@type': 'Organization',
-          name: SITE_NAME,
-          logo: { '@type': 'ImageObject', url: `${SITE_URL}/logo.png` },
-        },
-        mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
-        keywords: seo.keywords || post.tags?.join(', ') || undefined,
-        articleSection: post.category || undefined,
+        '@type': 'ProfilePage',
+        '@id': `${url}#profile`,
+        url,
+        name: `${creator.name} | A Collab Media`,
+        description: creator.bio,
         inLanguage: 'en-IN',
+        mainEntity: { '@id': `${url}#person` },
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+      },
+      {
+        '@type': 'Person',
+        '@id': `${url}#person`,
+        name: creator.name,
+        description: creator.bio,
+        image: absoluteUrl(creator.cover),
+        url,
+        jobTitle: creator.niche,
+        sameAs: [creator.instagramUrl],
       },
       {
         '@type': 'BreadcrumbList',
-        '@id': `${canonical}#breadcrumb`,
+        '@id': `${url}#breadcrumb`,
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
-          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
-          { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
+          { '@type': 'ListItem', position: 2, name: 'Creators', item: `${SITE_URL}/#creators` },
+          { '@type': 'ListItem', position: 3, name: creator.name, item: url },
+        ],
+      },
+    ],
+  };
+}
+
+export function buildForBrandsJsonLd() {
+  const url = `${SITE_URL}/influencer-marketing-agency-india`;
+  const faqs = [
+    {
+      q: 'What does A Collab Media do for brands?',
+      a: 'We match your brand with Indian creators for collab reels, manage the collaboration from brief to delivery, and boost the reels with paid partnership ads for more reach.',
+    },
+    {
+      q: 'What budget do I need to start?',
+      a: 'We work with barter, paid or a mix of both. Tell us your product and budget and we will suggest a creator plan that fits.',
+    },
+    {
+      q: 'How do you choose creators?',
+      a: 'We look at niche fit, content quality and real engagement, not follower count alone. Small creators with trusted audiences are welcome.',
+    },
+    {
+      q: 'How do we start a campaign?',
+      a: 'Call or WhatsApp +91 9999200004, email acollabmedia@gmail.com, or DM us on Instagram @acollabmedia.in. We will share a creator plan for your budget.',
+    },
+  ];
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${url}#service`,
+        name: 'Influencer Marketing Agency in India',
+        serviceType: 'Instagram influencer marketing, collab reels and paid partnership ads',
+        description:
+          'A Collab Media connects Indian brands with real creators for collab reels and boosts the reels with paid partnership ads.',
+        url,
+        areaServed: { '@type': 'Country', name: 'India' },
+        provider: {
+          '@type': 'Organization',
+          '@id': `${SITE_URL}/#org`,
+          name: SITE_NAME,
+          url: `${SITE_URL}/`,
+          telephone: '+91 9999200004',
+          email: 'acollabmedia@gmail.com',
+          sameAs: ['https://www.instagram.com/acollabmedia.in/'],
+        },
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: faqs.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'For Brands', item: url },
         ],
       },
     ],
@@ -141,13 +256,25 @@ export function buildBlogListJsonLd() {
     'Practical influencer marketing guides for Indian brands and creators: collab reels, paid partnership ads, pricing, pitching and Instagram growth tips.';
   return {
     '@context': 'https://schema.org',
-    '@type': 'Blog',
-    '@id': `${SITE_URL}/blog#blog`,
-    name: 'A Collab Media Blog',
-    url: `${SITE_URL}/blog`,
-    description,
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-    inLanguage: 'en-IN',
+    '@graph': [
+      {
+        '@type': 'Blog',
+        '@id': `${SITE_URL}/blog#blog`,
+        name: 'A Collab Media Blog',
+        url: `${SITE_URL}/blog`,
+        description,
+        publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+        inLanguage: 'en-IN',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${SITE_URL}/blog#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` },
+        ],
+      },
+    ],
   };
 }
 
@@ -161,7 +288,7 @@ export function buildSiteJsonLd() {
         name: SITE_NAME,
         alternateName: 'Acollabmedia',
         url: `${SITE_URL}/`,
-        logo: `${SITE_URL}/logo.png`,
+        logo: `${SITE_URL}/logo.webp`,
         email: 'acollabmedia@gmail.com',
         telephone: '+91 9999200004',
         areaServed: 'IN',

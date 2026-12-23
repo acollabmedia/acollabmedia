@@ -1,67 +1,59 @@
-﻿import BlogPostPage from '@/views/Blog/BlogPostPage.jsx';
+﻿import { notFound } from 'next/navigation';
+import BlogPostPage from '@/views/Blog/BlogPostPage.jsx';
 import {
   getPublishedPostBySlug,
+  getPublishedPosts,
   getRelatedPosts,
 } from '@/lib/blogStore.js';
-import { buildArticle } from '@/lib/markdown.js';
+import { buildArticle, extractFaqItems } from '@/lib/markdown.js';
 import { buildPostJsonLd, jsonLdString, postMetadata, SITE_URL } from '@/lib/seo.js';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
+export const dynamicParams = true;
+
+export async function generateStaticParams() {
+  try {
+    const posts = await getPublishedPosts();
+    return posts
+      .filter((post) => !post.seo?.noIndex)
+      .map((post) => ({ slug: post.slug }));
+  } catch (error) {
+    console.error('Blog static params lookup failed:', error?.message || error);
+    return [];
+  }
+}
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  try {
-    const post = await getPublishedPostBySlug(slug);
-    return postMetadata(post);
-  } catch (error) {
-    console.error('Blog post metadata failed:', error?.message || error);
-    return postMetadata(null);
-  }
+  const post = await getPublishedPostBySlug(slug);
+  if (!post) notFound();
+  return postMetadata(post);
 }
 
 export default async function BlogPostRoute({ params }) {
   const { slug } = await params;
-  let post = null;
-  let related = [];
-  let article = { html: '', toc: [] };
-  let error = '';
+  const post = await getPublishedPostBySlug(slug);
+  if (!post) notFound();
 
-  try {
-    post = await getPublishedPostBySlug(slug);
-    if (!post) {
-      error = 'Post not found.';
-    } else {
-      const [relatedPosts] = await Promise.all([
-        getRelatedPosts(post, 3).catch((relatedError) => {
-          console.error('Related posts lookup failed:', relatedError?.message || relatedError);
-          return [];
-        }),
-      ]);
-      related = relatedPosts;
-      article = buildArticle(post.content || '');
-    }
-  } catch (err) {
-    console.error('Blog post request failed:', err?.message || err);
-    error =
-      process.env.NODE_ENV === 'production'
-        ? 'Something went wrong.'
-        : err?.message || 'Could not load this article.';
-  }
+  const related = await getRelatedPosts(post, 3).catch((relatedError) => {
+    console.error('Related posts lookup failed:', relatedError?.message || relatedError);
+    return [];
+  });
+  const article = buildArticle(post.content || '');
+  const faqs = extractFaqItems(post.content || '');
+  const canonicalUrl = post.seo?.canonicalUrl || `${SITE_URL}/blog/${post.slug}`;
 
   return (
     <>
-      {post && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: jsonLdString(buildPostJsonLd(post)) }}
-        />
-      )}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdString(buildPostJsonLd(post, faqs)) }}
+      />
       <BlogPostPage
         post={post}
         related={related}
         article={article}
-        error={error}
-        canonicalUrl={post ? post.seo?.canonicalUrl || `${SITE_URL}/blog/${post.slug}` : ''}
+        canonicalUrl={canonicalUrl}
       />
     </>
   );

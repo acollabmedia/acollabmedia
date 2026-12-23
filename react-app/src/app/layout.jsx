@@ -1,6 +1,28 @@
+import { Outfit, Space_Grotesk, Syne } from 'next/font/google';
 import '../index.css';
 import ScrollToTop from '@/components/ScrollToTop.jsx';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/seo.js';
+
+const syne = Syne({
+  subsets: ['latin'],
+  weight: ['700', '800'],
+  variable: '--font-syne',
+  display: 'swap',
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-space-grotesk',
+  display: 'swap',
+});
+
+const outfit = Outfit({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700', '800'],
+  variable: '--font-outfit',
+  display: 'swap',
+});
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -31,17 +53,13 @@ export const viewport = {
   themeColor: '#0e0e69',
 };
 
-const FONT_STYLESHEET =
-  'https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Space+Grotesk:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap';
-
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-IN">
+    <html
+      lang="en-IN"
+      className={`${syne.variable} ${spaceGrotesk.variable} ${outfit.variable}`}
+    >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="preload" as="style" href={FONT_STYLESHEET} />
-        <link rel="stylesheet" href={FONT_STYLESHEET} />
         <link
           rel="preload"
           as="font"

@@ -2,7 +2,7 @@
 import { getPublishedPosts } from '@/lib/blogStore.js';
 import { buildBlogListJsonLd, jsonLdString, pageMetadata } from '@/lib/seo.js';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 
 export const metadata = pageMetadata({
   title: 'Blog | Influencer Marketing & Creator Tips | A Collab Media',
@@ -14,11 +14,7 @@ export const metadata = pageMetadata({
 
 const blogJsonLd = jsonLdString(buildBlogListJsonLd());
 
-export default async function BlogPage({ searchParams }) {
-  const params = await searchParams;
-  const rawQuery = params?.q ?? params?.tag ?? '';
-  const initialQuery = Array.isArray(rawQuery) ? rawQuery[0] || '' : String(rawQuery || '');
-
+export default async function BlogPage() {
   let posts = [];
   let error = '';
 
@@ -38,12 +34,7 @@ export default async function BlogPage({ searchParams }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: blogJsonLd }}
       />
-      <BlogListPage
-        key={`${initialQuery}:${posts.length}:${error}`}
-        initialPosts={posts}
-        initialError={error}
-        initialQuery={initialQuery}
-      />
+      <BlogListPage initialPosts={posts} initialError={error} />
     </>
   );
 }

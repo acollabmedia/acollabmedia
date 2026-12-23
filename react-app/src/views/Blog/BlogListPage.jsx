@@ -1,13 +1,14 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '../../components/layout/Footer.jsx';
 import { fetchPublishedPosts, apiUrl } from '../../lib/blogApi.js';
 import '../CreatorLanding/CreatorLanding.css';
 import './Blog.css';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 function formatDate(value) {
   if (!value) return '';
@@ -22,6 +23,14 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
   const [error, setError] = useState(initialError);
   const [query, setQuery] = useState(initialQuery);
   const [category, setCategory] = useState('All');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const raw = params.get('q') || params.get('tag') || '';
+    if (!raw) return undefined;
+    const timer = window.setTimeout(() => setQuery(raw), 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const updateQuery = (value) => {
     setQuery(value);
@@ -83,7 +92,14 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
       <nav className="lp-nav">
         <div className="lp-nav-inner">
           <Link href="/" className="lp-logo" aria-label="A Collab Media home">
-            <img src={acollalogo} alt="A Collab Media logo" style={{ width: '120px' }} />
+            <Image
+              src={acollalogo}
+              alt="A Collab Media logo"
+              width={120}
+              height={59}
+              priority
+              style={{ width: '120px', height: 'auto' }}
+            />
           </Link>
           <div className="lp-nav-links" aria-label="Site sections">
             <Link href="/">Home</Link>
@@ -148,10 +164,12 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
                   <article className="blog-featured">
                     <Link href={`/blog/${featured.slug}`} className="blog-featured-media" aria-label={`Read ${featured.title}`}>
                       {featured.coverImage ? (
-                        <img
+                        <Image
                           src={apiUrl(featured.coverImage)}
                           alt={featured.coverImageAlt || featured.title}
-                          loading="eager"
+                          fill
+                          priority
+                          sizes="(max-width: 900px) 100vw, 55vw"
                         />
                       ) : (
                         <span className="blog-cover-fallback"><i className="fas fa-feather-pointed" aria-hidden="true"></i></span>
@@ -224,10 +242,11 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
                       <article className="blog-card" key={post._id}>
                         <Link href={`/blog/${post.slug}`} className="blog-card-media" aria-label={`Read ${post.title}`}>
                           {post.coverImage ? (
-                            <img
+                            <Image
                               src={apiUrl(post.coverImage)}
                               alt={post.coverImageAlt || post.title}
-                              loading="lazy"
+                              fill
+                              sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 380px"
                             />
                           ) : (
                             <span className="blog-cover-fallback"><i className="fas fa-feather-pointed" aria-hidden="true"></i></span>

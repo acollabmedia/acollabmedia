@@ -1,6 +1,7 @@
+import Image from 'next/image';
 import Link from 'next/link';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 const socialLinks = [
   {
@@ -29,7 +30,13 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-copy">
             <Link href="/" className="brand">
-              <img src={acollalogo} alt="A Collab Media logo" style={{ height: 'auto', width: '120px' }} />
+              <Image
+                src={acollalogo}
+                alt="A Collab Media logo"
+                width={120}
+                height={59}
+                style={{ height: 'auto', width: '120px' }}
+              />
             </Link>
             <p style={{ marginTop: '18px' }}>
               A Collab Media – Influencer marketing agency in India

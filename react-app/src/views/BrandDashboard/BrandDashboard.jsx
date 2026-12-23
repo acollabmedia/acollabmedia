@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import './BrandDashboard.css';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 export default function BrandDashboard() {
   const { currentUser, userRole, logout } = useAuth();

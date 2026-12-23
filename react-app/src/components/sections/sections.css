@@ -41,7 +41,7 @@
 
 .wiw-card-header h3 {
   margin: 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.3rem;
   line-height: 1.25;
   letter-spacing: -0.02em;
@@ -176,7 +176,7 @@
 }
 
 .hiw-num {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--text-3);
@@ -198,7 +198,7 @@
 
 .hiw-card h3 {
   margin: 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.08rem;
   line-height: 1.3;
   letter-spacing: -0.02em;
@@ -259,7 +259,7 @@
 .usp-enhanced-body { flex: 1; display: flex; flex-direction: column; gap: 7px; }
 .usp-enhanced-body h3 {
   margin: 0;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.08rem;
   letter-spacing: -0.02em;
 }
@@ -273,7 +273,7 @@
   border-top: 1px solid var(--line);
 }
 .usp-enhanced-stat strong {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.05rem;
   font-weight: 800;
   color: var(--accent-deep);
@@ -375,7 +375,7 @@
 .faq-enhanced-heading .tag { color: #93c5fd; }
 .faq-enhanced-heading h2 {
   margin: 8px 0 10px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: clamp(1.5rem,3vw,2.1rem);
   line-height: 1.15;
   letter-spacing: -0.03em;
@@ -397,7 +397,7 @@
 }
 .faq-meta-item { display: flex; flex-direction: column; gap: 2px; }
 .faq-meta-item strong {
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
   color: #f8fafc;

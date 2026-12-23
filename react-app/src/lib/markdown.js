@@ -35,6 +35,62 @@ export function renderMarkdown(markdown) {
   });
 }
 
+function cleanFaqText(value) {
+  return stripTags(
+    String(value || '')
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/[*_`~]/g, '')
+  )
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function extractFaqItems(markdown) {
+  const lines = String(markdown || '').split(/\r?\n/);
+  const items = [];
+  let inFaq = false;
+  let current = null;
+
+  const finish = () => {
+    if (!current) return;
+    const answer = cleanFaqText(current.answerLines.join(' '));
+    if (current.question && answer) {
+      items.push({ question: current.question, answer });
+    }
+    current = null;
+  };
+
+  for (const rawLine of lines) {
+    const line = rawLine.trim();
+    const h2 = line.match(/^##\s+(.+?)\s*#*$/);
+    if (h2) {
+      const heading = cleanFaqText(h2[1]);
+      if (/faq|frequently asked questions/i.test(heading)) {
+        inFaq = true;
+        current = null;
+        continue;
+      }
+      if (inFaq) break;
+    }
+
+    if (!inFaq) continue;
+
+    const h3 = line.match(/^###\s+(.+?)\s*#*$/);
+    if (h3) {
+      finish();
+      current = { question: cleanFaqText(h3[1]), answerLines: [] };
+      continue;
+    }
+
+    if (line.startsWith('#')) break;
+    if (current && line) current.answerLines.push(line);
+  }
+
+  finish();
+  return items;
+}
+
 export function buildArticle(markdown) {
   const cleanHtml = renderMarkdown(markdown);
   const toc = [];

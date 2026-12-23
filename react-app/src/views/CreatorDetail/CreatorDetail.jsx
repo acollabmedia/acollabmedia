@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { creators, profileDataNote, profileDataUpdated } from '../../data/creatorsData.js';
 import Footer from '../../components/layout/Footer.jsx';
 import '../CreatorLanding/CreatorLanding.css';
 import './CreatorDetail.css';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 function CountUp({ value }) {
   const text = String(value);
@@ -64,7 +65,13 @@ function DetailNav() {
     <nav className="lp-nav">
       <div className="lp-nav-inner">
         <Link href="/" className="lp-logo" aria-label="A Collab Media home">
-          <img src={acollalogo} alt="A Collab Media logo" style={{ width: '120px' }} />
+          <Image
+            src={acollalogo}
+            alt="A Collab Media logo"
+            width={120}
+            height={59}
+            style={{ width: '120px', height: 'auto' }}
+          />
         </Link>
         <div className="lp-nav-links" aria-label="Site sections">
           <Link href="/influencer-marketing-agency-india">For Brands</Link>
@@ -284,7 +291,13 @@ function CreatorDetailView({ creator }) {
               onMouseMove={handleTiltMove}
               onMouseLeave={resetTilt}
             >
-              <img src={creator.cover} alt={creator.imageAlt || `${creator.name}, ${creator.niche}`} />
+              <Image
+                src={creator.cover}
+                alt={creator.imageAlt || `${creator.name}, ${creator.niche} creator`}
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 470px"
+              />
               <div className="cd-availability">
                 <span className="cd-pulse" aria-hidden="true"></span>
                 A Collab Media creator
@@ -402,7 +415,12 @@ function CreatorDetailView({ creator }) {
                   onClick={() => setLightbox(index)}
                   aria-label={`Open photo ${index + 1} of ${gallery.length}`}
                 >
-                  <img src={image} alt={`${creator.name} portfolio ${index + 1}`} loading="lazy" />
+                  <Image
+                    src={image}
+                    alt={`${creator.name}, ${creator.niche} creator, portfolio photo ${index + 1}`}
+                    fill
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
                   <span className="cd-shot-index">{String(index + 1).padStart(2, '0')}</span>
                   <span className="cd-shot-zoom"><i className="fas fa-expand" aria-hidden="true"></i></span>
                 </button>
@@ -435,7 +453,12 @@ function CreatorDetailView({ creator }) {
                 className="cd-more-card"
                 aria-label={`View ${other.name}'s profile`}
               >
-                <img src={other.cover} alt={other.imageAlt || `${other.name}, ${other.niche}`} loading="lazy" />
+                <Image
+                  src={other.cover}
+                  alt={other.imageAlt || `${other.name}, ${other.niche} creator`}
+                  fill
+                  sizes="230px"
+                />
                 <div className="cd-more-overlay">
                   <strong>{other.name}</strong>
                   <span>{other.niche}</span>
@@ -461,7 +484,7 @@ function CreatorDetailView({ creator }) {
 
       <div className={`cd-floating${showFloating && lightbox === null ? ' is-visible' : ''}`}>
         <div className="cd-floating-profile">
-          <img src={creator.cover} alt="" />
+          <Image src={creator.cover} alt="" width={40} height={40} />
           <div>
             <strong>{creator.name}</strong>
             <span>{creator.niche}</span>
@@ -496,10 +519,14 @@ function CreatorDetailView({ creator }) {
               <i className="fas fa-chevron-left" aria-hidden="true"></i>
             </button>
           )}
-          <img
+          <Image
             key={lightbox}
             src={gallery[lightbox]}
-            alt={`${creator.name} portfolio ${lightbox + 1}`}
+            alt={`${creator.name}, ${creator.niche} creator, portfolio photo ${lightbox + 1}`}
+            width={800}
+            height={1100}
+            sizes="100vw"
+            style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%' }}
             onClick={(event) => event.stopPropagation()}
             onPointerDown={(event) => {
               swipeStartRef.current = event.clientX;

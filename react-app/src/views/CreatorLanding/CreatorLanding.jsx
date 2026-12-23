@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import HeroVideoGrid from '../../components/sections/HeroVideoGrid.jsx';
 import Footer from '../../components/layout/Footer.jsx';
@@ -8,7 +9,7 @@ import { creators } from '../../data/creatorsData.js';
 
 import './CreatorLanding.css';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 const marqueeRowOne = [
   { icon: 'fa-sparkles', label: 'Beauty & Skincare' },
@@ -176,7 +177,14 @@ export default function CreatorLanding() {
         <nav className="lp-nav">
           <div className="lp-nav-inner">
             <a href="#top" className="lp-logo" aria-label="Back to top">
-              <img src={acollalogo} alt="ACollab Logo" style={{ width: '120px' }} />
+              <Image
+                src={acollalogo}
+                alt="A Collab Media logo"
+                width={120}
+                height={59}
+                priority
+                style={{ width: '120px', height: 'auto' }}
+              />
             </a>
             <div className="lp-nav-links" aria-label="Landing page sections">
               <Link href="/influencer-marketing-agency-india">For Brands</Link>
@@ -190,6 +198,7 @@ export default function CreatorLanding() {
           </div>
         </nav>
 
+        <main id="main-content">
         <section className="lp-hero" id="top">
           <HeroVideoGrid />
         </section>
@@ -289,10 +298,11 @@ export default function CreatorLanding() {
                 aria-label={`View ${creator.name}'s profile`}
               >
                 <div className="lp-creator-img">
-                  <img
+                  <Image
                     src={creator.cover}
-                    alt={creator.imageAlt || `${creator.name}, ${creator.niche}`}
-                    loading="lazy"
+                    alt={creator.imageAlt || `${creator.name}, ${creator.niche} creator`}
+                    fill
+                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
                   />
                   <div className="lp-creator-overlay">
                     <strong>{creator.name}</strong>
@@ -364,6 +374,7 @@ export default function CreatorLanding() {
             </div>
           </div>
         </section>
+        </main>
 
         <Footer />
       </div>

@@ -15,7 +15,7 @@ import { analyzePostSeo, formatDate } from '../../lib/blogSeo.js';
 import { useAdminAuth } from './adminAuth.js';
 import './Admin.css';
 
-const acollalogo = '/logo.png';
+const acollalogo = '/logo.webp';
 
 export default function BlogAdminPage() {
   const router = useRouter();
