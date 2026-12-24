@@ -15,8 +15,8 @@ export async function generateMetadata({ params }) {
   if (!creator) notFound();
 
   return pageMetadata({
-    title: `${creator.name} | ${creator.niche} | A Collab Media`,
-    description: creator.bio,
+    title: creator.seoTitle || `${creator.name} | ${creator.niche} | A Collab Media`,
+    description: creator.seoDescription || creator.bio,
     path: `/creators/${creator.slug}`,
     image: creator.cover || creator.gallery?.[0] || '/og-cover.png',
     imageAlt: creator.imageAlt || `${creator.name} - ${creator.niche} creator`,

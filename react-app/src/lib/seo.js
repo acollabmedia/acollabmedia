@@ -1,8 +1,8 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || 'https://acollabmedia.com').replace(/\/+$/, '');
 export const SITE_NAME = 'A Collab Media';
-export const SITE_TITLE = 'A Collab Media | Influencer Marketing Agency in India for Brands & Creators';
+export const SITE_TITLE = 'A Collab Media | Instagram Collab Reels for Brands in India';
 export const SITE_DESCRIPTION =
-  'A Collab Media is an Instagram influencer marketing agency in India. We connect brands with real creators for collab reels and boost them with ads for more reach.';
+  'A Collab Media connects Indian brands with real Instagram creators. We plan collab reels and boost them with paid partnership ads. Message us to start.';
 export const DEFAULT_OG_IMAGE = '/og-cover.png';
 
 export function absoluteUrl(path) {
@@ -96,7 +96,7 @@ export function postMetadata(post) {
   return metadata;
 }
 
-export function buildPostJsonLd(post, faqs = []) {
+export function buildPostJsonLd(post) {
   const seo = post.seo || {};
   const canonical = seo.canonicalUrl || `${SITE_URL}/blog/${post.slug}`;
   const description = seo.metaDescription || post.excerpt || `Read ${post.title} on the A Collab Media blog.`;
@@ -132,18 +132,6 @@ export function buildPostJsonLd(post, faqs = []) {
     },
   ];
 
-  if (faqs.length > 0) {
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${canonical}#faq`,
-      mainEntity: faqs.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: { '@type': 'Answer', text: item.answer },
-      })),
-    });
-  }
-
   return {
     '@context': 'https://schema.org',
     '@graph': graph,
@@ -160,7 +148,7 @@ export function buildCreatorJsonLd(creator) {
         '@id': `${url}#profile`,
         url,
         name: `${creator.name} | A Collab Media`,
-        description: creator.bio,
+        description: creator.seoDescription || creator.bio,
         inLanguage: 'en-IN',
         mainEntity: { '@id': `${url}#person` },
         isPartOf: { '@id': `${SITE_URL}/#website` },
@@ -169,7 +157,7 @@ export function buildCreatorJsonLd(creator) {
         '@type': 'Person',
         '@id': `${url}#person`,
         name: creator.name,
-        description: creator.bio,
+        description: creator.seoDescription || creator.bio,
         image: absoluteUrl(creator.cover),
         url,
         jobTitle: creator.niche,
@@ -190,24 +178,6 @@ export function buildCreatorJsonLd(creator) {
 
 export function buildForBrandsJsonLd() {
   const url = `${SITE_URL}/influencer-marketing-agency-india`;
-  const faqs = [
-    {
-      q: 'What does A Collab Media do for brands?',
-      a: 'We match your brand with Indian creators for collab reels, manage the collaboration from brief to delivery, and boost the reels with paid partnership ads for more reach.',
-    },
-    {
-      q: 'What budget do I need to start?',
-      a: 'We work with barter, paid or a mix of both. Tell us your product and budget and we will suggest a creator plan that fits.',
-    },
-    {
-      q: 'How do you choose creators?',
-      a: 'We look at niche fit, content quality and real engagement, not follower count alone. Small creators with trusted audiences are welcome.',
-    },
-    {
-      q: 'How do we start a campaign?',
-      a: 'Call or WhatsApp +91 9999200004, email acollabmedia@gmail.com, or DM us on Instagram @acollabmedia.in. We will share a creator plan for your budget.',
-    },
-  ];
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -229,15 +199,6 @@ export function buildForBrandsJsonLd() {
           email: 'acollabmedia@gmail.com',
           sameAs: ['https://www.instagram.com/acollabmedia.in/'],
         },
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${url}#faq`,
-        mainEntity: faqs.map((item) => ({
-          '@type': 'Question',
-          name: item.q,
-          acceptedAnswer: { '@type': 'Answer', text: item.a },
-        })),
       },
       {
         '@type': 'BreadcrumbList',

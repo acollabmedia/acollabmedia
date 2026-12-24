@@ -37,6 +37,7 @@ npm run lint    # run ESLint
 - `/blog` – blog listing with search and category filters
 - `/blog/[slug]` – blog article
 - `/admin/blog` – blog admin dashboard (password protected)
+- `/admin/blog/analytics` – blog views and clicks analytics
 - `/admin/blog/new` – create a post
 - `/admin/blog/edit/[id]` – edit a post
 
@@ -49,6 +50,8 @@ npm run lint    # run ESLint
 - `GET /api/admin/me`
 - `GET|POST /api/admin/posts`
 - `GET|PUT|DELETE /api/admin/posts/[id]`
+- `GET /api/admin/analytics?days=30`
+- `POST /api/blog-analytics`
 - `POST /api/admin/upload`
 - `GET /api/media/[id]`
 - `GET /api/sitemap.xml`

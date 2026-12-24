@@ -113,8 +113,8 @@ export default function HeroVideoGrid() {
 
       <div className="hvg-center-stage" ref={stageRef}>
         <h1 className="hvg-title">
-          A <span className="hvg-title-accent">Collab</span> Media
-          <span className="hvg-title-sub">– Influencer Marketing Agency Connecting Brands and Creators in India</span>
+          A <span className="hvg-title-accent">Collab</span> Media{' '}
+          <span className="hvg-title-sub">– Connecting Indian Brands with Instagram Creators</span>
         </h1>
         <p className="hvg-tagline">
           We help brands grow on Instagram with real creators. Creators make reels using your product, and we boost them with ads so more buyers see them.

@@ -9,16 +9,6 @@ const socialLinks = [
     icon: 'fa-instagram',
     href: 'https://www.instagram.com/acollabmedia.in/',
   },
-  {
-    label: 'Facebook',
-    icon: 'fa-facebook-f',
-    href: '#',
-  },
-  {
-    label: 'LinkedIn',
-    icon: 'fa-linkedin-in',
-    href: '#',
-  },
 ];
 
 export default function Footer() {

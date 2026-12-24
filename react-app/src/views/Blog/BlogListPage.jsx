@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '../../components/layout/Footer.jsx';
 import { fetchPublishedPosts, apiUrl } from '../../lib/blogApi.js';
+import { trackBlogClick } from '../../lib/blogAnalyticsClient.js';
 import '../CreatorLanding/CreatorLanding.css';
 import './Blog.css';
 
@@ -78,6 +79,8 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
       .catch((err) => setError(err.message || 'Could not load posts.'))
       .finally(() => setLoading(false));
   };
+
+  const handlePostClick = (slug) => () => trackBlogClick(slug);
 
   return (
     <div className="lp">
@@ -162,7 +165,12 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
               <>
                 {featured && (
                   <article className="blog-featured">
-                    <Link href={`/blog/${featured.slug}`} className="blog-featured-media" aria-label={`Read ${featured.title}`}>
+                    <Link
+                      href={`/blog/${featured.slug}`}
+                      className="blog-featured-media"
+                      aria-label={`Read ${featured.title}`}
+                      onClick={handlePostClick(featured.slug)}
+                    >
                       {featured.coverImage ? (
                         <Image
                           src={apiUrl(featured.coverImage)}
@@ -181,7 +189,7 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
                         {featured.category && <span className="blog-tag">{featured.category}</span>}
                       </div>
                       <h2>
-                        <Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
+                        <Link href={`/blog/${featured.slug}`} onClick={handlePostClick(featured.slug)}>{featured.title}</Link>
                       </h2>
                       {featured.excerpt && <p>{featured.excerpt}</p>}
                       <div className="blog-meta">
@@ -189,7 +197,11 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
                         <span><i className="fas fa-calendar" aria-hidden="true"></i>{formatDate(featured.publishedAt)}</span>
                         <span><i className="fas fa-clock" aria-hidden="true"></i>{featured.readingTime || 1} min read</span>
                       </div>
-                      <Link href={`/blog/${featured.slug}`} className="lp-cta-primary">
+                      <Link
+                        href={`/blog/${featured.slug}`}
+                        className="lp-cta-primary"
+                        onClick={handlePostClick(featured.slug)}
+                      >
                         Read article <i className="fas fa-arrow-right" aria-hidden="true"></i>
                       </Link>
                     </div>
@@ -240,7 +252,12 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
                   <div className="blog-card-grid">
                     {filtered.map((post) => (
                       <article className="blog-card" key={post._id}>
-                        <Link href={`/blog/${post.slug}`} className="blog-card-media" aria-label={`Read ${post.title}`}>
+                        <Link
+                          href={`/blog/${post.slug}`}
+                          className="blog-card-media"
+                          aria-label={`Read ${post.title}`}
+                          onClick={handlePostClick(post.slug)}
+                        >
                           {post.coverImage ? (
                             <Image
                               src={apiUrl(post.coverImage)}
@@ -255,7 +272,7 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
                         <div className="blog-card-body">
                           {post.category && <span className="blog-tag">{post.category}</span>}
                           <h3>
-                            <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                            <Link href={`/blog/${post.slug}`} onClick={handlePostClick(post.slug)}>{post.title}</Link>
                           </h3>
                           {post.excerpt && <p>{post.excerpt}</p>}
                           <div className="blog-meta">

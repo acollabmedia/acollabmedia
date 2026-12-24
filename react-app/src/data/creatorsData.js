@@ -79,6 +79,8 @@ export const creators = [
     gallery: [riyaImg, riya1, riya2, riya3, riya4, riya5, riya6, riya7],
     tagline: 'Chic finds, festive looks and travel diaries from Kolkata to the hills.',
     bio: 'Riya is a Kolkata-based fashion and lifestyle creator with 11.8K followers. Her feed is a go-to for trends, chic finds and festive looks, with travel diaries from the mountains to the beach. Her reels have crossed 960K views.',
+    seoTitle: 'Riya – Fashion & Travel Creator in Kolkata | A Collab Media',
+    seoDescription: 'Riya is a Kolkata fashion, lifestyle and travel creator with 11.8K Instagram followers. See her reels, stats and brand work with A Collab Media.',
     stats: {
       followers: '11.8K',
       posts: '91',
@@ -176,7 +178,7 @@ export const creators = [
     cover: dianna1,
     gallery: [dianna1, dianna2],
     tagline: 'Confident, fun and natural on camera — managed by A Collab Media.',
-    bio: 'Dianna is a 6-year-old kids fashion model managed by ACollab Media. Confident and natural on camera, she brings brands to life through unboxings and outfit shoots, and her reels have crossed 1.3M views.',
+    bio: 'Dianna is a kids fashion model managed by A Collab Media. Confident and natural on camera, she brings brands to life through unboxings and outfit shoots, and her reels have crossed 1.3M views.',
     stats: {
       followers: '4,545',
       posts: '360',

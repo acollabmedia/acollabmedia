@@ -5,7 +5,7 @@ import {
   getPublishedPosts,
   getRelatedPosts,
 } from '@/lib/blogStore.js';
-import { buildArticle, extractFaqItems } from '@/lib/markdown.js';
+import { buildArticle } from '@/lib/markdown.js';
 import { buildPostJsonLd, jsonLdString, postMetadata, SITE_URL } from '@/lib/seo.js';
 
 export const revalidate = 3600;
@@ -40,14 +40,13 @@ export default async function BlogPostRoute({ params }) {
     return [];
   });
   const article = buildArticle(post.content || '');
-  const faqs = extractFaqItems(post.content || '');
   const canonicalUrl = post.seo?.canonicalUrl || `${SITE_URL}/blog/${post.slug}`;
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdString(buildPostJsonLd(post, faqs)) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(buildPostJsonLd(post)) }}
       />
       <BlogPostPage
         post={post}

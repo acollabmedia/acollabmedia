@@ -53,6 +53,8 @@ export async function getDb() {
       await db.collection('posts').createIndex({ slug: 1 }, { unique: true });
       await db.collection('posts').createIndex({ status: 1, publishedAt: -1 });
       await db.collection('posts').createIndex({ updatedAt: -1 });
+      await db.collection('blog_analytics').createIndex({ slug: 1, date: 1 }, { unique: true });
+      await db.collection('blog_analytics').createIndex({ date: 1 });
     } catch (error) {
       mongoState.indexesReady = false;
       throw error;
@@ -70,6 +72,11 @@ export async function getPostsCollection() {
 export async function getMediaCollection() {
   const db = await getDb();
   return db.collection('media');
+}
+
+export async function getBlogAnalyticsCollection() {
+  const db = await getDb();
+  return db.collection('blog_analytics');
 }
 
 export function getAdminPassword() {

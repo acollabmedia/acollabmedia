@@ -116,6 +116,11 @@ export async function deletePost(id, password) {
   return request(`/api/admin/posts/${encodeURIComponent(id)}`, { method: 'DELETE', password });
 }
 
+export async function fetchBlogAnalytics(days = 30, password, signal) {
+  const query = encodeURIComponent(days);
+  return request(`/api/admin/analytics?days=${query}`, { password, signal });
+}
+
 export async function uploadImage(file, password) {
   if (!file) throw new Error('No file selected.');
   if (!file.type.startsWith('image/')) throw new Error('Please choose an image file.');

@@ -1,10 +1,11 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '../../components/layout/Footer.jsx';
 import { apiUrl } from '../../lib/blogApi.js';
+import { trackBlogClick, trackBlogView } from '../../lib/blogAnalyticsClient.js';
 import '../CreatorLanding/CreatorLanding.css';
 import './Blog.css';
 
@@ -25,6 +26,10 @@ export default function BlogPostPage({
   canonicalUrl = '',
 }) {
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (post?.slug) trackBlogView(post.slug);
+  }, [post?.slug]);
 
   const html = article.html || '';
   const toc = article.toc || [];
@@ -228,7 +233,12 @@ export default function BlogPostPage({
             <div className="blog-card-grid">
               {related.map((item) => (
                 <article className="blog-card" key={item._id}>
-                  <Link href={`/blog/${item.slug}`} className="blog-card-media" aria-label={`Read ${item.title}`}>
+                  <Link
+                    href={`/blog/${item.slug}`}
+                    className="blog-card-media"
+                    aria-label={`Read ${item.title}`}
+                    onClick={() => trackBlogClick(item.slug)}
+                  >
                     {item.coverImage ? (
                       <Image
                         src={apiUrl(item.coverImage)}
@@ -242,7 +252,9 @@ export default function BlogPostPage({
                   </Link>
                   <div className="blog-card-body">
                     {item.category && <span className="blog-tag">{item.category}</span>}
-                    <h3><Link href={`/blog/${item.slug}`}>{item.title}</Link></h3>
+                    <h3>
+                      <Link href={`/blog/${item.slug}`} onClick={() => trackBlogClick(item.slug)}>{item.title}</Link>
+                    </h3>
                     {item.excerpt && <p>{item.excerpt}</p>}
                     <div className="blog-meta">
                       <span><i className="fas fa-calendar" aria-hidden="true"></i>{formatDate(item.publishedAt)}</span>

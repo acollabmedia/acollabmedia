@@ -359,8 +359,19 @@
 
 @media (max-width: 768px) {
   .hvg-masonry {
-    gap: 8px;
     top: -24px;
+    width: 100vw;
+    min-width: 0;
+    gap: 6px;
+    padding: 0 6px;
+  }
+
+  .hvg-col {
+    gap: 6px;
+  }
+
+  .hvg-col:nth-child(n + 4) {
+    display: none;
   }
 
   .hvg-card {

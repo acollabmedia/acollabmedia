@@ -156,6 +156,9 @@ export default function BlogAdminPage() {
             <span>Blog Manager</span>
           </Link>
           <div className="admin-topbar-actions">
+            <Link href="/admin/blog/analytics" className="admin-btn admin-btn--ghost">
+              <i className="fas fa-chart-line" aria-hidden="true"></i> Analytics
+            </Link>
             <Link href="/blog" className="admin-btn admin-btn--ghost" target="_blank" rel="noopener noreferrer">
               <i className="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> View Blog
             </Link>

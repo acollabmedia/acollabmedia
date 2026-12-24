@@ -302,6 +302,7 @@ export default function CreatorLanding() {
                     src={creator.cover}
                     alt={creator.imageAlt || `${creator.name}, ${creator.niche} creator`}
                     fill
+                    loading="lazy"
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
                   />
                   <div className="lp-creator-overlay">

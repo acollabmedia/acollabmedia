@@ -2,9 +2,9 @@
 import { buildForBrandsJsonLd, jsonLdString, pageMetadata } from '@/lib/seo.js';
 
 export const metadata = pageMetadata({
-  title: 'For Brands | Influencer Marketing Agency in India | A Collab Media',
+  title: 'Influencer Marketing Agency in India | A Collab Media',
   description:
-    'A Collab Media is an Instagram influencer marketing agency in India. We connect brands with real creators for collab reels and boost them with ads for more reach.',
+    'Influencer marketing agency in India for brands. Get matched creators, collab reels, paid ad boosting and one contact. Barter, paid or mixed budgets.',
   path: '/influencer-marketing-agency-india',
   imageAlt: 'A Collab Media - Influencer marketing agency in India',
 });
