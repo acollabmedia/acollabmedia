@@ -7,52 +7,52 @@ import './HeroVideoGrid.css';
 
 const HERO_IMAGES = [
   {
-    src: '/images/creators/priyanka-park.webp',
-    alt: 'Priyanka, Delhi beauty creator, applying skincare in a brand collab reel',
+    src: '/images/creators/jiya0.webp',
+    alt: 'Jiya Kapoor, Mumbai travel creator, portrait for a brand collaboration',
   },
   {
-    src: '/images/creators/riya-mountain-bench.webp',
-    alt: 'Riya, Kolkata fashion creator, styling a travel outfit for a brand collab',
+    src: '/images/creators/priyanka0.webp',
+    alt: 'Priyanka, Delhi lifestyle and beauty creator, portrait for a brand collaboration',
   },
   {
-    src: '/images/creators/gauri-saree.webp',
-    alt: 'Gauri, Delhi beauty creator, showing a festive saree look for a brand',
+    src: '/images/creators/riya0.webp',
+    alt: 'Riya, Kolkata fashion and travel creator, portrait for a brand collaboration',
   },
   {
-    src: '/images/creators/jiya.webp',
-    alt: 'Jiya Kapoor, Mumbai travel creator, filming a mountain travel campaign',
+    src: '/images/creators/gauri-6.webp',
+    alt: 'Gauri, Delhi beauty and lifestyle creator, portrait for a brand collaboration',
   },
   {
     src: '/images/creators/dianna-1.webp',
     alt: 'Dianna, kids fashion model managed by A Collab Media, on a brand outfit shoot',
   },
   {
-    src: '/images/creators/kajal-1.webp',
-    alt: 'Kajal, makeup creator, filming a UGC beauty reel for a brand',
+    src: '/images/creators/jiya1.webp',
+    alt: 'Jiya Kapoor, Mumbai travel creator, filming a travel campaign',
   },
   {
-    src: '/images/creators/priyanka-3.webp',
-    alt: 'Priyanka, Delhi lifestyle creator, shooting an everyday fashion reel for a brand',
+    src: '/images/creators/priyanka1.webp',
+    alt: 'Priyanka, Delhi lifestyle creator, shooting a fashion reel for a brand',
   },
   {
-    src: '/images/creators/riya-1.webp',
-    alt: 'Riya, Kolkata fashion creator, sharing a festive outfit look for a collab',
+    src: '/images/creators/riya1.webp',
+    alt: 'Riya, Kolkata fashion creator, styling an outfit for a brand collab',
   },
   {
-    src: '/images/creators/gauri-2.webp',
-    alt: 'Gauri, Delhi beauty creator, testing makeup in a get-ready-with-me video',
+    src: '/images/creators/gauri-7.webp',
+    alt: 'Gauri, Delhi beauty creator, sunset travel portrait for a brand collaboration',
   },
   {
-    src: '/images/creators/dianna-2.webp',
-    alt: 'Dianna, kids fashion model, unboxing a brand outfit for a collab reel',
+    src: '/images/creators/jiya2.webp',
+    alt: 'Jiya Kapoor, travel creator, sharing a destination story for a brand',
   },
   {
-    src: '/images/creators/kajal-2.webp',
-    alt: 'Kajal, UGC creator, creating a makeup tutorial for a brand campaign',
+    src: '/images/creators/riya2.webp',
+    alt: 'Riya, Kolkata lifestyle creator, filming a travel diary for a brand collaboration',
   },
   {
-    src: '/images/creators/riya-4.webp',
-    alt: 'Riya, lifestyle creator, filming a travel diary for a brand collaboration',
+    src: '/images/creators/priyanka2.webp',
+    alt: 'Priyanka, Delhi beauty creator, creating a lifestyle reel for a brand campaign',
   },
 ];
 
