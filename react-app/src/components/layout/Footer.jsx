@@ -83,6 +83,8 @@ export default function Footer() {
           <div className="footer-note">© {year} A Collab Media. All rights reserved.</div>
           <div className="footer-note">Influencer marketing agency in India</div>
         </div>
+
+        <span className="footer-wordmark" aria-hidden="true">A Collab Media</span>
       </div>
     </footer>
   );

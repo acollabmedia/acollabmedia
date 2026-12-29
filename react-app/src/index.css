@@ -971,6 +971,10 @@ button {
   border-top: 1px solid rgba(37, 99, 235, .1);
 }
 
+.footer-wordmark {
+  display: none;
+}
+
 .social-btn {
   width: 40px;
   height: 40px;

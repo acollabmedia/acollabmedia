@@ -249,7 +249,7 @@ export default function CreatorLanding() {
           </div>
         </section>
 
-        <section id="why" className="lp-section">
+        <section id="why" className="lp-section" data-num="01">
           <div className="lp-section-head reveal">
             <div className="lp-pill">Why creators choose us</div>
             <h2>Why creators choose <em>A Collab Media</em></h2>
@@ -269,7 +269,7 @@ export default function CreatorLanding() {
           </div>
         </section>
 
-        <section id="brands" className="lp-section lp-section-alt">
+        <section id="brands" className="lp-section lp-section-alt" data-num="02">
           <div className="lp-section-head reveal">
             <div className="lp-pill">For brands</div>
             <h2>Why brands choose <em>A Collab Media</em></h2>
@@ -294,7 +294,7 @@ export default function CreatorLanding() {
           </div>
         </section>
 
-        <section id="how" className="lp-section">
+        <section id="how" className="lp-section" data-num="03">
           <div className="lp-section-head reveal">
             <div className="lp-pill">The process</div>
             <h2>How it <em>works</em></h2>
@@ -313,7 +313,7 @@ export default function CreatorLanding() {
           </div>
         </section>
 
-        <section id="creators" className="lp-section">
+        <section id="creators" className="lp-section" data-num="04">
           <div className="lp-section-head reveal">
             <div className="lp-pill">Creator stories</div>
             <h2>Creator highlights <em>made for collaboration.</em></h2>
@@ -356,7 +356,7 @@ export default function CreatorLanding() {
           </div>
         </section>
 
-        <section id="faqs" className="lp-section lp-faq-section">
+        <section id="faqs" className="lp-section lp-faq-section" data-num="05">
           <div className="lp-section-head reveal">
             <div className="lp-pill">FAQs</div>
             <h2>Frequently asked <em>questions</em></h2>
@@ -375,7 +375,7 @@ export default function CreatorLanding() {
           </div>
         </section>
 
-        <section id="results" className="lp-final-cta">
+        <section id="results" className="lp-final-cta" data-num="06">
           <div className="lp-cta-inner reveal">
             <div className="lp-cta-bg-orb"></div>
             <div className="lp-pill light">Ready to join?</div>
