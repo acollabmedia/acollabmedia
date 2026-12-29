@@ -15,8 +15,8 @@ const HERO_IMAGES = [
     alt: 'Priyanka, Delhi lifestyle and beauty creator, portrait for a brand collaboration',
   },
   {
-    src: '/images/creators/riya0.webp',
-    alt: 'Riya, Kolkata fashion and travel creator, portrait for a brand collaboration',
+    src: '/images/creators/riya1.webp',
+    alt: 'Riya, Kolkata fashion creator, styling an outfit for a brand collab',
   },
   {
     src: '/images/creators/gauri-6.webp',
@@ -35,8 +35,8 @@ const HERO_IMAGES = [
     alt: 'Priyanka, Delhi lifestyle creator, shooting a fashion reel for a brand',
   },
   {
-    src: '/images/creators/riya1.webp',
-    alt: 'Riya, Kolkata fashion creator, styling an outfit for a brand collab',
+    src: '/images/creators/riya2.webp',
+    alt: 'Riya, Kolkata lifestyle creator, filming a travel diary for a brand collaboration',
   },
   {
     src: '/images/creators/gauri-7.webp',
@@ -47,8 +47,8 @@ const HERO_IMAGES = [
     alt: 'Jiya Kapoor, travel creator, sharing a destination story for a brand',
   },
   {
-    src: '/images/creators/riya2.webp',
-    alt: 'Riya, Kolkata lifestyle creator, filming a travel diary for a brand collaboration',
+    src: '/images/creators/riya3.webp',
+    alt: 'Riya, Kolkata fashion and travel creator, portrait for a brand collaboration',
   },
   {
     src: '/images/creators/priyanka2.webp',
