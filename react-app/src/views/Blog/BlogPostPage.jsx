@@ -125,7 +125,10 @@ export default function BlogPostPage({
                 src={cover}
                 alt={post.coverImageAlt || post.title}
                 fill
-                priority
+                preload
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 sizes="(max-width: 900px) 100vw, 1100px"
               />
             </figure>
@@ -244,6 +247,9 @@ export default function BlogPostPage({
                         src={apiUrl(item.coverImage)}
                         alt={item.coverImageAlt || item.title}
                         fill
+                        loading="lazy"
+                        fetchPriority="low"
+                        decoding="async"
                         sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 380px"
                       />
                     ) : (
@@ -283,6 +289,9 @@ function BlogNav() {
             alt="A Collab Media logo"
             width={120}
             height={59}
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
             style={{ width: '120px', height: 'auto' }}
           />
         </Link>

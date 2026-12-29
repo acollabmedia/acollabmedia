@@ -20,7 +20,14 @@ export default function Navbar() {
     <header className={`site-header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="container nav">
         <a href="#top" className="brand">
-          <img src={acollalogo} alt="A Collab Media logo" style={{ height: '70px', width: 'auto' }} />
+          <img
+            src={acollalogo}
+            alt="A Collab Media logo"
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
+            style={{ height: '70px', width: 'auto' }}
+          />
           
         </a>
         <nav className="nav-links">

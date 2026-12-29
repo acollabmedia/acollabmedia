@@ -12,8 +12,19 @@ export default function ScrollToTop() {
       const id = hash.slice(1);
       const frame = requestAnimationFrame(() => {
         const target = document.getElementById(id);
+        const lenis = window.__lenis;
         if (target) {
-          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (lenis) {
+            lenis.scrollTo(target, { offset: -96, duration: 1.2 });
+          } else {
+            const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            target.scrollIntoView({
+              behavior: reducedMotion ? 'auto' : 'smooth',
+              block: 'start',
+            });
+          }
+        } else if (lenis) {
+          lenis.scrollTo(0, { immediate: true, force: true });
         } else {
           window.scrollTo(0, 0);
         }
@@ -21,7 +32,11 @@ export default function ScrollToTop() {
       return () => cancelAnimationFrame(frame);
     }
 
-    window.scrollTo(0, 0);
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true, force: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
   }, [pathname]);
 
   return null;

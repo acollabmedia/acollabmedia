@@ -12,7 +12,6 @@ const priyanka2 = '/images/creators/priyanka2.webp';
 const priyanka3 = '/images/creators/priyanka3.webp';
 const priyanka4 = '/images/creators/priyanka4.webp';
 const priyanka5 = '/images/creators/priyanka5.webp';
-const riya0 = '/images/creators/riya0.webp';
 const riya1 = '/images/creators/riya1.webp';
 const riya2 = '/images/creators/riya2.webp';
 const riya3 = '/images/creators/riya3.webp';
@@ -96,8 +95,8 @@ export const creators = [
     niche: 'Fashion, Lifestyle & Travel',
     location: 'Kolkata, India',
     imageAlt: 'Riya, Kolkata fashion and beauty creator',
-    cover: riya0,
-    gallery: [riya0, riya1, riya2, riya3, riya4, riya5, riya6],
+    cover: riya1,
+    gallery: [riya1, riya2, riya3, riya4, riya5, riya6],
     tagline: 'Chic finds, festive looks and travel diaries from Kolkata to the hills.',
     bio: 'Riya is a Kolkata-based fashion and lifestyle creator with 11.8K followers. Her feed is a go-to for trends, chic finds and festive looks, with travel diaries from the mountains to the beach. Her reels have crossed 960K views.',
     seoTitle: 'Riya – Fashion & Travel Creator in Kolkata | A Collab Media',

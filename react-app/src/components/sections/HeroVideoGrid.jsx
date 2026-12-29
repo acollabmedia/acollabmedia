@@ -68,13 +68,18 @@ const COLUMNS = [
 const BRIGHT_COLS = new Set([1, 2, 3, 4]);
 
 function ImageCard({ image, dim, index }) {
+  const isPrimary = index === 0;
+
   return (
     <div className={`hvg-card${dim ? ' hvg-card--dim' : ''}`}>
       <Image
         src={image.src}
         alt={image.alt}
         fill
-        priority={index < 2}
+        preload={isPrimary}
+        loading={isPrimary ? 'eager' : 'lazy'}
+        fetchPriority={isPrimary ? 'high' : 'low'}
+        decoding="async"
         sizes="(max-width: 768px) 32vw, 16vw"
         style={{ objectFit: 'cover', objectPosition: 'center top' }}
       />

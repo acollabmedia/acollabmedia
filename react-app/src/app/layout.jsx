@@ -1,6 +1,7 @@
 import { Outfit, Space_Grotesk, Syne } from 'next/font/google';
 import '../index.css';
 import ScrollToTop from '@/components/ScrollToTop.jsx';
+import SmoothScroll from '@/components/SmoothScroll.jsx';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from '@/lib/seo.js';
 
 const syne = Syne({
@@ -74,6 +75,7 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         {children}
+        <SmoothScroll />
         <ScrollToTop />
       </body>
     </html>

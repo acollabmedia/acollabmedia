@@ -100,7 +100,9 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
               alt="A Collab Media logo"
               width={120}
               height={59}
-              priority
+              loading="eager"
+              fetchPriority="low"
+              decoding="async"
               style={{ width: '120px', height: 'auto' }}
             />
           </Link>
@@ -176,7 +178,10 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
                           src={apiUrl(featured.coverImage)}
                           alt={featured.coverImageAlt || featured.title}
                           fill
-                          priority
+                          preload
+                          loading="eager"
+                          fetchPriority="high"
+                          decoding="async"
                           sizes="(max-width: 900px) 100vw, 55vw"
                         />
                       ) : (
@@ -263,6 +268,9 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
                               src={apiUrl(post.coverImage)}
                               alt={post.coverImageAlt || post.title}
                               fill
+                              loading="lazy"
+                              fetchPriority="low"
+                              decoding="async"
                               sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 380px"
                             />
                           ) : (

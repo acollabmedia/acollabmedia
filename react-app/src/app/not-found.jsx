@@ -13,7 +13,15 @@ export default function NotFound() {
     <div className={styles.page}>
       <header className={styles.header}>
         <Link href="/" aria-label="A Collab Media home">
-          <Image src="/logo.webp" alt="A Collab Media logo" width={120} height={59} priority />
+          <Image
+            src="/logo.webp"
+            alt="A Collab Media logo"
+            width={120}
+            height={59}
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
+          />
         </Link>
       </header>
       <main className={styles.main}>

@@ -142,7 +142,9 @@ export default function ForBrandsPage() {
               alt="A Collab Media logo"
               width={120}
               height={59}
-              priority
+              loading="eager"
+              fetchPriority="low"
+              decoding="async"
               style={{ width: '120px', height: 'auto' }}
             />
           </Link>

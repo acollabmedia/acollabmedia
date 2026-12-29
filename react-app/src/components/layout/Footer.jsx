@@ -25,6 +25,9 @@ export default function Footer() {
                 alt="A Collab Media logo"
                 width={120}
                 height={59}
+                loading="lazy"
+                fetchPriority="low"
+                decoding="async"
                 style={{ height: 'auto', width: '120px' }}
               />
             </Link>

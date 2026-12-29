@@ -32,6 +32,10 @@ const marqueeRowTwo = [
   { icon: 'fa-wallet', label: 'Flexible Budgets' },
 ];
 
+const aboutText = 'A Collab Media (Acollabmedia) is an Instagram influencer marketing agency based in India. We match brands with micro and mid-size Indian creators in beauty, skincare, fashion, fitness, travel, home decor and kids fashion. Reels are posted as collabs and boosted as paid partnership ads for more reach.';
+
+const dotTones = ['pink', 'lime', 'violet', 'lime', 'violet', 'amber'];
+
 const creatorReasons = [
   {
     label: 'Payment',
@@ -131,20 +135,34 @@ function MarqueeRow({ items, reverse }) {
   const repeated = Array(4).fill(items).flat();
 
   return (
-    <div className="lp-strip-row">
-      <div className={`lp-strip-track${reverse ? ' lp-strip-track--reverse' : ''}`}>
-        {repeated.map((item, index) => (
-          <span
-            key={`${item.label}-${index}`}
-            className={`lp-strip-pill${item.highlight ? ' lp-strip-pill--accent' : ''}`}
-          >
-            <i className={`fas ${item.icon}`} aria-hidden="true" />
-            {item.label}
-          </span>
-        ))}
+    <div className="lp-niche-row">
+      <div className={`lp-niche-track${reverse ? ' lp-niche-track--reverse' : ''}`}>
+        {repeated.map((item, index) => {
+          const tone = dotTones[index % items.length];
+
+          return (
+            <span key={`${item.label}-${index}`} className="lp-niche-item">
+              {item.label}
+              <span className={`lp-niche-dot lp-niche-dot--${tone}`} aria-hidden="true" />
+            </span>
+          );
+        })}
       </div>
     </div>
   );
+}
+
+function ManifestoText({ text }) {
+  const words = text.split(' ');
+
+  return words.map((word, index) => (
+    <span key={`${word}-${index}`}>
+      <span className="lp-about-word" style={{ '--i': index }}>
+        {word}
+      </span>
+      {index < words.length - 1 ? ' ' : ''}
+    </span>
+  ));
 }
 
 export default function CreatorLanding() {
@@ -182,7 +200,9 @@ export default function CreatorLanding() {
                 alt="A Collab Media logo"
                 width={120}
                 height={59}
-                priority
+                loading="eager"
+                fetchPriority="low"
+                decoding="async"
                 style={{ width: '120px', height: 'auto' }}
               />
             </a>
@@ -203,18 +223,29 @@ export default function CreatorLanding() {
           <HeroVideoGrid />
         </section>
 
-        <div className="lp-brand-mosaic lp-strip-clean">
-          <MarqueeRow items={marqueeRowOne} />
-          <MarqueeRow items={marqueeRowTwo} reverse />
-        </div>
+        <section className="lp-niche-slider" aria-label="What we cover">
+          <div className="lp-niche-rows" aria-hidden="true">
+            <MarqueeRow items={marqueeRowOne} />
+            <MarqueeRow items={marqueeRowTwo} reverse />
+          </div>
+        </section>
 
-        <section id="about" className="lp-section lp-about-section reveal">
-          <div className="lp-section-head">
-            <div className="lp-pill">About A Collab Media</div>
-            <h2>What is <em>A Collab Media?</em></h2>
-            <p>
-              A Collab Media (Acollabmedia) is an Instagram influencer marketing agency based in India. We match brands with micro and mid-size Indian creators in beauty, skincare, fashion, fitness, travel, home decor and kids fashion. Reels are posted as collabs and boosted as paid partnership ads for more reach.
-            </p>
+        <section id="about" className="lp-section lp-about-section reveal" aria-labelledby="about-title">
+          <div className="lp-about-stage">
+            <span className="lp-about-blob lp-about-blob--a" aria-hidden="true"></span>
+            <span className="lp-about-blob lp-about-blob--b" aria-hidden="true"></span>
+            <span className="lp-about-dots" aria-hidden="true"></span>
+            <i className="fas fa-asterisk lp-about-burst lp-about-burst--one" aria-hidden="true"></i>
+            <i className="fas fa-asterisk lp-about-burst lp-about-burst--two" aria-hidden="true"></i>
+            <div className="lp-about-head">
+              <div className="lp-pill lp-about-pill">About A Collab Media</div>
+              <h2 id="about-title">What is <em>A Collab Media?</em></h2>
+            </div>
+            <div className="lp-about-note">
+              <p>
+                <ManifestoText text={aboutText} />
+              </p>
+            </div>
           </div>
         </section>
 
@@ -303,6 +334,8 @@ export default function CreatorLanding() {
                     alt={creator.imageAlt || `${creator.name}, ${creator.niche} creator`}
                     fill
                     loading="lazy"
+                    fetchPriority="low"
+                    decoding="async"
                     sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
                   />
                   <div className="lp-creator-overlay">

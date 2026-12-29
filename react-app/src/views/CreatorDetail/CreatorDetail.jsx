@@ -70,6 +70,9 @@ function DetailNav() {
             alt="A Collab Media logo"
             width={120}
             height={59}
+            loading="eager"
+            fetchPriority="low"
+            decoding="async"
             style={{ width: '120px', height: 'auto' }}
           />
         </Link>
@@ -295,7 +298,10 @@ function CreatorDetailView({ creator }) {
                 src={creator.cover}
                 alt={creator.imageAlt || `${creator.name}, ${creator.niche} creator`}
                 fill
-                priority
+                preload
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 sizes="(max-width: 1024px) 90vw, 470px"
               />
               <div className="cd-availability">
@@ -419,6 +425,9 @@ function CreatorDetailView({ creator }) {
                     src={image}
                     alt={`${creator.name}, ${creator.niche} creator, portfolio photo ${index + 1}`}
                     fill
+                    loading="lazy"
+                    fetchPriority="low"
+                    decoding="async"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
                   <span className="cd-shot-index">{String(index + 1).padStart(2, '0')}</span>
@@ -457,6 +466,9 @@ function CreatorDetailView({ creator }) {
                   src={other.cover}
                   alt={other.imageAlt || `${other.name}, ${other.niche} creator`}
                   fill
+                  loading="lazy"
+                  fetchPriority="low"
+                  decoding="async"
                   sizes="230px"
                 />
                 <div className="cd-more-overlay">
@@ -484,7 +496,15 @@ function CreatorDetailView({ creator }) {
 
       <div className={`cd-floating${showFloating && lightbox === null ? ' is-visible' : ''}`}>
         <div className="cd-floating-profile">
-          <Image src={creator.cover} alt="" width={40} height={40} />
+          <Image
+            src={creator.cover}
+            alt=""
+            width={40}
+            height={40}
+            loading="lazy"
+            fetchPriority="low"
+            decoding="async"
+          />
           <div>
             <strong>{creator.name}</strong>
             <span>{creator.niche}</span>
@@ -525,6 +545,9 @@ function CreatorDetailView({ creator }) {
             alt={`${creator.name}, ${creator.niche} creator, portfolio photo ${lightbox + 1}`}
             width={800}
             height={1100}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             sizes="100vw"
             style={{ width: 'auto', height: 'auto', maxWidth: '100%', maxHeight: '100%' }}
             onClick={(event) => event.stopPropagation()}
