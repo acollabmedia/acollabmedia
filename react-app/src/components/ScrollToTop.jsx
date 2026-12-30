@@ -15,7 +15,7 @@ export default function ScrollToTop() {
         const lenis = window.__lenis;
         if (target) {
           if (lenis) {
-            lenis.scrollTo(target, { offset: -96, duration: 1.2 });
+            lenis.scrollTo(target, { offset: -96, duration: 0.7 });
           } else {
             const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             target.scrollIntoView({

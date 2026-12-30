@@ -13,7 +13,7 @@ function parseDel(str) {
   return m ? { count: m[1], type: m[2] } : { count: '', type: str };
 }
 
-/* ── deliverable icon by keyword ── */ 
+/* ── deliverable icon by keyword ── */
 function DelIcon({ type, color }) {
   const t = type.toLowerCase();
   if (t.includes('reel'))
@@ -186,8 +186,8 @@ function PremiumCard({ campaign, onApply }) {
           <div className="pc-divider" />
 
           <div className="pc-cta">
-            <button 
-              className="pc-btn-primary" 
+            <button
+              className="pc-btn-primary"
               onClick={(e) => { e.preventDefault(); onApply(campaign); }}
               style={{ background: `linear-gradient(135deg, ${accent}, ${accentDeep})`, border: 'none', cursor: 'pointer', fontFamily: 'inherit' }}
             >
@@ -196,7 +196,7 @@ function PremiumCard({ campaign, onApply }) {
               </svg>
               Pitch Profile
             </button>
-            <button 
+            <button
               className="pc-btn-secondary"
               style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.1)', cursor: 'pointer', fontFamily: 'inherit' }}
               onClick={(e) => { e.preventDefault(); router.push('/campaign/' + campaign.brand.toLowerCase().replace(/[^a-z0-9]+/g, '-')); }}
@@ -217,7 +217,7 @@ function PremiumCard({ campaign, onApply }) {
 /* ── Main component ────────────────────────────── */
 export default function PremiumCampaigns() {
   const { currentUser, isPremium, openAuthModal } = useAuth();
-  
+
   // Dynamic Campaigns State
   const [campaigns, setCampaigns] = useState([]);
   const [isLoadingCamps, setIsLoadingCamps] = useState(true);
@@ -225,14 +225,14 @@ export default function PremiumCampaigns() {
   const [currentIndex, setCurrentIndex] = useState(CARDS_VISIBLE);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isProcessingPay, setIsProcessingPay] = useState(false);
-  
+
   // Application Modal State
   const [selectedCampaign, setSelectedCampaign] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [pitchMessage, setPitchMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  
+
   const autoPlayRef = useRef(null);
 
   // Fetch campaigns from Firestore
@@ -274,7 +274,7 @@ export default function PremiumCampaigns() {
   const handleTransitionEnd = useCallback(() => {
     setIsTransitioning(false);
     if (!isInfiniteScroll) return;
-    
+
     if (currentIndex >= totalReal + CARDS_VISIBLE) {
       setCurrentIndex(CARDS_VISIBLE);
     }
@@ -407,7 +407,7 @@ export default function PremiumCampaigns() {
         color: "#F5A623",
       },
       modal: {
-        ondismiss: function() {
+        ondismiss: function () {
           setIsProcessingPay(false);
         }
       }
@@ -481,49 +481,49 @@ export default function PremiumCampaigns() {
             </div>
           ) : (
             <>
-          {(!currentUser || !isPremium) && (
-            <div className="pc-lock-overlay">
-              <div className="pc-lock-card">
-                 <div className="pc-lock-icon"><i className="fas fa-lock" /></div>
-                 <h3>Premium Access Required</h3>
-                 <p>Unlock our exclusive database of high-paying brand campaigns and pitch directly to marketing teams.</p>
-                 <button className="pc-btn-pay" onClick={handlePayment} disabled={isProcessingPay}>
-                    {isProcessingPay ? <i className="fas fa-spinner fa-spin" /> : 'Subscribe to Unlock - ₹99'}
-                 </button>
+              {(!currentUser || !isPremium) && (
+                <div className="pc-lock-overlay">
+                  <div className="pc-lock-card">
+                    <div className="pc-lock-icon"><i className="fas fa-lock" /></div>
+                    <h3>Premium Access Required</h3>
+                    <p>Unlock our exclusive database of high-paying brand campaigns and pitch directly to marketing teams.</p>
+                    <button className="pc-btn-pay" onClick={handlePayment} disabled={isProcessingPay}>
+                      {isProcessingPay ? <i className="fas fa-spinner fa-spin" /> : 'Subscribe to Unlock - ₹99'}
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              <button className="pc-arrow pc-arrow-left" onClick={goPrev} aria-label="Previous">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M10 3 L5 8 L10 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <button className="pc-arrow pc-arrow-right" onClick={goNext} aria-label="Next">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                  <path d="M6 3 L11 8 L6 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+
+              <div className="pc-viewport">
+                <div className="pc-blur-left" />
+                <div className="pc-blur-right" />
+
+                <div
+                  className="pc-track"
+                  style={{
+                    transform: `translateX(${tx}%)`,
+                    transition: isTransitioning ? 'transform 0.6s cubic-bezier(0.4,0,0.2,1)' : 'none',
+                  }}
+                  onTransitionEnd={handleTransitionEnd}
+                >
+                  {cloned.map((c, i) => (
+                    <PremiumCard key={`${c.brand}-${i}`} campaign={c} index={i} onApply={handleApplyClick} />
+                  ))}
+                </div>
               </div>
-            </div>
+            </>
           )}
-
-          <button className="pc-arrow pc-arrow-left" onClick={goPrev} aria-label="Previous">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M10 3 L5 8 L10 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-          <button className="pc-arrow pc-arrow-right" onClick={goNext} aria-label="Next">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M6 3 L11 8 L6 13" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-
-          <div className="pc-viewport">
-            <div className="pc-blur-left" />
-            <div className="pc-blur-right" />
-
-            <div
-              className="pc-track"
-              style={{
-                transform: `translateX(${tx}%)`,
-                transition: isTransitioning ? 'transform 0.6s cubic-bezier(0.4,0,0.2,1)' : 'none',
-              }}
-              onTransitionEnd={handleTransitionEnd}
-            >
-              {cloned.map((c, i) => (
-                <PremiumCard key={`${c.brand}-${i}`} campaign={c} index={i} onApply={handleApplyClick} />
-              ))}
-            </div>
-          </div>
-          </>
-        )}
         </div>
 
         {/* Dots */}
@@ -542,9 +542,9 @@ export default function PremiumCampaigns() {
         {isModalOpen && selectedCampaign && (
           <div className="pc-modal-overlay" onClick={() => !isSubmitting && setIsModalOpen(false)}>
             <div className="pc-modal-content" onClick={e => e.stopPropagation()}>
-              
+
               <button className="pc-modal-close" onClick={() => setIsModalOpen(false)} disabled={isSubmitting}>
-                 <i className="fas fa-times" />
+                <i className="fas fa-times" />
               </button>
 
               {submitSuccess ? (
@@ -571,7 +571,7 @@ export default function PremiumCampaigns() {
 
                     <div className="pc-modal-field">
                       <label>Add a custom message (Optional)</label>
-                      <textarea 
+                      <textarea
                         placeholder={`Explain why you're a perfect fit for ${selectedCampaign.brand}...`}
                         value={pitchMessage}
                         onChange={(e) => setPitchMessage(e.target.value)}

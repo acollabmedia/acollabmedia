@@ -15,12 +15,11 @@ export default function SmoothScroll() {
 
     const lenis = new Lenis({
       autoRaf: true,
-      lerp: 0.085,
-      duration: 1.15,
+      lerp: 0.09,
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.4,
-      anchors: { offset: -96, duration: 1.2 },
+      wheelMultiplier: 1.15,
+      touchMultiplier: 1.5,
+      anchors: { offset: -96, duration: 0.7 },
       respectReducedMotion: true,
     });
 
