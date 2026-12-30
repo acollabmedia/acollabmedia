@@ -62,6 +62,8 @@ export default function RootLayout({ children }) {
     <html
       lang="en-IN"
       className={`${syne.variable} ${spaceGrotesk.variable} ${outfit.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
       <head>
         <link
@@ -73,7 +75,7 @@ export default function RootLayout({ children }) {
         />
         <link rel="stylesheet" href="/vendor/font-awesome/css/all.css" />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         {children}
         <SmoothScroll />
         <ScrollToTop />

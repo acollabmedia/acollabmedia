@@ -328,7 +328,7 @@ function CreatorDetailView({ creator }) {
           ))}
         </section>
 
-        <section className="cd-section">
+        <section className="cd-section" data-num="01">
           <div className="cd-section-head cd-reveal">
             <div className="lp-pill">Creator profile</div>
             <h2>Content, brands and <em>collab history.</em></h2>
@@ -404,7 +404,7 @@ function CreatorDetailView({ creator }) {
         </section>
 
         {canBrowseGallery && (
-          <section className="cd-section cd-gallery-section">
+          <section className="cd-section cd-gallery-section" data-num="02">
             <div className="cd-section-head cd-reveal">
               <div className="lp-pill">Portfolio</div>
               <h2>More from <em>{creator.name}.</em></h2>
@@ -438,7 +438,7 @@ function CreatorDetailView({ creator }) {
           </section>
         )}
 
-        <section className="cd-section cd-more-section">
+        <section className="cd-section cd-more-section" data-num="03">
           <div className="cd-more-head cd-reveal">
             <div>
               <div className="lp-pill">More creators</div>
