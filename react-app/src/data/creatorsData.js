@@ -18,6 +18,17 @@ const riya3 = '/images/creators/riya3.webp';
 const riya4 = '/images/creators/riya4.webp';
 const riya5 = '/images/creators/riya5.webp';
 const riya6 = '/images/creators/riya6.webp';
+const shradha1 = '/images/creators/shradha-1.webp';
+const shradha2 = '/images/creators/shradha-2.webp';
+const shradha3 = '/images/creators/shradha-3.webp';
+const shradha4 = '/images/creators/shradha-4.webp';
+const shradha5 = '/images/creators/shradha-5.webp';
+const shradha6 = '/images/creators/shradha-6.webp';
+const anushka1 = '/images/creators/anushka-1.webp';
+const anushka2 = '/images/creators/anushka-2.webp';
+const anushka3 = '/images/creators/anushka-3.webp';
+const anushka4 = '/images/creators/anushka-4.webp';
+const anushka5 = '/images/creators/anushka-5.webp';
 
 export const profileDataUpdated = '19 December 2026';
 
@@ -184,6 +195,73 @@ export const creators = [
     collab: {
       title: 'Kids makeup set unboxing',
       text: 'Kids makeup set unboxing reel, managed by A Collab Media.',
+    },
+  },
+  {
+    slug: 'shradha',
+    name: 'Shradha',
+    handle: '@__allaboutlifestyle_merapitara',
+    instagramUrl: 'https://www.instagram.com/__allaboutlifestyle_merapitara/',
+    niche: 'Home decor, Decor hacks & Motherhood',
+    location: 'Delhi NCR, India',
+    imageAlt: 'Shradha, home decor creator in Delhi NCR',
+    cover: shradha1,
+    gallery: [shradha1, shradha2, shradha3, shradha4, shradha5, shradha6],
+    tagline: 'Your decor buddy for smart home ideas.',
+    bio: 'Shradha is a Delhi NCR home decor creator who shares decor hacks, interior ideas and motherhood. She also runs a YouTube channel for decor lovers. She suits home decor, furniture, appliance and home care brands.',
+    seoTitle: 'Shradha | Home Decor Creator, Delhi NCR | A Collab Media',
+    seoDescription: 'Shradha is a Delhi NCR home decor creator with 66.7K followers who shares decor hacks. See her profile and invite her to your campaign.',
+    stats: {
+      followers: '66,700',
+      posts: '652',
+      typicalViews: '26,400',
+      avgViews: '56,900',
+      bestReel: '843,000',
+    },
+    topReels: ['843K', '638K'],
+    contentStyle: [
+      'Home decor and decor hacks',
+      'Interior ideas and smart home finds',
+      'Motherhood',
+      'YouTube videos for decor lovers',
+    ],
+    brands: ['Eureka Forbes', 'Godrej', 'Hettich', 'Woodenstreet', 'Harpic', 'Ugaoo', 'Dettol', 'Atomberg'],
+    collab: {
+      title: 'Reel · 638K views',
+      text: 'A Collab Media collaboration reel that reached 638K views.',
+    },
+  },
+  {
+    slug: 'anushka',
+    name: 'Anushka',
+    handle: '@the_anushqashriv',
+    instagramUrl: 'https://www.instagram.com/the_anushqashriv/',
+    niche: 'Fashion & Lifestyle',
+    location: 'Lucknow and Delhi, India',
+    imageAlt: 'Anushka, fashion and lifestyle creator',
+    cover: anushka4,
+    gallery: [anushka4, anushka1, anushka2, anushka3, anushka5],
+    tagline: 'A fashion designer who models her own style.',
+    bio: 'Anushka is a model and fashion designer who creates fashion and lifestyle content between Lucknow and Delhi. She is a growing creator and suits clothing, accessory and lifestyle brands.',
+    seoTitle: 'Anushka | Fashion & Lifestyle Creator | A Collab Media',
+    seoDescription: 'Anushka is a model and fashion designer who creates fashion and lifestyle content in Lucknow and Delhi. See her creator profile.',
+    stats: {
+      followers: '1,034',
+      posts: '146',
+      typicalViews: '1,776',
+      avgViews: '2,191',
+      bestReel: '16,800',
+    },
+    topReels: ['16.8K'],
+    contentStyle: [
+      'Fashion and personal style',
+      'Modeling her own designs',
+      'Lifestyle content between Lucknow and Delhi',
+    ],
+    brands: [],
+    collab: {
+      title: 'Reel · 16.8K views',
+      text: 'A Collab Media collaboration reel that reached 16.8K views.',
     },
   },
 ];
