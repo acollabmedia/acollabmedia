@@ -268,3 +268,94 @@
     justify-content: center;
   }
 }
+
+/* ── For Brands mobile typography ── */
+@media (max-width: 640px) {
+  .lp-brands .fb-hero {
+    gap: 28px;
+    padding: 24px 0 34px;
+  }
+
+  .lp-brands .fb-breadcrumb {
+    margin-bottom: 16px;
+    font-size: 0.76rem;
+  }
+
+  .lp-brands .fb-hero-copy h1 {
+    margin-bottom: 14px;
+    font-size: clamp(1.95rem, 8.8vw, 2.75rem);
+    line-height: 1.06;
+    letter-spacing: -0.04em;
+  }
+
+  .lp-brands .fb-hero-lead {
+    margin-bottom: 24px;
+    font-size: 0.97rem;
+    line-height: 1.65;
+  }
+
+  .lp-brands .fb-hero-card {
+    padding: 20px;
+  }
+
+  .lp-brands .fb-hero-card li {
+    font-size: 0.93rem;
+    line-height: 1.55;
+  }
+
+  .lp-brands .fb-hero-card-foot {
+    margin-top: 20px;
+    font-size: 0.78rem;
+  }
+
+  .lp-brands .lp-section:not(.lp-about-section) .lp-section-head h2 {
+    margin: 14px 0 12px;
+    font-size: clamp(1.8rem, 7.4vw, 2.5rem);
+    line-height: 1.07;
+  }
+
+  .lp-brands .lp-section:not(.lp-about-section) .lp-section-head p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .lp-brands .fb-deliverable-card {
+    padding: 22px;
+  }
+
+  .lp-brands .fb-deliverable-card h3 {
+    font-size: 1.05rem;
+  }
+
+  .lp-brands .fb-deliverable-card p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  .lp-brands .lp-section:not(.lp-about-section) .lp-reason-card h3,
+  .lp-brands .lp-section:not(.lp-about-section) .lp-step-card h3 {
+    font-size: 1.08rem;
+    line-height: 1.25;
+  }
+
+  .lp-brands .lp-section:not(.lp-about-section) .lp-reason-card p,
+  .lp-brands .lp-section:not(.lp-about-section) .lp-step-card p {
+    font-size: 0.93rem;
+    line-height: 1.62;
+  }
+
+  .lp-brands .lp-section:not(.lp-about-section) .lp-faq-item summary {
+    font-size: 0.96rem;
+    line-height: 1.35;
+  }
+
+  .lp-brands .lp-final-cta .lp-cta-inner h2 {
+    font-size: clamp(1.8rem, 7.4vw, 2.5rem);
+    line-height: 1.08;
+  }
+
+  .lp-brands .lp-final-cta .lp-cta-inner > p {
+    font-size: 0.95rem;
+    line-height: 1.62;
+  }
+}

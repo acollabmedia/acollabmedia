@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import HeroVideoGrid from '../../components/sections/HeroVideoGrid.jsx';
 import Footer from '../../components/layout/Footer.jsx';
+import MobileNavMenu from '../../components/layout/MobileNavMenu.jsx';
 import { creators } from '../../data/creatorsData.js';
 
 import './CreatorLanding.css';
@@ -35,6 +36,16 @@ const marqueeRowTwo = [
 const aboutText = 'A Collab Media (Acollabmedia) is an Instagram influencer marketing agency based in India. We match brands with micro and mid-size Indian creators in beauty, skincare, fashion, fitness, travel, home decor and kids fashion. Reels are posted as collabs and boosted as paid partnership ads for more reach.';
 
 const dotTones = ['pink', 'lime', 'violet', 'lime', 'violet', 'amber'];
+
+const mobileNavLinks = [
+  { href: '/influencer-marketing-agency-india', label: 'For Brands' },
+  { href: '/blog', label: 'Blog' },
+  { href: '#why', label: 'Why Creators' },
+  { href: '#brands', label: 'Why Brands' },
+  { href: '#how', label: 'How It Works' },
+  { href: '#creators', label: 'Creators' },
+  { href: '#faqs', label: 'FAQs' },
+];
 
 const creatorReasons = [
   {
@@ -183,7 +194,7 @@ export default function CreatorLanding() {
 
   return (
     <>
-      <div className="lp">
+      <div className="lp lp-home">
         <div className="lp-bg" aria-hidden="true">
           <div className="lp-bg-mesh"></div>
           <div className="lp-bg-orb orb-a"></div>
@@ -215,6 +226,7 @@ export default function CreatorLanding() {
               <a href="#creators">Creators</a>
               <a href="#faqs">FAQs</a>
             </div>
+            <MobileNavMenu links={mobileNavLinks} />
           </div>
         </nav>
 

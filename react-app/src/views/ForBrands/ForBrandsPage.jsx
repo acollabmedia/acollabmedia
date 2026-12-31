@@ -4,10 +4,20 @@ import { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '../../components/layout/Footer.jsx';
+import MobileNavMenu from '../../components/layout/MobileNavMenu.jsx';
 import '../CreatorLanding/CreatorLanding.css';
 import './ForBrandsPage.css';
 
 const acollalogo = '/logo.webp';
+
+const mobileNavLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/blog', label: 'Blog' },
+  { href: '#why-brands', label: 'Why Brands' },
+  { href: '#process', label: 'How It Works' },
+  { href: '#brand-faqs', label: 'FAQs' },
+  { href: '#results', label: 'Start a Campaign' },
+];
 
 const reasons = [
   {
@@ -125,7 +135,7 @@ export default function ForBrandsPage() {
   }, []);
 
   return (
-    <div className="lp">
+    <div className="lp lp-brands">
       <div className="lp-bg" aria-hidden="true">
         <div className="lp-bg-mesh"></div>
         <div className="lp-bg-orb orb-a"></div>
@@ -156,6 +166,7 @@ export default function ForBrandsPage() {
             <a href="#brand-faqs">FAQs</a>
             <a href="#results">Start a Campaign</a>
           </div>
+          <MobileNavMenu links={mobileNavLinks} />
         </div>
       </nav>
 

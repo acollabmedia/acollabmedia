@@ -4,12 +4,21 @@ import { useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import Footer from '../../components/layout/Footer.jsx';
+import MobileNavMenu from '../../components/layout/MobileNavMenu.jsx';
 import { fetchPublishedPosts, apiUrl } from '../../lib/blogApi.js';
 import { trackBlogClick } from '../../lib/blogAnalyticsClient.js';
 import '../CreatorLanding/CreatorLanding.css';
 import './Blog.css';
 
 const acollalogo = '/logo.webp';
+
+const mobileNavLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/influencer-marketing-agency-india', label: 'For Brands' },
+  { href: '/#creators', label: 'Creators' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/#faqs', label: 'FAQs' },
+];
 
 function formatDate(value) {
   if (!value) return '';
@@ -83,7 +92,7 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
   const handlePostClick = (slug) => () => trackBlogClick(slug);
 
   return (
-    <div className="lp">
+    <div className="lp lp-blog">
       <div className="lp-bg" aria-hidden="true">
         <div className="lp-bg-mesh"></div>
         <div className="lp-bg-orb orb-a"></div>
@@ -113,6 +122,7 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
             <Link href="/blog">Blog</Link>
             <Link href="/#faqs">FAQs</Link>
           </div>
+          <MobileNavMenu links={mobileNavLinks} />
         </div>
       </nav>
 

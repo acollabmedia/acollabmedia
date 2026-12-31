@@ -2202,3 +2202,111 @@
     transform: none;
   }
 }
+
+/* ── Mobile navigation (dark theme) ── */
+@media (max-width: 768px) {
+  .lp.cd .lp-mobile-menu-btn {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+  }
+
+  .lp.cd .lp-mobile-menu-btn:hover,
+  .lp.cd .lp-mobile-menu-btn:focus-visible {
+    border-color: rgba(158, 230, 63, 0.5);
+    background: rgba(158, 230, 63, 0.12);
+    color: #9ee63f;
+  }
+
+  .lp.cd .lp-mobile-menu {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: #0c0c0c;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), 5px 5px 0 rgba(11, 92, 171, 0.42);
+  }
+
+  .lp.cd .lp-mobile-menu a {
+    color: rgba(255, 255, 255, 0.8);
+  }
+
+  .lp.cd .lp-mobile-menu a:hover,
+  .lp.cd .lp-mobile-menu a:focus-visible {
+    background: rgba(158, 230, 63, 0.1);
+    color: #9ee63f;
+  }
+}
+
+/* ── Creator detail mobile typography ── */
+@media (max-width: 640px) {
+  .lp.cd .cd-hero {
+    gap: 28px;
+    padding-top: 28px;
+    padding-bottom: 40px;
+  }
+
+  .lp.cd .cd-hero h1 {
+    margin-bottom: 16px;
+    font-size: clamp(2.1rem, 10vw, 3rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+
+  .lp.cd .cd-tagline {
+    margin-bottom: 12px;
+    font-size: 1.04rem;
+    line-height: 1.35;
+  }
+
+  .lp.cd .cd-bio {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .lp.cd .cd-meta {
+    gap: 8px 16px;
+    margin-bottom: 24px;
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+
+  .lp.cd .cd-section-head h2,
+  .lp.cd .cd-more-head h2,
+  .lp.cd .cd-cta h2 {
+    font-size: clamp(1.8rem, 7.4vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+
+  .lp.cd .cd-section-head p,
+  .lp.cd .cd-cta p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .lp.cd .cd-stat-card strong {
+    font-size: clamp(1.5rem, 6.8vw, 2rem);
+  }
+
+  .lp.cd .cd-stat-card span {
+    font-size: 0.76rem;
+  }
+
+  .lp.cd .cd-panel h3 {
+    font-size: 0.98rem;
+  }
+
+  .lp.cd .cd-panel-text {
+    font-size: 0.92rem;
+    line-height: 1.62;
+  }
+
+  .lp.cd .cd-data-note {
+    font-size: 0.72rem;
+    line-height: 1.5;
+  }
+
+  .lp.cd .cd-btn {
+    padding: 12px 18px;
+    font-size: 0.88rem;
+  }
+}

@@ -5,10 +5,20 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { creators, profileDataNote, profileDataUpdated } from '../../data/creatorsData.js';
 import Footer from '../../components/layout/Footer.jsx';
+import MobileNavMenu from '../../components/layout/MobileNavMenu.jsx';
 import '../CreatorLanding/CreatorLanding.css';
 import './CreatorDetail.css';
 
 const acollalogo = '/logo.webp';
+
+const mobileNavLinks = [
+  { href: '/influencer-marketing-agency-india', label: 'For Brands' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/#why', label: 'Why Creators' },
+  { href: '/#creators', label: 'Creators' },
+  { href: '/#faqs', label: 'FAQs' },
+  { href: '/#results', label: 'Ready to Join?' },
+];
 
 function CountUp({ value }) {
   const text = String(value);
@@ -84,6 +94,7 @@ function DetailNav() {
           <a href="/#faqs">FAQs</a>
           <a href="/#results">Ready to Join?</a>
         </div>
+        <MobileNavMenu links={mobileNavLinks} />
       </div>
     </nav>
   );

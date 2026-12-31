@@ -3610,3 +3610,175 @@ button:focus-visible {
     gap: 8px;
   }
 }
+
+/* ── Mobile navigation ── */
+.lp-mobile-nav {
+  display: none;
+  align-items: center;
+}
+
+.lp-mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.lp-mobile-menu-btn:hover,
+.lp-mobile-menu-btn:focus-visible {
+  border-color: rgba(37, 99, 235, 0.28);
+  background: rgba(37, 99, 235, 0.08);
+  color: var(--blue-d);
+  outline: none;
+}
+
+.lp-mobile-menu {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .lp .lp-nav {
+    padding: 8px 0;
+  }
+
+  .lp .lp-nav-inner {
+    position: relative;
+    width: calc(100% - 24px);
+    padding: 9px 12px;
+    gap: 10px;
+    border-radius: 18px;
+  }
+
+  .lp .lp-logo {
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .lp .lp-logo img {
+    width: 112px !important;
+    height: auto !important;
+  }
+
+  .lp .lp-nav-links {
+    display: none;
+  }
+
+  .lp-mobile-nav {
+    display: flex;
+  }
+
+  .lp-mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .lp-mobile-menu {
+    display: block;
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    left: 0;
+    z-index: 20;
+    padding: 8px;
+    border: 1px solid rgba(15, 23, 42, 0.1);
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.16);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+  }
+
+  .lp-mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .lp-mobile-menu nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .lp-mobile-menu a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 12px;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .lp-mobile-menu a:hover,
+  .lp-mobile-menu a:focus-visible {
+    background: rgba(37, 99, 235, 0.08);
+    color: var(--blue-d);
+    outline: none;
+  }
+}
+
+/* ── Homepage mobile typography ── */
+@media (max-width: 768px) {
+  .lp-home .lp-section:not(.lp-about-section) .lp-section-head h2 {
+    margin: 14px 0 12px;
+    font-size: clamp(1.8rem, 7.4vw, 2.6rem);
+    line-height: 1.07;
+  }
+
+  .lp-home .lp-about-head h2 {
+    margin-bottom: 16px;
+    font-size: clamp(1.8rem, 7.4vw, 2.6rem);
+    line-height: 1.08;
+  }
+
+  .lp-home .lp-section-head p,
+  .lp-home .lp-about-note p {
+    font-size: 0.95rem;
+    line-height: 1.65;
+  }
+
+  .lp-home .lp-section:not(.lp-about-section) .lp-bento-card h3,
+  .lp-home .lp-section:not(.lp-about-section) .lp-reason-card h3,
+  .lp-home .lp-section:not(.lp-about-section) .lp-step-card h3 {
+    font-size: 1.12rem;
+    line-height: 1.25;
+  }
+
+  .lp-home .lp-section:not(.lp-about-section) .lp-bento-card p,
+  .lp-home .lp-section:not(.lp-about-section) .lp-reason-card p,
+  .lp-home .lp-section:not(.lp-about-section) .lp-step-card p {
+    font-size: 0.93rem;
+    line-height: 1.62;
+  }
+
+  .lp-home .lp-final-cta .lp-cta-inner h2 {
+    font-size: clamp(1.8rem, 7.4vw, 2.6rem);
+    line-height: 1.08;
+  }
+
+  .lp-home .lp-final-cta .lp-cta-inner > p {
+    font-size: 0.95rem;
+    line-height: 1.62;
+  }
+}

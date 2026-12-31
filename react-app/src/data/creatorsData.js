@@ -29,6 +29,15 @@ const anushka2 = '/images/creators/anushka-2.webp';
 const anushka3 = '/images/creators/anushka-3.webp';
 const anushka4 = '/images/creators/anushka-4.webp';
 const anushka5 = '/images/creators/anushka-5.webp';
+const priya1 = '/images/creators/priya-1.webp';
+const priya2 = '/images/creators/priya-2.webp';
+const priya3 = '/images/creators/priya-3.webp';
+const priya4 = '/images/creators/priya-4.webp';
+const priya5 = '/images/creators/priya-5.webp';
+const pari1 = '/images/creators/pari-1.webp';
+const pari2 = '/images/creators/pari-2.webp';
+const pari3 = '/images/creators/pari-3.webp';
+const pari4 = '/images/creators/pari-4.webp';
 
 export const profileDataUpdated = '19 December 2026';
 
@@ -262,6 +271,74 @@ export const creators = [
     collab: {
       title: 'Reel · 16.8K views',
       text: 'A Collab Media collaboration reel that reached 16.8K views.',
+    },
+  },
+  {
+    slug: 'priya-chauhan',
+    name: 'Priya Chauhan',
+    handle: '@thepriyaedits',
+    instagramUrl: 'https://www.instagram.com/thepriyaedits/',
+    niche: 'Motherhood, Beauty, Fashion & Lifestyle',
+    location: 'Noida, India',
+    imageAlt: 'Priya Chauhan, motherhood and beauty creator in Noida',
+    cover: priya1,
+    gallery: [priya1, priya2, priya3, priya4, priya5],
+    tagline: 'Motherhood, but make it real.',
+    bio: 'Priya Chauhan is a Noida-based creator who shares real motherhood, baby care, beauty, fashion and everyday lifestyle. She says she has worked on 30+ brand collaborations. She suits parenting, beauty and fashion brands.',
+    seoTitle: 'Priya Chauhan | Motherhood & Beauty Creator, Noida | A Collab Media',
+    seoDescription: 'Priya Chauhan is a Noida motherhood, beauty and fashion creator with 10.3K followers. See her profile and invite her to your campaign.',
+    stats: {
+      followers: '10,300',
+      posts: '848',
+      typicalViews: '2,702',
+      avgViews: '2,700',
+      bestReel: '869,000',
+    },
+    topReels: ['869K'],
+    contentStyle: [
+      'Real motherhood and baby care',
+      'Beauty and skincare',
+      'Fashion and everyday style',
+      'Parenting and lifestyle content',
+    ],
+    brands: [],
+    collab: {
+      title: 'Fashion reel she sent',
+      text: 'Fashion reel Priya shared with A Collab Media.',
+    },
+  },
+  {
+    slug: 'pari-mukherjee',
+    name: 'Pari Mukherjee',
+    handle: '@pari_travel_and_decor',
+    instagramUrl: 'https://www.instagram.com/pari_travel_and_decor/',
+    niche: 'Home decor & Travel',
+    location: 'Kolkata, India',
+    imageAlt: 'Pari Mukherjee, home decor and travel creator in Kolkata',
+    cover: pari1,
+    gallery: [pari1, pari2, pari3, pari4],
+    tagline: 'Pretty homes, new places and easy styling ideas.',
+    bio: 'Pari Mukherjee is a Kolkata-based home decor and travel creator. She shows how small decor pieces can change a room, and shares the places she visits. She is a good fit for home decor, furnishing and travel brands.',
+    seoTitle: 'Pari Mukherjee | Home Decor & Travel Creator, Kolkata | A Collab Media',
+    seoDescription: 'Pari Mukherjee is a Kolkata home decor and travel creator with 15.9K followers. See her profile and invite her to your brand campaign.',
+    stats: {
+      followers: '15,900',
+      posts: '750',
+      typicalViews: '52,400',
+      avgViews: '52,400',
+      bestReel: '94,000',
+    },
+    topReels: ['94K', '80.3K'],
+    contentStyle: [
+      'Home decor and easy styling ideas',
+      'Small decor pieces that change a room',
+      'Travel and places she visits',
+      'Furnishing and home decor finds',
+    ],
+    brands: ['Casaka', 'Vintana Store', 'Homies Decor', 'Goodcity', 'Homecrown', 'Fabinaliv'],
+    collab: {
+      title: 'Reel, 80.3K views',
+      text: 'A Collab Media collaboration reel that reached 80.3K views.',
     },
   },
 ];
