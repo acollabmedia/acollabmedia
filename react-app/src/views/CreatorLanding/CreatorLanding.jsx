@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import HeroVideoGrid from '../../components/sections/HeroVideoGrid.jsx';
@@ -14,10 +14,7 @@ const acollalogo = '/logo.webp';
 
 const marqueeRowOne = [
   { icon: 'fa-sparkles', label: 'Beauty & Skincare' },
-  { icon: 'fa-mobile-screen-button', label: 'Tech & Gadgets' },
   { icon: 'fa-shirt', label: 'Fashion & Apparel' },
-  { icon: 'fa-utensils', label: 'Food & Beverage' },
-  { icon: 'fa-dumbbell', label: 'Fitness & Wellness' },
   { icon: 'fa-bag-shopping', label: 'D2C & Lifestyle' },
   { icon: 'fa-plane-departure', label: 'Travel & Stay' },
   { icon: 'fa-house', label: 'Home Decor' },
@@ -33,15 +30,23 @@ const marqueeRowTwo = [
   { icon: 'fa-wallet', label: 'Flexible Budgets' },
 ];
 
-const aboutText = 'A Collab Media (Acollabmedia) is an Instagram influencer marketing agency based in India. We match brands with micro and mid-size Indian creators in beauty, skincare, fashion, fitness, travel, home decor and kids fashion. Reels are posted as collabs and boosted as paid partnership ads for more reach.';
+const aboutText = 'A Collab Media (Acollabmedia) is an Instagram influencer marketing agency based in India. We match brands with micro and mid-size Indian creators in beauty, skincare, fashion, travel, home decor and kids fashion. Reels are posted as collabs and boosted as paid partnership ads for more reach.';
 
 const dotTones = ['pink', 'lime', 'violet', 'lime', 'violet', 'amber'];
+
+const nicheFilters = ['All', 'Beauty', 'Fashion', 'Lifestyle', 'Travel', 'Home Decor', 'Motherhood', 'Kids Fashion'];
+
+const ageFilters = [
+  { value: 'all', label: 'All' },
+  { value: 'kids', label: 'Kids' },
+  { value: 'adult', label: 'Adults' },
+];
 
 const mobileNavLinks = [
   { href: '/influencer-marketing-agency-india', label: 'For Brands' },
   { href: '/blog', label: 'Blog' },
-  { href: '#why', label: 'Why Creators' },
   { href: '#brands', label: 'Why Brands' },
+  { href: '#why', label: 'Why Creators' },
   { href: '#how', label: 'How It Works' },
   { href: '#creators', label: 'Creators' },
   { href: '#faqs', label: 'FAQs' },
@@ -121,6 +126,26 @@ const faqs = [
     a: 'A Collab Media is an Instagram influencer marketing agency in India that connects brands with creators for collab reels and boosts them with ads.',
   },
   {
+    q: 'How can brands start a campaign?',
+    a: 'Call or WhatsApp +91 9999200004, or DM us on Instagram. We’ll share a creator plan that fits your budget.',
+  },
+  {
+    q: 'How many creators will I get?',
+    a: 'We usually start with 2 creators who fit your product and audience. You see their profiles and say yes before any work starts.',
+  },
+  {
+    q: 'Can I use the reels in my ads?',
+    a: 'Yes, if ad rights are agreed before the shoot. We confirm this with the creator in writing.',
+  },
+  {
+    q: 'How long does a campaign take?',
+    a: 'It depends on the creators and how fast your product reaches them. We share a clear timeline before work starts.',
+  },
+  {
+    q: 'How does payment work for brands?',
+    a: 'We agree the full cost and deliverables in writing first. For paid campaigns, we take a 50% advance before work starts.',
+  },
+  {
     q: 'How can I join as a creator?',
     a: 'DM us on Instagram @acollabmedia.in or email acollabmedia@gmail.com with your profile link and niche.',
   },
@@ -135,10 +160,6 @@ const faqs = [
   {
     q: 'Will I get paid?',
     a: 'It depends on the campaign. Some are paid, some are barter, and some are both. You see the details before you say yes.',
-  },
-  {
-    q: 'How can brands start a campaign?',
-    a: 'Call or WhatsApp +91 9999200004, or DM us on Instagram. We’ll share a creator plan that fits your budget.',
   },
 ];
 
@@ -178,6 +199,19 @@ function ManifestoText({ text }) {
 
 export default function CreatorLanding() {
   const observerRef = useRef(null);
+  const [activeNiche, setActiveNiche] = useState('All');
+  const [activeAge, setActiveAge] = useState('all');
+
+  const filteredCreators = creators.filter((creator) => {
+    const matchesNiche = activeNiche === 'All' || (creator.categories || []).includes(activeNiche);
+    const matchesAge = activeAge === 'all' || creator.ageGroup === activeAge;
+    return matchesNiche && matchesAge;
+  });
+
+  const clearFilters = () => {
+    setActiveNiche('All');
+    setActiveAge('all');
+  };
 
   useEffect(() => {
     observerRef.current = new IntersectionObserver(
@@ -220,8 +254,8 @@ export default function CreatorLanding() {
             <div className="lp-nav-links" aria-label="Landing page sections">
               <Link href="/influencer-marketing-agency-india">For Brands</Link>
               <Link href="/blog">Blog</Link>
-              <a href="#why">Why Creators</a>
               <a href="#brands">Why Brands</a>
+              <a href="#why">Why Creators</a>
               <a href="#how">How It Works</a>
               <a href="#creators">Creators</a>
               <a href="#faqs">FAQs</a>
@@ -261,27 +295,7 @@ export default function CreatorLanding() {
           </div>
         </section>
 
-        <section id="why" className="lp-section" data-num="01">
-          <div className="lp-section-head reveal">
-            <div className="lp-pill">Why creators choose us</div>
-            <h2>Why creators choose <em>A Collab Media</em></h2>
-          </div>
-
-          <div className="lp-bento reveal">
-            {creatorReasons.map((reason, index) => (
-              <div
-                className={`lp-bento-card${index === 0 ? ' bento-dark' : index === 2 ? ' bento-glass' : ''}`}
-                key={reason.title}
-              >
-                <div className="bento-label">{reason.label}</div>
-                <h3>{reason.title}</h3>
-                <p>{reason.text}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <section id="brands" className="lp-section lp-section-alt" data-num="02">
+        <section id="brands" className="lp-section lp-section-alt" data-num="01">
           <div className="lp-section-head reveal">
             <div className="lp-pill">For brands</div>
             <h2>Why brands choose <em>A Collab Media</em></h2>
@@ -303,6 +317,26 @@ export default function CreatorLanding() {
             <Link className="lp-cta-primary" href="/influencer-marketing-agency-india">
               See how it works for brands <i className="fas fa-arrow-right" aria-hidden="true"></i>
             </Link>
+          </div>
+        </section>
+
+        <section id="why" className="lp-section" data-num="02">
+          <div className="lp-section-head reveal">
+            <div className="lp-pill">Why creators choose us</div>
+            <h2>Why creators choose <em>A Collab Media</em></h2>
+          </div>
+
+          <div className="lp-bento reveal">
+            {creatorReasons.map((reason, index) => (
+              <div
+                className={`lp-bento-card${index === 0 ? ' bento-dark' : index === 2 ? ' bento-glass' : ''}`}
+                key={reason.title}
+              >
+                <div className="bento-label">{reason.label}</div>
+                <h3>{reason.title}</h3>
+                <p>{reason.text}</p>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -331,33 +365,82 @@ export default function CreatorLanding() {
             <h2>Creator highlights <em>made for collaboration.</em></h2>
           </div>
 
-          <div className="lp-creators reveal">
-            {creators.map((creator, index) => (
-              <Link
-                href={`/creators/${creator.slug}`}
-                className={`lp-creator-card lp-creator-card-${(index % 4) + 1}`}
-                key={creator.slug}
-                style={{ '--di': index }}
-                aria-label={`View ${creator.name}'s profile`}
-              >
-                <div className="lp-creator-img">
-                  <Image
-                    src={creator.cover}
-                    alt={creator.imageAlt || `${creator.name}, ${creator.niche} creator`}
-                    fill
-                    loading="lazy"
-                    fetchPriority="low"
-                    decoding="async"
-                    sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
-                  />
-                  <div className="lp-creator-overlay">
-                    <strong>{creator.name}</strong>
-                    <span>{creator.cardLine || creator.niche}</span>
-                    <span className="lp-creator-view">View profile <i className="fas fa-arrow-right" aria-hidden="true"></i></span>
+          <div className="lp-creator-filters reveal" role="group" aria-label="Filter creators">
+            <div className="lp-filter-group">
+              <span className="lp-filter-label">Niche</span>
+              <div className="lp-filter-chips">
+                {nicheFilters.map((niche) => (
+                  <button
+                    type="button"
+                    key={niche}
+                    className={`lp-filter-chip${activeNiche === niche ? ' is-active' : ''}`}
+                    aria-pressed={activeNiche === niche}
+                    onClick={() => setActiveNiche(niche)}
+                  >
+                    {niche}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="lp-filter-group">
+              <span className="lp-filter-label">Age</span>
+              <div className="lp-filter-chips">
+                {ageFilters.map((age) => (
+                  <button
+                    type="button"
+                    key={age.value}
+                    className={`lp-filter-chip${activeAge === age.value ? ' is-active' : ''}`}
+                    aria-pressed={activeAge === age.value}
+                    onClick={() => setActiveAge(age.value)}
+                  >
+                    {age.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <p className="lp-filter-count" aria-live="polite">
+              Showing <strong>{filteredCreators.length}</strong> of {creators.length} creators
+            </p>
+          </div>
+
+          <div className={`lp-creators reveal${filteredCreators.length === 0 ? ' lp-creators-filter-empty' : ''}`}>
+            {filteredCreators.length > 0 ? (
+              filteredCreators.map((creator, index) => (
+                <Link
+                  href={`/creators/${creator.slug}`}
+                  className={`lp-creator-card lp-creator-card-${(index % 4) + 1}`}
+                  key={creator.slug}
+                  style={{ '--di': index }}
+                  aria-label={`View ${creator.name}'s profile`}
+                >
+                  <div className="lp-creator-img">
+                    <Image
+                      src={creator.cover}
+                      alt={creator.imageAlt || `${creator.name}, ${creator.niche} creator`}
+                      fill
+                      loading="lazy"
+                      fetchPriority="low"
+                      decoding="async"
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 30vw"
+                    />
+                    <div className="lp-creator-overlay">
+                      <strong>{creator.name}</strong>
+                      <span>{creator.cardLine || creator.niche}</span>
+                      <span className="lp-creator-view">View profile <i className="fas fa-arrow-right" aria-hidden="true"></i></span>
+                    </div>
                   </div>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              ))
+            ) : (
+              <div className="lp-creators-empty">
+                <i className="fas fa-user-slash" aria-hidden="true"></i>
+                <strong>No creators in this mix yet.</strong>
+                <p>Try another niche or age group.</p>
+                <button type="button" className="lp-filter-chip" onClick={clearFilters}>Clear filters</button>
+              </div>
+            )}
             <div className="lp-creator-join">
               <div className="lp-join-inner">
                 <i className="fas fa-plus-circle" aria-hidden="true"></i>

@@ -242,8 +242,10 @@ export default function BlogPostPage({
               <div className="lp-pill">Keep reading</div>
               <h2>Related <em>articles</em></h2>
             </div>
-            <div className="blog-card-grid">
-              {related.map((item) => (
+            <div
+              className={`blog-card-grid${related.length === 1 ? ' blog-card-grid--single' : ''}${related.length === 2 ? ' blog-card-grid--two' : ''}`}
+            >
+              {related.map((item, index) => (
                 <article className="blog-card" key={item._id}>
                   <Link
                     href={`/blog/${item.slug}`}
@@ -266,7 +268,10 @@ export default function BlogPostPage({
                     )}
                   </Link>
                   <div className="blog-card-body">
-                    {item.category && <span className="blog-tag">{item.category}</span>}
+                    <div className="blog-card-top">
+                      <span className="blog-card-index">{String(index + 1).padStart(2, '0')}</span>
+                      {item.category && <span className="blog-tag">{item.category}</span>}
+                    </div>
                     <h3>
                       <Link href={`/blog/${item.slug}`} onClick={() => trackBlogClick(item.slug)}>{item.title}</Link>
                     </h3>
@@ -275,6 +280,13 @@ export default function BlogPostPage({
                       <span><i className="fas fa-calendar" aria-hidden="true"></i>{formatDate(item.publishedAt)}</span>
                       <span><i className="fas fa-clock" aria-hidden="true"></i>{item.readingTime || 1} min read</span>
                     </div>
+                    <Link
+                      href={`/blog/${item.slug}`}
+                      className="blog-card-more"
+                      onClick={() => trackBlogClick(item.slug)}
+                    >
+                      Read article <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                    </Link>
                   </div>
                 </article>
               ))}

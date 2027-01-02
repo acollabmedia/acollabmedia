@@ -20,6 +20,21 @@ const mobileNavLinks = [
   { href: '/#faqs', label: 'FAQs' },
 ];
 
+const journalTopics = [
+  {
+    title: 'Collab reels & pricing',
+    text: 'What brands pay creators and how to scope a partnership.',
+  },
+  {
+    title: 'Creator growth',
+    text: 'Practical moves for engagement, content and brand fit.',
+  },
+  {
+    title: 'Paid partnership ads',
+    text: 'How to boost winning collab reels without wasting budget.',
+  },
+];
+
 function formatDate(value) {
   if (!value) return '';
   const date = new Date(value);
@@ -128,14 +143,45 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
 
       <main className="blog-main">
         <section className="blog-hero">
-          <div className="lp-pill">
-            <span className="lp-pill-dot"></span>
-            A Collab Media Blog
+          <div className="blog-hero-copy">
+            <div className="lp-pill">
+              <span className="lp-pill-dot"></span>
+              A Collab Media Blog
+            </div>
+            <h1>Influencer marketing insights for <em>brands &amp; creators.</em></h1>
+            <p>
+              Practical guides on collab reels, paid partnership ads, creator pricing, pitching and growing on Instagram in India.
+            </p>
+            <div className="blog-hero-meta">
+              <span>
+                <i className="fas fa-book-open" aria-hidden="true"></i>
+                {posts.length > 0 ? `${posts.length} ${posts.length === 1 ? 'guide' : 'guides'}` : 'Practical guides'}
+              </span>
+              <span>
+                <i className="fas fa-bolt" aria-hidden="true"></i>
+                Collab reels · Ads · Pricing
+              </span>
+              <span>
+                <i className="fas fa-arrow-down" aria-hidden="true"></i>
+                Scroll to explore
+              </span>
+            </div>
           </div>
-          <h1>Influencer marketing insights for <em>brands &amp; creators.</em></h1>
-          <p>
-            Practical guides on collab reels, paid partnership ads, creator pricing, pitching and growing on Instagram in India.
-          </p>
+          <aside className="blog-hero-aside" aria-label="What we cover">
+            <span className="blog-hero-aside-label">In the journal</span>
+            <h2>What you’ll find inside.</h2>
+            <ol className="blog-topic-list">
+              {journalTopics.map((topic, index) => (
+                <li className="blog-topic" key={topic.title}>
+                  <span className="blog-topic-num">{String(index + 1).padStart(2, '0')}</span>
+                  <div className="blog-topic-copy">
+                    <strong>{topic.title}</strong>
+                    <span>{topic.text}</span>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </aside>
         </section>
 
         {loading && (
@@ -223,84 +269,116 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
                   </article>
                 )}
 
-                <div className="blog-controls">
-                  <label className="blog-search">
-                    <i className="fas fa-magnifying-glass" aria-hidden="true"></i>
-                    <span className="sr-only">Search articles</span>
-                    <input
-                      type="search"
-                      value={query}
-                      onChange={(event) => updateQuery(event.target.value)}
-                      placeholder="Search articles, tags or topics…"
-                    />
-                  </label>
-                  <div className="blog-chips" aria-label="Filter by category">
-                    {categories.map((item) => (
-                      <button
-                        key={item}
-                        type="button"
-                        className={`blog-chip${category === item ? ' is-active' : ''}`}
-                        onClick={() => setCategory(item)}
-                      >
-                        {item}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {filtered.length === 0 ? (
-                  <div className="blog-empty blog-empty--compact">
-                    <h2>No articles match your search</h2>
-                    <p>Try a different keyword or clear the filters.</p>
-                    <button
-                      type="button"
-                      className="lp-cta-secondary"
-                      onClick={() => {
-                        updateQuery('');
-                        setCategory('All');
-                      }}
-                    >
-                      Clear filters
-                    </button>
-                  </div>
-                ) : (
-                  <div className="blog-card-grid">
-                    {filtered.map((post) => (
-                      <article className="blog-card" key={post._id}>
-                        <Link
-                          href={`/blog/${post.slug}`}
-                          className="blog-card-media"
-                          aria-label={`Read ${post.title}`}
-                          onClick={handlePostClick(post.slug)}
-                        >
-                          {post.coverImage ? (
-                            <Image
-                              src={apiUrl(post.coverImage)}
-                              alt={post.coverImageAlt || post.title}
-                              fill
-                              loading="lazy"
-                              fetchPriority="low"
-                              decoding="async"
-                              sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 380px"
-                            />
+                {(posts.length > 1 || category !== 'All' || query.trim()) && (
+                  <>
+                    <div className="blog-index-head">
+                      <div>
+                        <div className="lp-pill">The journal</div>
+                        <h2>
+                          {category !== 'All' || query.trim() ? (
+                            <>Browse <em>articles</em></>
                           ) : (
-                            <span className="blog-cover-fallback"><i className="fas fa-feather-pointed" aria-hidden="true"></i></span>
+                            <>Latest <em>articles</em></>
                           )}
-                        </Link>
-                        <div className="blog-card-body">
-                          {post.category && <span className="blog-tag">{post.category}</span>}
-                          <h3>
-                            <Link href={`/blog/${post.slug}`} onClick={handlePostClick(post.slug)}>{post.title}</Link>
-                          </h3>
-                          {post.excerpt && <p>{post.excerpt}</p>}
-                          <div className="blog-meta">
-                            <span><i className="fas fa-calendar" aria-hidden="true"></i>{formatDate(post.publishedAt)}</span>
-                            <span><i className="fas fa-clock" aria-hidden="true"></i>{post.readingTime || 1} min read</span>
-                          </div>
-                        </div>
-                      </article>
-                    ))}
-                  </div>
+                        </h2>
+                      </div>
+                      <span className="blog-result-count">
+                        {filtered.length} {filtered.length === 1 ? 'article' : 'articles'}
+                      </span>
+                    </div>
+
+                    <div className="blog-controls">
+                      <label className="blog-search">
+                        <i className="fas fa-magnifying-glass" aria-hidden="true"></i>
+                        <span className="sr-only">Search articles</span>
+                        <input
+                          type="search"
+                          value={query}
+                          onChange={(event) => updateQuery(event.target.value)}
+                          placeholder="Search articles, tags or topics…"
+                        />
+                      </label>
+                      <div className="blog-chips" aria-label="Filter by category">
+                        {categories.map((item) => (
+                          <button
+                            key={item}
+                            type="button"
+                            className={`blog-chip${category === item ? ' is-active' : ''}`}
+                            onClick={() => setCategory(item)}
+                          >
+                            {item}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {filtered.length === 0 ? (
+                      <div className="blog-empty blog-empty--compact">
+                        <h2>No articles match your search</h2>
+                        <p>Try a different keyword or clear the filters.</p>
+                        <button
+                          type="button"
+                          className="lp-cta-secondary"
+                          onClick={() => {
+                            updateQuery('');
+                            setCategory('All');
+                          }}
+                        >
+                          Clear filters
+                        </button>
+                      </div>
+                    ) : (
+                      <div
+                        className={`blog-card-grid${filtered.length === 1 ? ' blog-card-grid--single' : ''}${filtered.length === 2 ? ' blog-card-grid--two' : ''}`}
+                      >
+                        {filtered.map((post, index) => (
+                          <article className="blog-card" key={post._id}>
+                            <Link
+                              href={`/blog/${post.slug}`}
+                              className="blog-card-media"
+                              aria-label={`Read ${post.title}`}
+                              onClick={handlePostClick(post.slug)}
+                            >
+                              {post.coverImage ? (
+                                <Image
+                                  src={apiUrl(post.coverImage)}
+                                  alt={post.coverImageAlt || post.title}
+                                  fill
+                                  loading="lazy"
+                                  fetchPriority="low"
+                                  decoding="async"
+                                  sizes="(max-width: 700px) 100vw, (max-width: 1200px) 50vw, 380px"
+                                />
+                              ) : (
+                                <span className="blog-cover-fallback"><i className="fas fa-feather-pointed" aria-hidden="true"></i></span>
+                              )}
+                            </Link>
+                            <div className="blog-card-body">
+                              <div className="blog-card-top">
+                                <span className="blog-card-index">{String(index + 1).padStart(2, '0')}</span>
+                                {post.category && <span className="blog-tag">{post.category}</span>}
+                              </div>
+                              <h3>
+                                <Link href={`/blog/${post.slug}`} onClick={handlePostClick(post.slug)}>{post.title}</Link>
+                              </h3>
+                              {post.excerpt && <p>{post.excerpt}</p>}
+                              <div className="blog-meta">
+                                <span><i className="fas fa-calendar" aria-hidden="true"></i>{formatDate(post.publishedAt)}</span>
+                                <span><i className="fas fa-clock" aria-hidden="true"></i>{post.readingTime || 1} min read</span>
+                              </div>
+                              <Link
+                                href={`/blog/${post.slug}`}
+                                className="blog-card-more"
+                                onClick={handlePostClick(post.slug)}
+                              >
+                                Read article <i className="fas fa-arrow-right" aria-hidden="true"></i>
+                              </Link>
+                            </div>
+                          </article>
+                        ))}
+                      </div>
+                    )}
+                  </>
                 )}
               </>
             )}

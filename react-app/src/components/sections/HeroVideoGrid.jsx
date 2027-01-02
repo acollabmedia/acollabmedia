@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import { BRAND_WHATSAPP_MESSAGE, whatsappLink } from '../../lib/contact.js';
 import './HeroVideoGrid.css';
 
 const HERO_IMAGES = [
@@ -122,12 +122,17 @@ export default function HeroVideoGrid() {
           <span className="hvg-title-sub">– Connecting Indian Brands with Instagram Creators</span>
         </h1>
         <p className="hvg-tagline">
-          We help brands grow on Instagram with real creators. Creators make reels using your product, and we boost them with ads so more buyers see them.
+          Get 2 creators who fit your brand, reels made with your product, and ads to reach more buyers. You deal with one person from start to finish.
         </p>
         <div className="hvg-hero-actions">
-          <Link className="hvg-btn-primary" href="/influencer-marketing-agency-india">
-            I’m a Brand
-          </Link>
+          <a
+            className="hvg-btn-primary"
+            href={whatsappLink(BRAND_WHATSAPP_MESSAGE)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get Creators for My Brand
+          </a>
           <a className="hvg-btn-secondary" href="#results">
             I’m a Creator
           </a>

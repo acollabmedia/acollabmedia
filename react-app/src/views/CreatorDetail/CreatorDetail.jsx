@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { creators, profileDataNote, profileDataUpdated } from '../../data/creatorsData.js';
 import Footer from '../../components/layout/Footer.jsx';
 import MobileNavMenu from '../../components/layout/MobileNavMenu.jsx';
+import { whatsappLink } from '../../lib/contact.js';
 import '../CreatorLanding/CreatorLanding.css';
 import './CreatorDetail.css';
 
@@ -19,6 +20,11 @@ const mobileNavLinks = [
   { href: '/#faqs', label: 'FAQs' },
   { href: '/#results', label: 'Ready to Join?' },
 ];
+
+function getReelEmbedUrl(url) {
+  const match = String(url).match(/^https:\/\/(?:www\.)?instagram\.com\/(?:[\w.]+\/)?(?:reels?|p)\/([\w-]+)/);
+  return match ? `https://www.instagram.com/reel/${match[1]}/embed/` : null;
+}
 
 function CountUp({ value }) {
   const text = String(value);
@@ -236,7 +242,8 @@ function CreatorDetailView({ creator }) {
     { label: 'Best reel', value: creator.stats.bestReel, icon: 'fa-bolt' },
   ];
 
-  const inquiryLink = `mailto:acollabmedia@gmail.com?subject=${encodeURIComponent(`Campaign enquiry for ${creator.name}`)}&body=${encodeURIComponent(`Hi A Collab Media team,\n\nWe would like to collaborate with ${creator.name} on a campaign. Please share the media kit and availability.\n\nBrand:\nCampaign:\nTimeline:\n`)}`;
+  const inquiryLink = whatsappLink(`Hi, I want to work with ${creator.name} for my brand. My product is: `);
+  const reelEmbeds = (creator.reels || []).map(getReelEmbedUrl).filter(Boolean);
 
   return (
     <div className="lp cd" ref={rootRef}>
@@ -283,8 +290,8 @@ function CreatorDetailView({ creator }) {
             </div>
 
             <div className="cd-hero-actions">
-              <a className="cd-btn cd-btn-primary" href={inquiryLink}>
-                <i className="fas fa-paper-plane" aria-hidden="true"></i>
+              <a className="cd-btn cd-btn-primary" href={inquiryLink} target="_blank" rel="noopener noreferrer">
+                <i className="fab fa-whatsapp" aria-hidden="true"></i>
                 Invite to campaign
               </a>
               <button type="button" className="cd-btn cd-btn-ghost" onClick={handleShare}>
@@ -400,8 +407,8 @@ function CreatorDetailView({ creator }) {
                 </>
               ) : (
                 <>
-                  <h3>Profile in progress</h3>
-                  <p className="cd-panel-text">Collaboration details for {creator.name} will be added soon.</p>
+                  <h3>Want to work with {creator.name}?</h3>
+                  <p className="cd-panel-text">Tell us about your product and goal. We will check if {creator.name} is free and a good fit.</p>
                 </>
               )}
               <div className="cd-response">
@@ -414,8 +421,32 @@ function CreatorDetailView({ creator }) {
           <p className="cd-data-note cd-reveal">{profileDataNote}</p>
         </section>
 
+        {reelEmbeds.length > 0 && (
+          <section className="cd-section cd-reels-section" data-num="02">
+            <div className="cd-section-head cd-reveal">
+              <div className="lp-pill">Reels</div>
+              <h2>Watch her <em>best reels.</em></h2>
+              <p>See how {creator.name} could show your product.</p>
+            </div>
+
+            <div className="cd-reels">
+              {reelEmbeds.map((src, index) => (
+                <iframe
+                  key={src}
+                  className="cd-reel"
+                  src={src}
+                  title={`${creator.name} reel ${index + 1}`}
+                  loading="lazy"
+                  allow="encrypted-media; picture-in-picture"
+                  allowFullScreen
+                />
+              ))}
+            </div>
+          </section>
+        )}
+
         {canBrowseGallery && (
-          <section className="cd-section cd-gallery-section" data-num="02">
+          <section className="cd-section cd-gallery-section" data-num={reelEmbeds.length > 0 ? '03' : '02'}>
             <div className="cd-section-head cd-reveal">
               <div className="lp-pill">Portfolio</div>
               <h2>More from <em>{creator.name}.</em></h2>
@@ -449,7 +480,7 @@ function CreatorDetailView({ creator }) {
           </section>
         )}
 
-        <section className="cd-section cd-more-section" data-num="03">
+        <section className="cd-section cd-more-section" data-num={reelEmbeds.length > 0 ? '04' : '03'}>
           <div className="cd-more-head cd-reveal">
             <div>
               <div className="lp-pill">More creators</div>
@@ -496,8 +527,8 @@ function CreatorDetailView({ creator }) {
           <div className="lp-pill light">Ready to collaborate?</div>
           <h2>Work with {creator.name} on your next campaign.</h2>
           <p>Share your brief with A Collab Media and we will match you with {creator.name} or another creator in your niche.</p>
-          <a className="cd-btn cd-btn-light" href={inquiryLink}>
-            <i className="fas fa-paper-plane" aria-hidden="true"></i>
+          <a className="cd-btn cd-btn-light" href={inquiryLink} target="_blank" rel="noopener noreferrer">
+            <i className="fab fa-whatsapp" aria-hidden="true"></i>
             Start a campaign
           </a>
         </section>
@@ -525,8 +556,8 @@ function CreatorDetailView({ creator }) {
           <button type="button" className="cd-floating-share" onClick={handleShare} aria-label="Share profile">
             <i className={`fas ${copied ? 'fa-check' : 'fa-share-nodes'}`} aria-hidden="true"></i>
           </button>
-          <a className="cd-floating-cta" href={inquiryLink}>
-            <i className="fas fa-paper-plane" aria-hidden="true"></i>
+          <a className="cd-floating-cta" href={inquiryLink} target="_blank" rel="noopener noreferrer">
+            <i className="fab fa-whatsapp" aria-hidden="true"></i>
             Invite to campaign
           </a>
         </div>

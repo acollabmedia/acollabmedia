@@ -284,6 +284,46 @@ export function buildFaqJsonLd() {
       },
       {
         '@type': 'Question',
+        name: 'How can brands start a campaign?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Call or WhatsApp +91 9999200004, or DM us on Instagram. We share a creator plan that fits your budget.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How many creators will I get?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'We usually start with 2 creators who fit your product and audience. You see their profiles and say yes before any work starts.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I use the reels in my ads?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes, if ad rights are agreed before the shoot. We confirm this with the creator in writing.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How long does a campaign take?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'It depends on the creators and how fast your product reaches them. We share a clear timeline before work starts.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'How does payment work for brands?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'We agree the full cost and deliverables in writing first. For paid campaigns, we take a 50% advance before work starts.',
+        },
+      },
+      {
+        '@type': 'Question',
         name: 'How can I join as a creator?',
         acceptedAnswer: {
           '@type': 'Answer',
@@ -312,14 +352,6 @@ export function buildFaqJsonLd() {
         acceptedAnswer: {
           '@type': 'Answer',
           text: 'It depends on the campaign. Some are paid, some are barter, and some are both. You see the details before you say yes.',
-        },
-      },
-      {
-        '@type': 'Question',
-        name: 'How can brands start a campaign?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Call or WhatsApp +91 9999200004, or DM us on Instagram. We share a creator plan that fits your budget.',
         },
       },
     ],

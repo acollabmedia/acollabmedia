@@ -72,12 +72,10 @@ const steps = [
 const niches = [
   { icon: 'fa-sparkles', label: 'Beauty & Skincare' },
   { icon: 'fa-shirt', label: 'Fashion & Lifestyle' },
-  { icon: 'fa-dumbbell', label: 'Fitness & Wellness' },
   { icon: 'fa-plane-departure', label: 'Travel & Hospitality' },
   { icon: 'fa-house', label: 'Home Decor' },
   { icon: 'fa-child-reaching', label: 'Kids Fashion' },
   { icon: 'fa-bag-shopping', label: 'D2C & Lifestyle' },
-  { icon: 'fa-utensils', label: 'Food & Beverage' },
 ];
 
 const deliverables = [
@@ -289,7 +287,7 @@ export default function ForBrandsPage() {
           <div className="lp-section-head reveal">
             <div className="lp-pill">Creator categories</div>
             <h2>Creators across the niches <em>your buyers follow.</em></h2>
-            <p>Beauty, skincare, fashion, fitness, travel, home decor, kids fashion and more. If your product fits a niche, we can find creators who speak to that audience.</p>
+            <p>Beauty, skincare, fashion, travel, home decor, kids fashion and more. If your product fits a niche, we can find creators who speak to that audience.</p>
           </div>
 
           <div className="fb-niche-grid reveal">
