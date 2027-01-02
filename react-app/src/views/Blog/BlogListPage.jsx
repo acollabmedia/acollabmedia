@@ -20,21 +20,6 @@ const mobileNavLinks = [
   { href: '/#faqs', label: 'FAQs' },
 ];
 
-const journalTopics = [
-  {
-    title: 'Collab reels & pricing',
-    text: 'What brands pay creators and how to scope a partnership.',
-  },
-  {
-    title: 'Creator growth',
-    text: 'Practical moves for engagement, content and brand fit.',
-  },
-  {
-    title: 'Paid partnership ads',
-    text: 'How to boost winning collab reels without wasting budget.',
-  },
-];
-
 function formatDate(value) {
   if (!value) return '';
   const date = new Date(value);
@@ -142,47 +127,18 @@ export default function BlogListPage({ initialPosts = [], initialError = '', ini
       </nav>
 
       <main className="blog-main">
-        <section className="blog-hero">
-          <div className="blog-hero-copy">
+        <header className="blog-page-head">
+          <div>
             <div className="lp-pill">
               <span className="lp-pill-dot"></span>
               A Collab Media Blog
             </div>
-            <h1>Influencer marketing insights for <em>brands &amp; creators.</em></h1>
-            <p>
-              Practical guides on collab reels, paid partnership ads, creator pricing, pitching and growing on Instagram in India.
-            </p>
-            <div className="blog-hero-meta">
-              <span>
-                <i className="fas fa-book-open" aria-hidden="true"></i>
-                {posts.length > 0 ? `${posts.length} ${posts.length === 1 ? 'guide' : 'guides'}` : 'Practical guides'}
-              </span>
-              <span>
-                <i className="fas fa-bolt" aria-hidden="true"></i>
-                Collab reels · Ads · Pricing
-              </span>
-              <span>
-                <i className="fas fa-arrow-down" aria-hidden="true"></i>
-                Scroll to explore
-              </span>
-            </div>
+            <h1>Insights for <em>brands &amp; creators.</em></h1>
           </div>
-          <aside className="blog-hero-aside" aria-label="What we cover">
-            <span className="blog-hero-aside-label">In the journal</span>
-            <h2>What you’ll find inside.</h2>
-            <ol className="blog-topic-list">
-              {journalTopics.map((topic, index) => (
-                <li className="blog-topic" key={topic.title}>
-                  <span className="blog-topic-num">{String(index + 1).padStart(2, '0')}</span>
-                  <div className="blog-topic-copy">
-                    <strong>{topic.title}</strong>
-                    <span>{topic.text}</span>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </aside>
-        </section>
+          <p>
+            Practical guides on collab reels, paid partnership ads, creator pricing, pitching and growing on Instagram in India.
+          </p>
+        </header>
 
         {loading && (
           <section className="blog-section" aria-label="Loading posts">
